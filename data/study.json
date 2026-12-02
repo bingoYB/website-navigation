@@ -551,6 +551,11 @@
                 "name": "OI Wiki",
                 "desc": "致力于成为一个免费开放且持续更新的 编程竞赛 (competitive programming) 知识整合站点，大家可以在这里获取与竞赛相关的、有趣又实用的知识。",
                 "disabled": false
+            },
+            {
+                "url": "https://resources.packscena.com/",
+                "name": "资料星球",
+                "desc": "中文学习与创作资料目录，支持按主题和关键词查找、预览部分文件目录，以及在浏览器本地收藏。"
             }
         ]
     }

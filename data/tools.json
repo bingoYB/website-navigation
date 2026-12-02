@@ -170,6 +170,16 @@
                 "disabled": false
             },
             {
+                "url": "https://whizi.io/",
+                "name": "Whizi",
+                "desc": "订阅制多模型 AI 工作台，支持在同一对话中切换 GPT、Claude、Gemini 等模型，也可并排比较回复。"
+            },
+            {
+                "url": "https://moerouter.com/",
+                "name": "MoeRouter",
+                "desc": "使用一个 API Key 调用 Claude、GPT、Gemini 等模型，兼容 OpenAI 和 Anthropic 接口，按用量以人民币计费。"
+            },
+            {
                 "url": "https://www.pexels.com/",
                 "icon": "https://www.pexels.com/favicon.ico",
                 "name": "Pexels",
