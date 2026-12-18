@@ -1,0 +1,50 @@
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { supabaseKey, supabaseUrl } from "./config";
+
+// supabase-js is loaded on demand so anonymous visitors never download it.
+let client: Promise<SupabaseClient> | undefined;
+
+export function getSupabase(): Promise<SupabaseClient> {
+  client ??= import("@supabase/supabase-js").then(({ createClient }) =>
+    createClient(supabaseUrl, supabaseKey, {
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: true,
+        flowType: "implicit",
+      },
+    }),
+  );
+  return client;
+}
+
+const storageKey = "sb-" + new URL(supabaseUrl).hostname.split(".")[0] + "-auth-token";
+
+// True when this browser may hold a session or is returning from an auth link.
+export function mayHaveSession(): boolean {
+  try {
+    if (/access_token=|error_description=/.test(location.hash)) return true;
+    return localStorage.getItem(storageKey) !== null;
+  } catch {
+    return false;
+  }
+}
+
+const messages: [RegExp, string][] = [
+  [/invalid login credentials/i, "邮箱或密码不正确"],
+  [/user already registered/i, "该邮箱已注册，请直接登录"],
+  [/password should be at least|weak password/i, "密码至少 8 位"],
+  [/unable to validate email|invalid email/i, "邮箱格式不正确"],
+  [/rate limit|too many|security purposes/i, "操作太频繁，请稍后再试"],
+  [/favorite_limit_reached/i, "收藏数量已达上限"],
+  [/new password should be different/i, "新密码不能与旧密码相同"],
+  [/failed to fetch|network/i, "网络连接失败，请稍后重试"],
+];
+
+export function friendlyError(error: unknown): string {
+  const text =
+    error && typeof error === "object" && "message" in error
+      ? String(error.message)
+      : String(error ?? "");
+  return messages.find(([pattern]) => pattern.test(text))?.[1] ?? "操作失败，请稍后重试";
+}

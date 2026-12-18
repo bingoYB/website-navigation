@@ -19,11 +19,14 @@ import { displayName } from "@/utils/display";
 import SiteIcon from "./SiteIcon";
 import type { Site } from "@/data/schema";
 import { createSearch } from "@/utils/search";
+import { useLiveSites } from "@/state/catalog";
+import { useAuth } from "./Account";
 
 function Editor({ catalog }: { catalog: Site[] }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const { items, save } = useFavorites();
+  const { items, save, cloud, limit } = useFavorites();
   const [draft, setDraft] = useState<Site[]>([]);
+  const full = cloud && draft.length >= limit;
   const [query, setQuery] = useState("");
   const search = useMemo(() => createSearch(catalog), [catalog]);
   const results = query.trim() ? search(query) : draft;
@@ -110,6 +113,8 @@ function Editor({ catalog }: { catalog: Site[] }) {
                   <button
                     className="icon"
                     aria-label={(saved ? "移除" : "添加") + s.name}
+                    disabled={!saved && full}
+                    title={!saved && full ? `最多收藏 ${limit} 个网站` : undefined}
                     onClick={() =>
                       setDraft(
                         saved
@@ -132,13 +137,15 @@ function Editor({ catalog }: { catalog: Site[] }) {
             )}
           </div>
           <div className="editor-foot">
-            <span role="status">已选 {draft.length} 个</span>
+            <span role="status">
+              已选 {draft.length}
+              {cloud ? ` / ${limit}` : ""} 个
+            </span>
             <button onClick={() => ref.current.close()}>取消</button>
             <button
               className="primary"
-              onClick={() => {
-                save(draft);
-                ref.current.close();
+              onClick={async () => {
+                if (await save(draft)) ref.current.close();
               }}
             >
               <Check size={16} />
@@ -152,13 +159,15 @@ function Editor({ catalog }: { catalog: Site[] }) {
 }
 
 export default function Dashboard({
-  catalog,
+  catalog: snapshot,
   guides,
 }: {
   catalog: Site[];
   guides: { slug: string; site: Site; topic: string }[];
 }) {
-  const { items } = useFavorites();
+  const catalog = useLiveSites(snapshot);
+  const { items, cloud, syncing, limit } = useFavorites();
+  const { user, openAccount } = useAuth();
   const [topic, setTopic] = useState("精选");
   const list =
     topic === "精选"
@@ -181,7 +190,22 @@ export default function Dashboard({
             <Card site={site} home key={site.url} />
           ))}
         </div>
-        {!items.length && <p>点击「管理常用」添加网站，或在分类页点亮星标。</p>}
+        {!items.length && !syncing && (
+          <p>点击「管理常用」添加网站，或在分类页点亮星标。</p>
+        )}
+        <p className="sync-note" role="status">
+          {syncing ? (
+            "正在同步收藏…"
+          ) : cloud ? (
+            `已同步到账号 · ${items.length} / ${limit} · 仅自己可见`
+          ) : user ? null : (
+            <>
+              收藏目前只保存在本浏览器。
+              <button onClick={() => openAccount("signin")}>登录</button>
+              后可在多设备同步（免费版最多 {limit} 个）。
+            </>
+          )}
+        </p>
       </section>
       <section>
         <div className="section-head">

@@ -1,6 +1,6 @@
 import Layout from "@/components/Layout";
 import Analytics from "@/components/Analytics";
-import { menu } from "@/data";
+import { menu, often } from "@/data";
 import { assetPath } from "@/utils/assetPath";
 import "./index.css";
 
@@ -35,7 +35,9 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <Layout menu={menu}>{children}</Layout>
+        <Layout menu={menu} favorites={often.flatMap((group) => group.item)}>
+          {children}
+        </Layout>
         <Analytics />
       </body>
     </html>

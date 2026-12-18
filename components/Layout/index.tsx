@@ -1,5 +1,9 @@
 "use client";
 import { Favorites } from "../Favorites";
+import { AuthProvider, useAuth } from "../Account";
+import Submit, { openSubmit } from "../Submit";
+import { useLiveMenu, useLoadCatalog } from "@/state/catalog";
+import type { Site } from "@/data/schema";
 import Link from "next/link";
 import Image from "next/image";
 import { useParams, usePathname } from "next/navigation";
@@ -21,6 +25,9 @@ import {
   Sun,
   ArrowUp,
   ArrowUpRight,
+  Folder,
+  Send,
+  UserRound,
 } from "lucide-react";
 import { assetPath } from "@/utils/assetPath";
 import { GithubMark } from "../SiteIcon";
@@ -93,13 +100,36 @@ function preference(key: "compact" | "motion", value: string) {
   } catch {}
 }
 
+function AccountRow() {
+  const { user, ready, openAccount } = useAuth();
+  const label = user ? "我的账号" : "登录";
+  return (
+    <div className="rail-row">
+      <button
+        className="rail-action"
+        aria-label={label}
+        title={user?.email ?? label}
+        onClick={() => openAccount()}
+        aria-busy={!ready}
+      >
+        <UserRound size={19} />
+        <span>{user ? (user.email?.split("@")[0] ?? label) : label}</span>
+      </button>
+    </div>
+  );
+}
+
 export default function Layout({
   children,
-  menu,
+  menu: snapshotMenu,
+  favorites,
 }: {
   children: React.ReactNode;
   menu: Menu;
+  favorites: Site[];
 }) {
+  useLoadCatalog();
+  const menu = useLiveMenu(snapshotMenu);
   const { tab, slug } = useParams();
   const pathname = usePathname();
   const current = slug ? "tools" : tab || "home";
@@ -140,7 +170,7 @@ export default function Layout({
     };
   }, [drawer]);
   return (
-    <>
+    <AuthProvider>
       <aside
         id="sidebar"
         className="sidebar"
@@ -183,7 +213,7 @@ export default function Layout({
         </button>
         <nav aria-label="主导航" className="rail-nav">
           {menu.map(({ id, title, sub }) => {
-            const Icon = icons[id];
+            const Icon = icons[id] ?? Folder;
             const href = id === "home" ? "/" : "/nav/" + id;
             const open = expanded === id;
             return (
@@ -241,6 +271,18 @@ export default function Layout({
               <span>我的收藏</span>
             </Link>
           </div>
+          <div className="rail-row">
+            <button
+              className="rail-action"
+              aria-label="推荐网站"
+              title="推荐网站"
+              onClick={openSubmit}
+            >
+              <Send size={19} />
+              <span>推荐网站</span>
+            </button>
+          </div>
+          <AccountRow />
         </nav>
         <div className="actions">
           <ThemeButton />
@@ -320,7 +362,7 @@ export default function Layout({
           <Brand />
           <ThemeButton />
         </header>
-        <Favorites>
+        <Favorites defaults={favorites}>
           <main key={pathname}>{children}</main>
         </Favorites>
         <footer className="wrap">
@@ -333,14 +375,9 @@ export default function Layout({
             学习博客
             <ArrowUpRight />
           </a>
-          <a
-            href="https://github.com/bingoYB/website-navigation/issues/new"
-            target="_blank"
-            rel="noreferrer"
-          >
+          <button type="button" onClick={openSubmit}>
             推荐网站
-            <ArrowUpRight />
-          </a>
+          </button>
         </footer>
         {up && (
           <button
@@ -352,6 +389,7 @@ export default function Layout({
           </button>
         )}
       </div>
-    </>
+      <Submit />
+    </AuthProvider>
   );
 }
