@@ -6,6 +6,7 @@ import type { Group, Site } from "@/data/schema";
 import { createSearch } from "@/utils/search";
 import SiteIcon from "./SiteIcon";
 import { useFavorites } from "./Favorites";
+import { useLiveGroups } from "@/state/catalog";
 
 import { displayName, summary } from "@/utils/display";
 export function Card({
@@ -73,7 +74,7 @@ export function Card({
 export default function NavItem({
   tab,
   description,
-  data,
+  data: snapshot,
   title,
   links,
 }: {
@@ -83,6 +84,7 @@ export default function NavItem({
   title: string;
   links: Record<string, string>;
 }) {
+  const data = useLiveGroups(tab, snapshot);
   const [query, setQuery] = useState("");
   const search = useMemo(
     () => createSearch(data.flatMap((group) => group.item)),

@@ -21,3 +21,14 @@ export const groupsSchema = z.array(
 );
 export type Site = z.infer<typeof siteSchema>;
 export type Group = z.infer<typeof groupsSchema>[number];
+export const categorySchema = z.object({
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/),
+  title: text,
+  icon: z.string().optional(),
+  description: z.string().optional(),
+  listed: z.boolean().optional(),
+  sub: groupsSchema,
+});
+// Shape returned by the Supabase nav_tree() RPC and stored in data/catalog.json.
+export const catalogSchema = z.array(categorySchema);
+export type Category = z.infer<typeof categorySchema>;

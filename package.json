@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/pull-catalog.mjs --optional",
     "build": "next build",
     "start": "serve docs -l 3009",
     "lint": "eslint .",
@@ -11,9 +12,11 @@
     "export": "npm run verify:export",
     "verify:export": "node scripts/verify-export.mjs",
     "typecheck": "tsc --noEmit",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "catalog:pull": "node scripts/pull-catalog.mjs"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "lucide-react": "^1.92.0",
     "next": "16.5.2",
     "react": "^19.2.0",
@@ -35,6 +38,7 @@
     "jest-environment-jsdom": "^29.5.0",
     "jsdom": "20.0.3",
     "serve": "^14.2.8",
+    "supabase": "^3.7.0",
     "ts-jest": "^29.4",
     "typescript": "^5.9"
   }

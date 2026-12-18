@@ -1,17 +1,17 @@
 import { readFileSync } from "node:fs";
 
 const links = new Map();
-for (const file of ["study", "life", "film", "tools", "often"]) {
-  const groups = JSON.parse(
-    readFileSync(new URL("../data/" + file + ".json", import.meta.url), "utf8"),
-  );
-  for (const group of groups) {
+const catalog = JSON.parse(
+  readFileSync(new URL("../data/catalog.json", import.meta.url), "utf8"),
+);
+for (const category of catalog) {
+  for (const group of category.sub) {
     for (const site of group.item) {
       const url = new URL(site.url);
       if (!["http:", "https:"].includes(url.protocol))
-        throw new Error("Invalid link in " + file);
+        throw new Error("Invalid link in " + category.id);
       const items = links.get(url.href) || [];
-      items.push([file, group.title, site.name].join("/"));
+      items.push([category.id, group.title, site.name].join("/"));
       links.set(url.href, items);
     }
   }

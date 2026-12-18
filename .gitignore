@@ -3,3 +3,5 @@ node_modules/
 .history/
 docs/
 *.tsbuildinfo
+.dev.vars
+.wrangler/

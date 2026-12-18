@@ -2,6 +2,7 @@
 
 import type { Site } from "@/data/schema";
 import { createSearch } from "@/utils/search";
+import { useLiveSites } from "@/state/catalog";
 import { track } from "@/utils/events";
 import { assetPath } from "@/utils/assetPath";
 import { getSearchSuggestions } from "@/service";
@@ -43,7 +44,8 @@ const searchEngines = [
   },
 ];
 
-export default function Search({ sites }: { sites: Site[] }) {
+export default function Search({ sites: snapshot }: { sites: Site[] }) {
+  const sites = useLiveSites(snapshot);
   const composingRef = useRef(false);
   const search = useMemo(() => createSearch(sites), [sites]);
   const [query, setQuery] = useState("");

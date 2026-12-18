@@ -1,0 +1,1373 @@
+[
+  {
+    "id": "often",
+    "sub": [
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "tag": "资讯",
+            "url": "https://tophub.today/",
+            "desc": "今日热榜提供各站热点聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、华尔街见闻...全网新闻热点排行榜服务。",
+            "icon": "https://tophub.today/favicon.ico",
+            "name": "今日热榜"
+          },
+          {
+            "url": "https://weibo.com/u/3816118370/home?topnav=1&wvr=6",
+            "desc": "随时随地发现新鲜事",
+            "icon": "https://weibo.com/favicon.ico",
+            "name": "微博"
+          },
+          {
+            "url": "https://github.com/",
+            "desc": "开源代码库",
+            "icon": "https://github.githubassets.com/favicon.ico",
+            "name": "github"
+          },
+          {
+            "url": "https://www.zhihu.com/",
+            "desc": "有问题，上知乎",
+            "icon": "https://uploads.moulem.com/id0siteimg/z204.png",
+            "name": "知乎"
+          },
+          {
+            "url": "https://36kr.com/",
+            "desc": "36氪通过全面，独家的视角为用户深度剖析最前沿的资讯，致力于让一部分人先看到未来，内容涵盖快讯，科技，金融，投资，房产，汽车，互联网，股市，教育，生活，职场等，秉承着新商业媒体人的使命砥砺前行",
+            "icon": "https://36kr.com/favicon.ico",
+            "name": "36氪"
+          },
+          {
+            "url": "https://juejin.im/timeline",
+            "desc": "前端社区",
+            "icon": "https://b-gold-cdn.xitu.io/favicons/v2/favicon.ico",
+            "name": "掘金"
+          },
+          {
+            "url": "https://www.dmxq.fun/",
+            "desc": "大米星球-最新Netflix新剧_韩国电影免费在线观看",
+            "name": "大米星球"
+          },
+          {
+            "url": "https://www.qweather.com/",
+            "desc": "和风天气网",
+            "name": "和风天气网"
+          }
+        ],
+        "title": "综合"
+      }
+    ],
+    "icon": "icon-shouye",
+    "title": "常用推荐",
+    "listed": false,
+    "description": "首页默认展示的常用网站。"
+  },
+  {
+    "id": "study",
+    "sub": [
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "url": "https://segmentfault.com/",
+            "desc": "SegmentFault 思否 为开发者提供问答、学习与交流编程知识的平台，创造属于开发者的时代！",
+            "icon": "https://segmentfault.com/favicon.ico",
+            "name": "SegmentFault思否"
+          },
+          {
+            "url": "https://juejin.im/timeline",
+            "desc": "前端社区",
+            "icon": "https://b-gold-cdn.xitu.io/favicons/v2/favicon.ico",
+            "name": "掘金"
+          },
+          {
+            "url": "http://www.daqianduan.com/",
+            "desc": "大前端是一个关注前端开发、用户体验设计、HTML5、CSS3、Javascript的前端开发独立博客。",
+            "icon": "http://www.daqianduan.com/favicon.ico",
+            "name": "大前端-关注前端开发"
+          },
+          {
+            "url": "https://www.ibm.com/developerworks/cn/",
+            "desc": "学习资源，开发工具，和技术社区",
+            "icon": "https://www.ibm.com/favicon.ico",
+            "name": "IBM Developer 中国"
+          }
+        ],
+        "title": "社区"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "tag": "教程",
+            "url": "https://standardjs.com/rules-zhcn.html#javascript-standard-style",
+            "desc": "JS Standard 规范",
+            "icon": "https://standardjs.com/favicon/favicon.ico",
+            "name": "JavaScript Standard Style"
+          },
+          {
+            "tag": "文档",
+            "url": "http://www.febeacon.com/",
+            "desc": "大笑文档，前端文档，前端辅助，中文文档集合",
+            "name": "大笑文档"
+          },
+          {
+            "tag": "博客",
+            "url": "https://www.30secondsofcode.org/",
+            "desc": "30秒的代码，满足您所有开发需求的短代码片段。30 seconds of code；",
+            "name": "30秒代码学习"
+          },
+          {
+            "tag": "教程",
+            "url": "https://github.com/trekhleb/javascript-algorithms/blob/master/README.zh-CN.md",
+            "desc": "JavaScript 算法与数据结构 github仓库。",
+            "name": "JavaScript 算法与数据结构"
+          },
+          {
+            "tag": "仓库",
+            "url": "https://github.com/ryanmcdermott/clean-code-javascript",
+            "desc": "干净代码clean-code-javascript。",
+            "name": "干净代码"
+          },
+          {
+            "tag": "仓库",
+            "url": "https://github.com/sudheerj/javascript-interview-questions#table-of-contents",
+            "desc": "javascript-interview-questions 英文版，可以参考下国外的面试哪些内容",
+            "name": "javascript面试题（英文）"
+          },
+          {
+            "tag": "仓库",
+            "url": "https://github.com/goldbergyoni/nodebestpractices",
+            "desc": "Node.js 最佳实践列表",
+            "name": "node最佳实践"
+          },
+          {
+            "tag": "教程",
+            "url": "https://www.yuque.com/airing/canvas/readme",
+            "desc": "CANVAS基础教程",
+            "icon": "https://www.yuque.com/favicon.ico",
+            "name": "CANVAS教程"
+          },
+          {
+            "tag": "教程",
+            "url": "http://es6.ruanyifeng.com/",
+            "desc": "《ECMAScript 6 入门》是一本开源的 JavaScript 语言教程，全面介绍 ECMAScript 6 新引入的语法特性。",
+            "icon": "http://es6.ruanyifeng.com/favicon.ico",
+            "name": "ECMAScript 6 入门"
+          },
+          {
+            "tag": "博客",
+            "url": "https://www.zhangxinxu.com/",
+            "desc": "张鑫旭的个人博客首页，张鑫旭的技术作品，张鑫旭的生活成长",
+            "icon": "https://www.zhangxinxu.com/favicon.ico",
+            "name": "张鑫旭的个人主页"
+          },
+          {
+            "tag": "教程",
+            "url": "https://wangdoc.com/javascript/",
+            "desc": "本教程全面介绍 JavaScript 核心语法，从最简单的讲起，循序渐进、由浅入深，力求清晰易懂。所有章节都带有大量的代码实例，便于理解和模仿，可以用到实际项目中，即学即用。",
+            "icon": "https://wangdoc.com/favicon.ico",
+            "name": "JavaScript 教程"
+          },
+          {
+            "tag": "英文 文章",
+            "url": "https://www.notion.so/0ba81e1707ae479b8c2b9ec79fe3a3ce",
+            "desc": "前端英文网站汇总",
+            "icon": "https://weekly.75team.com/favicon.ico",
+            "name": "前端英文网站汇总"
+          },
+          {
+            "tag": "CSS",
+            "url": "http://caibaojian.com/30-seconds-of-css/",
+            "desc": "您可以在30秒或更短时间内理解的有用CSS片段的精选。从基本元素(如clearfix )到渐变文本颜色和渐变光标跟踪，再到CSS缓动等等。",
+            "icon": "http://caibaojian.com/30-seconds-of-css/a8de561a148aec60dd3697311c540b29.png",
+            "name": "30秒 CSS 代码片段精选"
+          },
+          {
+            "tag": "模拟 联系",
+            "url": "https://codepen.io/pens/",
+            "desc": "CodePen.io是一个浏览器内编码环境,专为学习编码和快速原型创作而设计,最大限度地减少麻烦。",
+            "icon": "https://static.codepen.io/assets/favicon/logo-pin-f2d2b6d2c61838f7e76325261b7195c27224080bc099486ddd6dccb469b8e8e6.svg",
+            "name": "Explore Pens on CodePen"
+          },
+          {
+            "tag": "工具",
+            "url": "https://caniuse.com/#home",
+            "desc": "查看技术兼容性",
+            "icon": "https://caniuse.com/img/favicon-128.png",
+            "name": "Can I use..."
+          },
+          {
+            "tag": "教程",
+            "url": "https://learn.freecodecamp.org/",
+            "desc": "数以千计的编码课程来帮助您提高技能。",
+            "icon": "https://learn.freecodecamp.org/assets/favicon-32x32.png",
+            "name": "freeCodeCamp（需翻墙）"
+          },
+          {
+            "tag": "题库",
+            "url": "https://www.codewars.com/dashboard",
+            "desc": "代码解题的社区(支持多种编程语言),根据用户编码水平设置编程段位",
+            "icon": "https://www.codewars.com/favicon.png",
+            "name": "Codewars"
+          },
+          {
+            "tag": "题库",
+            "url": "https://leetcode-cn.com/",
+            "desc": "备战技术面试？力扣提供海量技术面试资源，帮助你高效提升编程技能，轻松拿下世界 IT 名企 Dream Offer。",
+            "icon": "https://leetcode-cn.com/favicon.png",
+            "name": "力扣 LeetCode"
+          },
+          {
+            "tag": "题库",
+            "url": "http://f2ex.cn/",
+            "desc": "F2EX – web前端开发|web前端资源库",
+            "icon": "http://f2ex.cn/favicon.ico",
+            "name": "F2EX"
+          },
+          {
+            "tag": "文章 教程",
+            "url": "https://www.html.cn/",
+            "desc": "从html、css到 js，WEB前端开发在线学习视频教程 - html中文网",
+            "icon": "https://www.html.cn/favicon.ico",
+            "name": "html中文网"
+          },
+          {
+            "tag": "面试",
+            "url": "https://yuchengkai.cn/",
+            "desc": "内容涵盖计算机通识，前端等知识。完善你的知识体系，让你的面试如虎添翼！",
+            "name": "前端进阶之道"
+          },
+          {
+            "tag": "css",
+            "url": "https://neumorphism.io/#55b9f3",
+            "desc": "新拟态设计ccssss样式生成器",
+            "name": "Neumorphism.io"
+          },
+          {
+            "tag": "动画",
+            "url": "https://lottiefiles.com/featured",
+            "desc": "开源面向iOS、android、Web的动画库 Lottie",
+            "name": "lottiefiles动画下载"
+          },
+          {
+            "url": "https://skeletonreact.com/",
+            "desc": "该工具可轻松创建具有动画效果的骨架屏幕组件，代替通常的加载并为用户提供更好的体验，为页面提供线框图，例如内容和图像的占位符框。支持React，React Native，Vue和Vanilla HTML。.",
+            "name": "骨架生成器"
+          },
+          {
+            "url": "https://www.npmtrends.com/",
+            "desc": "npm库趋势比较",
+            "name": "npm trends"
+          }
+        ],
+        "title": "前端"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "tag": "导航",
+            "url": "https://www.seeseed.com/",
+            "desc": "设计导航",
+            "icon": "https://www.seeseed.com/favicon.png",
+            "name": "seeseed"
+          },
+          {
+            "tag": "导航",
+            "url": "http://hao.shejidaren.com/",
+            "desc": "设计导航",
+            "icon": "http://hao.shejidaren.com/favicon.png",
+            "name": "设计导航"
+          },
+          {
+            "tag": "导航",
+            "url": "https://hao.uisdc.com/",
+            "desc": "设计导航",
+            "icon": "https://hao.uisdc.com/favicon.png",
+            "name": "优设导航 - 学设计从这里开始！"
+          },
+          {
+            "tag": "导航",
+            "url": "https://idesign.qq.com/#!index/feed",
+            "desc": "腾讯设计导航云集高质量设计网站的内容，云集大量设计素材，随时随地访问收藏为设计灵感保驾护航。每天定时更新，网罗全网高逼格的设计站点，是最优秀的设计资讯网站。",
+            "icon": "https://idesign.qq.com/favicon.png",
+            "name": "设计订阅 - 腾讯设计导航"
+          },
+          {
+            "tag": "图标",
+            "url": "https://www.iconfont.cn/",
+            "desc": "阿里图标库",
+            "icon": "https://www.iconfont.cn/favicon.ico",
+            "name": "iconfont 阿里图标库"
+          },
+          {
+            "tag": "图标",
+            "url": "https://iconsvg.xyz/",
+            "desc": "Simple tool to find, customize and generate common SVG icons for your project",
+            "icon": "https://iconsvg.xyz/favicon-32.png",
+            "name": "svg图标"
+          },
+          {
+            "tag": "图标",
+            "url": "https://iconscout.com/unicons",
+            "desc": "1000+ Pixel-perfect vector icons and Iconfont for your next project.--在线图标库",
+            "icon": "https://iconscout.com/favicon-96x96.png",
+            "name": "Unicons"
+          },
+          {
+            "tag": "图标",
+            "url": "https://www.flaticon.com/",
+            "desc": "最大的免费图标库（ PNG, SVG, EPS, PSD and BASE 64 formats）",
+            "icon": "https://www.flaticon.com/media/img/favicon.ico",
+            "name": "flaticon"
+          },
+          {
+            "tag": "图标",
+            "url": "https://thenounproject.com/",
+            "desc": "超过200万的图标（免费下载原图，自定义收费）",
+            "icon": "https://static.production.thenounproject.com/img/favicons/favicon-32x32.015f779a87e7.png",
+            "name": "Icons for everything"
+          },
+          {
+            "tag": "配色",
+            "url": "http://www.peise.net/",
+            "desc": "色彩搭配,安卓软件,颜色搭配,配色软件园",
+            "icon": "http://www.peise.net/favicon.ico",
+            "name": "配色软件园"
+          },
+          {
+            "tag": "配色",
+            "url": "https://flatuicolors.com/",
+            "desc": "扁平化色彩配色方案",
+            "icon": "https://flatuicolors.com/static/favicon.ico",
+            "name": "flatuicolors"
+          },
+          {
+            "tag": "配色",
+            "url": "https://webgradients.com/",
+            "desc": "收藏了180种渐变色",
+            "icon": "https://webgradients.com/favicons/favicon-32x32.png",
+            "name": "webgradients"
+          },
+          {
+            "tag": "配色",
+            "url": "http://color.uisdc.com/",
+            "desc": "中国传统色彩",
+            "icon": "http://color.uisdc.com/favicon.ico",
+            "name": "中国传统色彩"
+          },
+          {
+            "tag": "配色",
+            "url": "http://tool.c7sky.com/webcolor/",
+            "desc": "网页设计常用色彩搭配表",
+            "icon": "http://tool.c7sky.com/favicon.ico",
+            "name": "配色表"
+          },
+          {
+            "tag": "平台",
+            "url": "https://www.uisdc.com/",
+            "desc": "设计师交流学习平台 - 看设计文章，学软件教程，找灵感素材，尽在优设网！",
+            "icon": "http://color.uisdc.com/favicon.ico",
+            "name": "优设网 - UISDC"
+          },
+          {
+            "tag": "配色",
+            "url": "https://coolbackgrounds.io/",
+            "desc": "渐变色背景生成",
+            "icon": "https://coolbackgrounds.io/favicon.ico",
+            "name": "渐变色背景生成"
+          },
+          {
+            "tag": "配色",
+            "url": "https://jwenjian.github.io/gradex/",
+            "desc": "根据图片生成对应的渐变色",
+            "name": "Grade X渐变色生成"
+          },
+          {
+            "tag": "配色",
+            "url": "https://colors.ichuantong.cn/",
+            "desc": "中国色，中国风，中国传统颜色，设计，Chinese color cheatsheet online",
+            "name": "中国传统颜色手册"
+          },
+          {
+            "tag": "尺寸",
+            "url": "https://www.dimensions.com/",
+            "desc": "物体尺寸大全",
+            "name": "物体尺寸大全"
+          },
+          {
+            "tag": "logo",
+            "url": "http://www.uugai.com/",
+            "desc": "完全免费的LOGO在线设计制作工具",
+            "name": "完全免费的LOGO在线设计制作工具"
+          },
+          {
+            "tag": "徽标",
+            "url": "https://shields.io/category/build",
+            "desc": "自定义徽标",
+            "name": "自定义徽标"
+          },
+          {
+            "tag": "库",
+            "url": "https://bennettfeely.com/ztext/",
+            "desc": "3D字体库",
+            "name": "ztext"
+          },
+          {
+            "tag": "库",
+            "url": "https://webkul.github.io/vivid/",
+            "desc": "svg图标库",
+            "name": "vivid.js"
+          }
+        ],
+        "title": "设计"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "url": "https://xinqiu.gitbooks.io/linux-insides-cn/content/",
+            "desc": "一系列关于 Linux 内核和其内在机理的帖子。",
+            "icon": "https://xinqiu.gitbooks.io/linux-insides-cn/content/gitbook/images/favicon.ico",
+            "name": "Linux内核揭秘"
+          },
+          {
+            "url": "http://linux.vbird.org/",
+            "desc": "鳥哥的 Linux 私房菜",
+            "icon": "http://linux.vbird.org/favicon.ico",
+            "name": "鳥哥的 Linux 私房菜"
+          }
+        ],
+        "title": "系统"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "tag": "书籍",
+            "url": "http://www.ruanyifeng.com/survivor/collapse/index.html",
+            "desc": "未来世界的幸存者--阮一峰",
+            "icon": "http://www.ruanyifeng.com/favicon.ico",
+            "name": "未来世界的幸存者"
+          },
+          {
+            "url": "https://mp.weixin.qq.com/s?__biz=MjM5NjAxOTU4MA==&mid=3009206495&idx=1&sn=baff9e3b99ac1dba95cdb5ff324e0370&chksm=9047d4cca7305dda34408955807ed666c4bcc3552d9122063e045b25d59e813c961dc64e7f56&mpshare=1&scene=21#wechat_redirect",
+            "desc": "精选100首适合孩子的古典名曲，帮孩子爱上古典音乐",
+            "icon": "https://mp.weixin.qq.com/favicon.ico",
+            "name": "听熟100首古典名曲，让孩子迷上音乐"
+          },
+          {
+            "tag": "书籍",
+            "url": "http://mbmlbook.com/toc.html",
+            "desc": "基于模型的机器学习（英文电子书）",
+            "icon": "http://mbmlbook.com/images/favicon.ico",
+            "name": "Model-Based Machine Learning (Early Access)"
+          },
+          {
+            "tag": "书籍",
+            "url": "https://book.systemsapproach.org/",
+            "desc": "计算机网络相关（英文电子书）",
+            "icon": "https://book.systemsapproach.org/gitbook/images/favicon.ico",
+            "name": "计算机网络"
+          },
+          {
+            "url": "https://easyai.tech/",
+            "desc": "产品经理的人工智能学习库",
+            "name": "产品经理的人工智能学习库"
+          },
+          {
+            "tag": "书籍",
+            "url": "https://www.yuque.com/ham/base",
+            "desc": "无线电基础",
+            "icon": "https://www.yuque.com/favicon.ico",
+            "name": "无线电基础"
+          },
+          {
+            "tag": "数学",
+            "url": "https://www.shuxuele.com/index.html",
+            "desc": "数学基础可视化教程",
+            "icon": "https://www.shuxuele.com/favicon.ico",
+            "name": "数学乐"
+          },
+          {
+            "tag": "教程",
+            "url": "http://www.08nm.com/",
+            "desc": "包含大学专业课程的各个视频",
+            "icon": "http://www.08nm.com/favicon.ico",
+            "name": "柠檬大学-伴我成长"
+          },
+          {
+            "tag": "科普",
+            "url": "http://open.163.com/special/opencourse/aspacetimeodyssey.html",
+            "desc": "一部花费重金打造的科普巨制，带领观众以最宏观和最微观的角度来审视宇宙。",
+            "icon": "http://open.163.com/favicon.ico",
+            "name": "国家地理频道纪录片：宇宙时空之旅"
+          },
+          {
+            "tag": "书籍",
+            "url": "https://nndl.github.io/",
+            "desc": "本课程主要介绍神经网络与深度学习中的基础知识、主要模型（前馈网络、卷积网络、循环网络等）以及在计算机视觉、自然语言处理等领域的应用。",
+            "icon": "https://nndl.github.io/favicon.ico",
+            "name": "神经网络与深度学习"
+          },
+          {
+            "tag": "书籍",
+            "url": "https://www.shuge.org/",
+            "desc": "有品格的数字古籍图书馆, 书格, 书格图书馆,古籍,善本,Shuge Library,数字图书馆,书格网,版画,典籍,小说,绘画,老照片,每个人都能自由地看到我们的文明,书格官网",
+            "name": "书格"
+          },
+          {
+            "tag": "教程",
+            "url": "http://beej.us/guide/bgc/html/index-wide.html",
+            "desc": "c语言教程 英文",
+            "name": "c语言教程 英文"
+          },
+          {
+            "url": "https://seekbetter.me/",
+            "desc": "优秀个人独立博客收录",
+            "name": "寻我"
+          },
+          {
+            "tag": "算法",
+            "url": "https://oi-wiki.org/",
+            "desc": "致力于成为一个免费开放且持续更新的 编程竞赛 (competitive programming) 知识整合站点，大家可以在这里获取与竞赛相关的、有趣又实用的知识。",
+            "name": "OI Wiki"
+          },
+          {
+            "url": "https://resources.packscena.com/",
+            "desc": "中文学习与创作资料目录，支持按主题和关键词查找、预览部分文件目录，以及在浏览器本地收藏。",
+            "name": "资料星球"
+          }
+        ],
+        "title": "其他"
+      }
+    ],
+    "icon": "icon-xuexizhongxin",
+    "title": "学习",
+    "listed": true,
+    "description": "学习前端开发可以从 JavaScript 教程和练习题入手。查浏览器兼容性可用 Can I use，找图标和配色可浏览设计分组。"
+  },
+  {
+    "id": "life",
+    "sub": [
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "tag": "科技",
+            "url": "https://www.huxiu.com/",
+            "desc": "科技资讯,商业评论,明星公司,动态,宏观,趋势,创业,精选,有料,干货,有用,细节,内幕",
+            "icon": "https://www.huxiu.com/favicon.ico",
+            "name": "虎嗅"
+          },
+          {
+            "tag": "互联网",
+            "url": "https://readhub.cn/topics",
+            "desc": "每天三分钟的科技新闻聚合阅读",
+            "icon": "https://cdn.readhub.cn/static/assets/png/readhub_logo.95007f61.png",
+            "name": "Readhub"
+          },
+          {
+            "tag": "科技",
+            "url": "https://awtmt.com/",
+            "desc": "原创科技新媒体，致力于为用户提供专业、快速、完整的科技商业资讯，帮助投资者理解科技。",
+            "icon": "https://awtmt.com/favicon.ico",
+            "name": "全天候科技"
+          },
+          {
+            "url": "https://weibo.com/u/3816118370/home?topnav=1&wvr=6",
+            "desc": "随时随地发现新鲜事",
+            "icon": "https://weibo.com/favicon.ico",
+            "name": "微博"
+          },
+          {
+            "tag": "资讯",
+            "url": "https://tophub.today/",
+            "desc": "今日热榜提供各站热点聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、华尔街见闻...全网新闻热点排行榜服务。",
+            "icon": "https://tophub.today/favicon.ico",
+            "name": "今日热榜"
+          },
+          {
+            "tag": "资讯",
+            "url": "https://www.anyknew.com/#/",
+            "desc": "AnyKnew - 效率资讯 - 高效读新闻, 5分钟遍历全网热点",
+            "icon": "https://www.anyknew.com/favicon.ico",
+            "name": "anyknew"
+          }
+        ],
+        "title": "新闻资讯"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "tag": "财经",
+            "url": "http://www.caixin.com/",
+            "desc": "财经,财经新闻,金融,商业,产经,政经,基金,改制,改革，财经网站",
+            "icon": "http://www.caixin.com/favicon.ico",
+            "name": "财新网-原创财经新媒体"
+          },
+          {
+            "tag": "财经",
+            "url": "https://www.cls.cn/telegraph",
+            "desc": "提供快速、准确、权威、专业的财经资讯",
+            "icon": "https://www.cls.cn/favicon.ico",
+            "name": "财联社"
+          },
+          {
+            "tag": "财经",
+            "url": "https://xueqiu.com/",
+            "desc": "提供沪深港美股票实时行情、实战交流、实盘交易。",
+            "icon": "https://xueqiu.com/favicon.ico",
+            "name": "雪球"
+          },
+          {
+            "tag": "财经",
+            "url": "https://www.jiemian.com/",
+            "desc": "中国具有影响力的原创财经新媒体，以财经、商业新闻为核心",
+            "icon": "https://www.jiemian.com/favicon.ico",
+            "name": "界面新闻-只服务于独立思考的人群"
+          },
+          {
+            "tag": "财经",
+            "url": "http://www.ftchinese.com/",
+            "desc": "英国《金融时报》唯一的非英语网站，致力于向中国商业菁英和企业决策者及时提供来自全球的商业、经济、市场、管理和科技新闻",
+            "icon": "http://www.ftchinese.com/favicon.ico",
+            "name": "FT中文网 － 全球财经精粹",
+            "disabled": true
+          },
+          {
+            "url": "https://danjuanapp.com/djmodule/value-center?channel=1300100141",
+            "desc": "指数估值",
+            "name": "蛋卷指数估值"
+          },
+          {
+            "url": "https://wglh.com/",
+            "desc": "乌龟量化官网，A股上市公司股票的历史市盈率PE走势图，上证指数和沪深300指数的历史市盈率PE走势图，行业估值",
+            "name": "乌龟量化"
+          },
+          {
+            "url": "https://diary.jin10.com/square",
+            "desc": "外汇交易日记，期货交易日记，投资交易日记",
+            "name": "交易者日记"
+          }
+        ],
+        "title": "财经"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "url": "https://www.smzdm.com/",
+            "desc": "购物先上值得买_购物门户",
+            "icon": "https://www.smzdm.com/favicon.ico",
+            "name": "什么值得买"
+          },
+          {
+            "url": "https://2.taobao.com/",
+            "desc": "淘宝二手 - 轻松卖闲置，放心淘二手",
+            "icon": "https://2.taobao.com/favicon.ico",
+            "name": "闲鱼"
+          },
+          {
+            "url": "http://you.163.com/",
+            "desc": "为中国消费者甄选天下优品",
+            "icon": "http://you.163.com/favicon.ico",
+            "name": "严选"
+          },
+          {
+            "url": "https://just998.com/price?url=about%3Ablank&union=",
+            "desc": "输入商品详情地址查看历史价格趋势",
+            "name": "历史价格查询工具"
+          }
+        ],
+        "title": "购物优惠"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "url": "https://zh.wikihow.com/",
+            "desc": "生活百科 最高质量的指导手册。无论您想做什么，我们的多语种指导手册都可以为您提供免费的逐步指导。",
+            "icon": "https://zh.wikihow.com/favicon.ico",
+            "name": "wikiHow - 生活手册"
+          },
+          {
+            "url": "http://www.xiachufang.com/",
+            "desc": "菜谱,美食,烹饪,下厨房",
+            "icon": "http://www.xiachufang.com/favicon.ico",
+            "name": "下厨房"
+          },
+          {
+            "url": "https://www.kuaidi100.com/",
+            "desc": "快递100-查快递,寄快递,上快递100",
+            "icon": "https://www.kuaidi100.com/favicon.ico",
+            "name": "快递查询"
+          },
+          {
+            "url": "http://www.mvyxws.com/",
+            "desc": "医学微视-中国医学科普微视频百科全书",
+            "icon": "http://www.mvyxws.com/favicon.ico",
+            "name": "医学微视"
+          },
+          {
+            "url": "http://www.5h.com/",
+            "desc": "5号网-养生美容亲子-为健康美丽播种",
+            "icon": "http://www.5h.com/favicon.ico",
+            "name": "5号网-养生美容亲子-为健康美丽播种"
+          },
+          {
+            "url": "https://stagepeek.live/zh-CN/",
+            "desc": "通过 2D 演唱会座位图和 3D 舞台视角模拟，查看不同座位的观演视野。",
+            "name": "StagePeek"
+          },
+          {
+            "url": "https://jingxuan-fuye.pages.dev/tools/sidehustle-check/",
+            "desc": "根据空闲时间、预算和技能等条件，推荐三个副业方向及第一周可尝试的任务。",
+            "name": "精选副业方向测评"
+          },
+          {
+            "url": "https://kismets.ai/zuo/?room=rain",
+            "desc": "在雨声中定时静坐，也可以和朋友一起坐一会儿，无需注册。",
+            "name": "坐一会儿 · 雨亭"
+          }
+        ],
+        "title": "生活工具"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "url": "https://zzkia.noddl.me/",
+            "desc": "诺基亚短信图片生成",
+            "name": "诺基亚图片生成"
+          },
+          {
+            "url": "https://www.hi2future.com/",
+            "desc": "这封信，给未来的自己，问问当初的梦想是否还在坚持；这封信，给未来的爱人，让他/她看到你十年不变的爱恋。",
+            "name": "时光邮局"
+          },
+          {
+            "url": "https://www.allhistory.com/",
+            "desc": "全历史(Allhistory）以AI知识图谱为核心引擎，通过高度时空化、关联化数据的方式构造及展现数字人文内容，尤其是历史知识。让用户沉浸在纵横开阔、左图右史的（历史、人文、社科等）知识海洋中。",
+            "name": "全历史"
+          },
+          {
+            "url": "https://quickdraw.withgoogle.com/#",
+            "desc": "与电脑玩你画我猜",
+            "name": "神经网络能学会辨识涂鸦吗？"
+          },
+          {
+            "url": "https://jikipedia.com/",
+            "desc": "小鸡词典，是一个基于梗文化的娱乐科普社区。在这里可以紧跟网络热梗，发现新鲜爆笑梗图，遇到不懂的梗还可以快速查询含义。这里没有谜语人，没有小编体，无论是拼音缩写还是小众黑话，都可以帮你答疑解惑，是网上冲浪的必备手册。",
+            "name": "小鸡词典"
+          },
+          {
+            "url": "https://antgames.ai/zh/",
+            "desc": "原创免费网页游戏合集，包含战舰工坊、桥梁压力测试等游戏，可直接在浏览器游玩。",
+            "name": "蚂蚁游戏 (Ant Games)"
+          }
+        ],
+        "title": "有趣"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "url": "https://wallhere.com/",
+            "desc": "世界著名的壁纸网站之一",
+            "name": "wallhere"
+          },
+          {
+            "url": "https://wall.alphacoders.com/?lang=Chinese",
+            "desc": "一家壁纸社区。浏览和下载高清桌面背景、手机壁纸，留下赞和评论。",
+            "name": "Wallpaper Abyss - 高清壁纸, 桌面背景"
+          },
+          {
+            "url": "https://typlog.com/podlist/",
+            "desc": "发现与推荐高质量的中文独立播客",
+            "name": "中国独立博客"
+          }
+        ],
+        "title": "其他"
+      }
+    ],
+    "icon": "icon-tubiaozhizuomobanyihuifu-",
+    "title": "生活",
+    "listed": true,
+    "description": "生活导航汇集新闻、财经、购物和日常服务。看热点可用今日热榜，查菜谱可用下厨房，查包裹可用快递查询。"
+  },
+  {
+    "id": "films",
+    "sub": [
+      {
+        "icon": "icon-yingshi",
+        "item": [
+          {
+            "url": "https://www.bilibili.com/",
+            "desc": "bilibili是国内知名的视频弹幕网站，这里有最及时的动漫新番，最棒的ACG氛围。",
+            "icon": "https://www.bilibili.com/favicon.ico",
+            "name": "B站"
+          },
+          {
+            "url": "https://www.dmys1.com/",
+            "desc": "大米星球-最新Netflix新剧_韩国电影免费在线观看",
+            "name": "大米星球"
+          },
+          {
+            "url": "https://www.btnull.org/",
+            "desc": "BTNull - 无名小站",
+            "name": "片库网"
+          },
+          {
+            "url": "https://www.007ts.me/",
+            "desc": "免VIP抢先观看最新好看的电影和电视剧",
+            "name": "零零七影视"
+          },
+          {
+            "url": "http://www.yizidy.com/index.html",
+            "desc": "椅子电影网--好看的电影就在椅子电影",
+            "name": "椅子电影网"
+          },
+          {
+            "url": "https://www.ikandy.fun/",
+            "desc": "爱看电影网",
+            "name": "爱看电影网"
+          }
+        ],
+        "title": "综合"
+      },
+      {
+        "icon": "icon-yingshi",
+        "item": [
+          {
+            "url": "http://www.nicotv.me/",
+            "desc": "宅男腐女们最喜爱的动漫交流互动平台",
+            "icon": "http://img.kingsnug.cn/favicon.ico",
+            "name": "妮可"
+          },
+          {
+            "url": "http://www.luoxu.cc/",
+            "desc": "樱花动漫拥有上万的高清动漫资源，有日漫、日本动漫、国漫、欧美动漫、动漫电影等资源、无须注册、高速在线播放、更新及时的专业在线樱花动漫站，我们致力为所有动漫迷们提供最好看的动漫。",
+            "name": "樱花动漫"
+          },
+          {
+            "url": "http://www.ntdm8.com/",
+            "desc": "NT动漫，专注的动漫的网站，立志为广大动漫迷提供一个在线看动漫的好平台。",
+            "name": "NT动漫"
+          },
+          {
+            "url": "http://www.mxdm.cc/",
+            "desc": "MX动漫-专注在线动漫的樱花动漫备用网站",
+            "name": "MX动漫"
+          },
+          {
+            "url": "http://www.kisssub.org/",
+            "desc": "爱恋BT分享站，动画～漫画～游戏～动漫音乐～片源（RAW）～各类ACG资源聚集地",
+            "icon": "http://www.kisssub.org/favicon.ico",
+            "name": "爱恋动漫BT下载"
+          },
+          {
+            "url": "http://www.acfun.cn/",
+            "desc": "AcFun是一家弹幕视频网站，致力于为每一个人带来欢乐",
+            "icon": "http://www.acfun.cn/favicon.ico",
+            "name": "A站"
+          },
+          {
+            "url": "http://www.milimili.tv/",
+            "desc": "咪哩咪哩 - 好看的动漫,日本动漫和后宫动漫在线观看",
+            "name": "M站2"
+          },
+          {
+            "url": "http://www.silisili.cc/",
+            "desc": "嘶哩嘶哩-萌导航_silisili.cc | 您的私人二次元导航姬",
+            "name": "S站"
+          },
+          {
+            "url": "https://mikanani.me/",
+            "desc": "新一代的动漫下载站",
+            "icon": "https://mikanani.me/Images/favicon.ico?v=2",
+            "name": "蜜柑计划"
+          },
+          {
+            "url": "https://vivyv.com/",
+            "desc": "在线浏览和观看动漫番剧。",
+            "name": "vivyTV"
+          }
+        ],
+        "title": "动漫"
+      },
+      {
+        "icon": "icon-yingshi",
+        "item": [
+          {
+            "url": "http://kmeiju7.com/",
+            "desc": "在线免费观看高清美剧的中文美剧网，播放速度快，热门美剧第一时间更新，美剧迷们最喜欢的中文字幕在线免费观看美剧网站。",
+            "name": "AG美剧"
+          },
+          {
+            "url": "https://www.icezmz.com/",
+            "desc": "最新英剧下载 英剧字幕 英剧在线观看",
+            "icon": "https://www.icezmz.com/favicon.ico",
+            "name": "冰冰字幕组"
+          },
+          {
+            "url": "http://sskzmz.com/",
+            "desc": "SSK字幕组是最好的字幕组之一",
+            "icon": "http://sskzmz.com/favicon.ico",
+            "name": "SSK字幕组"
+          },
+          {
+            "url": "http://www.zimuxia.cn/",
+            "desc": "做国内最好的字幕组",
+            "icon": "http://www.zimuxia.cn/wp-content/uploads/2016/03/cropped-logo2-32x32.png",
+            "name": "FIX字幕侠"
+          },
+          {
+            "url": "https://www.hanfan.cc/hanju/",
+            "desc": "提供最新韩剧下载，韩剧排行榜，热门韩剧资讯，剧情介绍，幕后花絮等精彩内容。",
+            "icon": "https://www.hanfan.cc/favicon.ico",
+            "name": "韩饭网"
+          }
+        ],
+        "title": "国外"
+      },
+      {
+        "icon": "icon-yingshi",
+        "item": [
+          {
+            "url": "https://www.dytt8.net/",
+            "desc": "免费电影下载,电影下载,最新电影",
+            "name": "电影天堂"
+          },
+          {
+            "url": "https://gaoqing.fm/",
+            "desc": "高清电台每天关注高清电影的720p高清、1080p高清、蓝光原盘高清、高清3d高清、高清mv的磁力链接下载、在线直播、预告片及资讯，是高清电影下载的电影天堂！",
+            "name": "高清电台"
+          }
+        ],
+        "title": "下载"
+      },
+      {
+        "icon": "icon-yingshi",
+        "item": [
+          {
+            "url": "http://www.mvcat.com/",
+            "desc": "电影推荐,经典电影,好看电影,好电影,必看电影,电影网,影猫,影音猫",
+            "icon": "http://www.mvcat.com/img/logo_appicon.png",
+            "name": "电影推荐 · MVCAT"
+          },
+          {
+            "url": "http://www.administrator5.com/",
+            "desc": "★【全能会员视频解析_视频云解析平台_视频解析云平台_无名小站解析网站】",
+            "icon": "http://www.administrator5.com/favicon.ico",
+            "name": "无名小站"
+          },
+          {
+            "url": "https://www.missevan.com/",
+            "desc": "M站(猫耳FM)是第一家弹幕音图站,同时也是中国声优基地,在这里可以听电台,音乐,翻唱,小说和广播剧,用二次元声音连接三次元.",
+            "icon": "https://www.missevan.com/images/index/favicon.ico",
+            "name": "M站"
+          },
+          {
+            "url": "https://tonzhon.com/",
+            "desc": "铜钟是一个纯粹的音乐网站, 没有干扰, 可以让你方便地听歌, 专注于学习和工作.",
+            "name": "铜钟音乐"
+          }
+        ],
+        "title": "其他"
+      }
+    ],
+    "icon": "icon-dianying",
+    "title": "影视",
+    "listed": true,
+    "description": "影视导航按综合视频、动漫和海外剧集等类型整理入口。找观影片单可查看 MVCAT，浏览视频和动画可从 B站开始。"
+  },
+  {
+    "id": "tools",
+    "sub": [
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "url": "https://www.appinn.com/",
+            "desc": "分享免费、小巧、实用、有趣、绿色的软件",
+            "icon": "https://www.appinn.com/favicon.ico",
+            "name": "小众软件"
+          },
+          {
+            "url": "http://www.cnplugins.com/",
+            "desc": "解决Chrome应用商店谷歌商店打不开的问题，无需翻墙直接下载Chrome插件",
+            "icon": "http://www.cnplugins.com/favicon.ico",
+            "name": "Chrome插件"
+          },
+          {
+            "url": "https://greasyfork.org/zh-CN",
+            "desc": "这里是一个提供用户脚本的网站",
+            "icon": "https://greasyfork.org/assets/blacklogo16-bc64b9f7afdc9be4cbfa58bdd5fc2e5c098ad4bca3ad513a27b15602083fd5bc.png",
+            "name": "油猴脚本"
+          },
+          {
+            "url": "https://getitfree.cn/",
+            "desc": "提供正版软件限时免费信息为途径,引导用户养成使用正版软件的习惯,以此促进国内版权氛围的改进。",
+            "icon": "https://getitfree.cn/wp-content/uploads/favicon.ico",
+            "name": "正版中国 | 正版软件限时免费"
+          },
+          {
+            "url": "https://www.fosshub.com/",
+            "desc": "下载开源与免费软件。No adware, no spyware, no bundles, no malware, fast downloads, free services and a single ad.",
+            "icon": "https://www.fosshub.com/favicon.ico",
+            "name": "FossHUB--Download Open Source and Free Software."
+          }
+        ],
+        "title": "软件/插件"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "url": "https://navisec.it/",
+            "desc": "网络安全人员的上网导航",
+            "icon": "https://navisec.it/favicon.ico",
+            "name": "纳威安全导航"
+          },
+          {
+            "url": "http://ilxdh.com/",
+            "desc": "龙轩导航提供最快捷的资源平台，让你迅速找到想要的资源，准确又方便快捷",
+            "icon": "http://ilxdh.com/favicon.ico",
+            "name": "龙轩导航"
+          },
+          {
+            "url": "http://www.alloyteam.com/nav/",
+            "desc": "Web前端导航",
+            "icon": "http://www.alloyteam.com/favicon.ico",
+            "name": "Web前端导航"
+          },
+          {
+            "url": "http://www.1nami.com/",
+            "desc": "学习网站，学习网站导航，1纳米",
+            "icon": "http://www.1nami.com/favicon.ico",
+            "name": "1纳米学习网站导航"
+          },
+          {
+            "url": "http://guozhivip.com/",
+            "desc": "果汁导航",
+            "icon": "http://guozhivip.com/favicon.ico",
+            "name": "果汁导航"
+          },
+          {
+            "url": "http://hao.199it.com/",
+            "desc": "，以大数据产业为主，大数据工具为辅，给用户提供一个更加快速找到大数据相关的工具",
+            "icon": "http://hao.199it.com/favicon.ico",
+            "name": "大数据导航"
+          },
+          {
+            "url": "https://dh.woshipm.com/",
+            "desc": "产品经理导航|运营导航|设计师导航-阿猫阿狗导航",
+            "icon": "https://dh.woshipm.com/favicon.ico",
+            "name": "阿猫阿狗导航"
+          },
+          {
+            "url": "http://www.world68.com/",
+            "desc": "国外网站大全即世界各国网址大全，国外网站大全收录100多个国家知名网站，包括美国、中国(含香港台湾)、英国、法国、德国、日本、韩国、泰国、印度、俄罗斯、澳大利亚等。",
+            "icon": "http://www.world68.com/favicon.ico",
+            "name": "国外网站大全 - 世界各国网址大全,世界的,你我的!"
+          }
+        ],
+        "title": "导航"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "url": "https://www.remove.bg/zh",
+            "desc": "图片背景消除",
+            "name": "图片背景消除"
+          },
+          {
+            "url": "https://www.wenshushu.cn/",
+            "desc": "文叔叔，免费空间 40GB，一款永不限速的云存储产品。传文件、收文件、网盘，还支持历史记录等高级功能。",
+            "name": "文叔叔 - 传文件，找文叔叔（大文件、永不限速）"
+          },
+          {
+            "url": "https://www.photopea.com/",
+            "desc": "Open and edit PSD, XCF, Sketch (Photoshop, Gimp and Sketch) or any other image files. Inspect PSD and Sketch files. Convert Sketch to PSD. Apply photo effects and filters. A perfect alternative to Photoshop or Gimp.",
+            "icon": "https://www.photopea.com/promo/thumb256.png",
+            "name": "在线photoshop"
+          },
+          {
+            "url": "https://tool.lu/",
+            "desc": "程序员的工具箱",
+            "icon": "https://tool.lu/favicon.ico",
+            "name": "在线工具"
+          },
+          {
+            "url": "https://www.toolfk.com/",
+            "desc": "在线开发工具,Linux在线命令,在线脑图,JSON代码格式化,PHP混淆/加密/解密工具,在线并发,在线JS/CSS/HTML格式化/压缩。 ,程序猿的在线工具箱",
+            "icon": "https://www.toolfk.com/tools/images/icon.png",
+            "name": "ToolFk程序员在线开发工具"
+          },
+          {
+            "url": "http://tool.c7sky.com/",
+            "desc": "小影的工具箱",
+            "icon": "http://tool.c7sky.com//favicon.ico",
+            "name": "Toolbox"
+          },
+          {
+            "url": "https://smallpdf.com/",
+            "desc": "A Free Solution to all your PDF Problems",
+            "icon": "https://smallpdf.com/favicon.ico",
+            "name": "PDF文件转换"
+          },
+          {
+            "url": "https://www.hipdf.cn/",
+            "desc": "一站式在线PDF解决方案",
+            "icon": "https://www.hipdf.cn/favicon.ico",
+            "name": "Hipdf"
+          },
+          {
+            "url": "https://doc2x.noedgeai.com/",
+            "desc": "AI文档解析与翻译，将PDF、扫描件和图片转换为Word、Markdown、LaTeX，识别数学公式与表格。需账号，提供有限免费用量和付费升级，文件在云端处理。",
+            "name": "Doc2X"
+          },
+          {
+            "url": "https://whizi.io/",
+            "desc": "订阅制多模型 AI 工作台，支持在同一对话中切换 GPT、Claude、Gemini 等模型，也可并排比较回复。",
+            "name": "Whizi"
+          },
+          {
+            "url": "https://moerouter.com/",
+            "desc": "使用一个 API Key 调用 Claude、GPT、Gemini 等模型，兼容 OpenAI 和 Anthropic 接口，按用量以人民币计费。",
+            "name": "MoeRouter"
+          },
+          {
+            "url": "https://www.pexels.com/",
+            "desc": "在线搜图-英文",
+            "icon": "https://www.pexels.com/favicon.ico",
+            "name": "Pexels"
+          },
+          {
+            "url": "https://tinyjpg.com/",
+            "desc": "图片压缩",
+            "icon": "https://tinyjpg.com/favicon.ico",
+            "name": "图片压缩"
+          },
+          {
+            "url": "https://www.apowersoft.cn/free-online-screen-recorder",
+            "desc": "Apowersoft在线录屏 - 免费高清录屏工具，无水印，无需下载",
+            "icon": "https://cdn.aoscdn.com/img/online-screen-recorder/logo.png?de85",
+            "name": "Apowersoft在线录屏"
+          },
+          {
+            "url": "https://exif.tuchong.com/",
+            "desc": "无需下载安装任何软件，直接上传图片即可查看EXIF",
+            "icon": "https://exif.tuchong.com/favicon.ico",
+            "name": "图虫EXIF查看器"
+          },
+          {
+            "url": "https://carbon.now.sh/",
+            "desc": "代码图片生成",
+            "icon": "https://carbon.now.sh/static/favicon.ico",
+            "name": "carbon--代码图片生成"
+          },
+          {
+            "url": "http://coolaf.com/tool/port",
+            "desc": "在线端口检测,端口扫描,端口开放检查-在线工具-postjson",
+            "icon": "http://coolaf.com/favicon.ico",
+            "name": "postjson--端口检测"
+          },
+          {
+            "url": "https://www.yougetsignal.com/tools/open-ports/",
+            "desc": "国外端口检测",
+            "icon": "https://www.yougetsignal.com/favicon.ico",
+            "name": "国外端口扫描"
+          },
+          {
+            "url": "https://cn.office-converter.com/",
+            "desc": "免费在线转换视频,在线音频转换,在线图形转换,在线文档转换和在线压缩格式.",
+            "icon": "https://cn.office-converter.com/images/favicon.ico",
+            "name": "免费在线文件转换器"
+          },
+          {
+            "url": "https://screendump.techulus.com/",
+            "desc": "输入url，即可截取网页图片，支持各种屏幕尺寸的截屏",
+            "icon": "https://screendump.techulus.com/favicon.ico",
+            "name": "在线网页截屏"
+          },
+          {
+            "url": "https://www.zhangxinxu.com/sp/base64.html",
+            "desc": "任意文件转base64-直接拖进来",
+            "name": "任意文件转base64-直接拖进来"
+          },
+          {
+            "url": "https://www.deepl.com/translator",
+            "desc": "据称比谷歌翻译更精确的翻译器",
+            "name": "Deepl翻译器"
+          },
+          {
+            "url": "https://web.baimiaoapp.com/",
+            "desc": "白描，像猫一样灵动的扫描识别神器。简洁高效的ocr文字识别应用与文件扫描软件，拍照取字高效确度，高清晰的文件扫描，可生成PDF，包含iOS版，安卓版，小程序版，网页版。",
+            "name": "白描网页版"
+          },
+          {
+            "url": "https://d.qianzhan.com/xdata/xchart",
+            "desc": "在线图表编辑_免费图表生成_HighCharts图表_前瞻数据库",
+            "name": "在线图表编辑"
+          },
+          {
+            "url": "https://cloudconvert.com/",
+            "desc": "在线文件格式转化",
+            "name": "在线文件格式转化"
+          },
+          {
+            "url": "https://supabase.com/",
+            "desc": "Create a backend in less than 2 minutes. Start your project with a Postgres Database, Authentication, instant APIs, Realtime subscriptions and Storage.",
+            "name": "快速生成服务"
+          },
+          {
+            "url": "https://www.suiyongsuiqi.com/zh/",
+            "desc": "5年经验老司机69伙伴的随用随弃，永久免费提供临时手机号接码。一次性手机短信验证码接收服务，使用虚拟号码保护个人隐私、免除信息打扰。",
+            "name": "在线隐私保护工具"
+          },
+          {
+            "url": "https://www.clearcode.cn/",
+            "desc": "一个在线接收短信验证码的网站",
+            "name": "无敌云短信"
+          },
+          {
+            "url": "https://cv.devtool.tech/app",
+            "desc": "在线免费简历",
+            "name": "一纸简历"
+          },
+          {
+            "url": "https://net.anagnoraxis.com/",
+            "desc": "查看网络出口，比较多次 HTTPS 采样结果，检测 IPv4 和 IPv6 连通性，也可单独查询 DNS。",
+            "name": "Anagnoraxis 网络检测"
+          }
+        ],
+        "title": "在线工具"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "url": "https://www.xiaoso.net/",
+            "desc": "专注于百度云网盘、微盘、文库、在线视频网站的资源嗅探和搜索",
+            "icon": "https://www.xiaoso.net/favicon.ico",
+            "name": "小不点搜索"
+          },
+          {
+            "url": "https://www.laisoyixia.com/",
+            "desc": "网盘搜索引擎，资源问答平台",
+            "name": "来搜一下-网盘搜索"
+          },
+          {
+            "url": "http://www.sobaidupan.com/",
+            "desc": "是基于百度云搜索，最大的百度云盘资源搜索中心",
+            "icon": "http://www.sobaidupan.com/favicon.ico",
+            "name": "搜百度盘"
+          },
+          {
+            "url": "https://www.xiaobaipan.com/",
+            "desc": "小白盘百度网盘搜索",
+            "icon": "https://www.xiaobaipan.com/favicon.ico",
+            "name": "小白盘"
+          },
+          {
+            "url": "https://www.dashengpan.com/",
+            "desc": "网盘搜索，就用大圣盘 - 最好用的百度网盘搜索引擎",
+            "name": "大圣盘"
+          }
+        ],
+        "title": "网盘搜索"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "url": "https://zty.pe/",
+            "desc": "在线打字游戏",
+            "icon": "https://zty.pe/media/favicon.png",
+            "name": "z-type"
+          },
+          {
+            "url": "https://www.typingclub.com/",
+            "desc": "打字练习",
+            "icon": "https://www.typingclub.com/m/corp2/img/favicon.png",
+            "name": "打字练习"
+          },
+          {
+            "url": "https://sp.linci.co/",
+            "desc": "双拼练习",
+            "icon": "https://sp.linci.co/favicon.ico",
+            "name": "双拼练习"
+          },
+          {
+            "url": "https://api.ihint.me/shuang/",
+            "desc": "双拼练习",
+            "icon": "https://api.ihint.me/shuang/favicon.ico",
+            "name": "双拼练习"
+          }
+        ],
+        "title": "打字练习"
+      },
+      {
+        "icon": "icon-router",
+        "item": [
+          {
+            "url": "http://receivefreesms.com/",
+            "desc": "Receive FREE SMS online 国外手机号免费接收短信",
+            "icon": "http://receivefreesms.com/favicon.ico",
+            "name": "Receive FREE SMS online"
+          },
+          {
+            "url": "https://www.suiyongsuiqi.com/zh/mail/",
+            "desc": "临时邮箱、免费临时邮箱、临时十分钟邮箱、隐私邮箱、24小时邮箱",
+            "name": "临时邮箱"
+          },
+          {
+            "url": "http://24mail.chacuo.net/",
+            "desc": "临时邮箱、免费临时邮箱、临时十分钟邮箱、隐私邮箱、24小时邮箱",
+            "name": "临时邮箱chacuo"
+          },
+          {
+            "url": "https://www.asklib.com/",
+            "desc": "考试题库,题库,尔雅通识课,尔雅通识课题库,尔雅,中级职称,职业资格考试,公务员考试,超星,慕课,机器人问答库,问答库",
+            "icon": "https://www.asklib.com/favicon.ico",
+            "name": "问答库_做最有用的题库问答学习平台"
+          },
+          {
+            "url": "https://msdn.itellyou.cn/",
+            "desc": "MSDN, 我告诉你",
+            "name": "MSDN, 我告诉你"
+          },
+          {
+            "url": "https://mijisou.com/",
+            "desc": "这是一个 不追踪 你的搜索引擎",
+            "name": "秘迹搜索"
+          },
+          {
+            "url": "https://carbon.now.sh/",
+            "desc": "创建并共享源代码的精美图片。开始输入文件或将文件放入文本区域以开始使用。",
+            "name": "代码图片生成"
+          },
+          {
+            "url": "https://www.iosicongallery.com/",
+            "desc": "IOS应用图标搜索查看",
+            "name": "IOS应用图标"
+          },
+          {
+            "url": "https://index.baidu.com/v2/index.html#/",
+            "desc": "百度指数是以百度海量网民行为数据为基础的数据分享平台。在这里，你可以研究关键词搜索趋势、洞察网民兴趣和需求、监测舆情动向、定位受众特征。",
+            "name": "百度指数"
+          }
+        ],
+        "title": "其他工具"
+      }
+    ],
+    "icon": "icon-tool",
+    "title": "工具",
+    "listed": true,
+    "description": "工具导航收录文档转换、图片处理和开发工具。提取论文公式可用 Doc2X，编辑 PSD 可用 Photopea，制作代码图片可用 Carbon。"
+  }
+]

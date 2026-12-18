@@ -1,8 +1,6 @@
 import { metadataFor } from "@/utils/seo";
-import { sites } from "@/data";
+import { often, sites } from "@/data";
 import { guides } from "@/data/guides";
-import { groupsSchema } from "@/data/schema";
-import homeData from "@/data/often.json";
 import Search from "@/components/Search";
 import Scene from "@/components/Scene";
 import Dashboard from "@/components/Dashboard";
@@ -20,10 +18,7 @@ export const metadata = metadataFor(
 );
 
 export default function Home() {
-  const catalog = [
-    ...sites,
-    ...groupsSchema.parse(homeData).flatMap((g) => g.item),
-  ];
+  const catalog = [...sites, ...often.flatMap((g) => g.item)];
   return (
     <>
       <section className="hero">

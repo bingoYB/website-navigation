@@ -1,0 +1,38 @@
+name: 推荐网站
+description: 推荐一个网站加入仙人指路导航
+title: "网站自荐｜"
+labels: ["site-submission"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: 网址
+      placeholder: https://
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: 网站名称
+    validations:
+      required: true
+  - type: textarea
+    id: desc
+    attributes:
+      label: 网站简介
+      description: 一两句话说明网站能做什么。
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 建议分类
+      options: [学习, 生活, 影视, 工具, 不确定]
+      default: 4
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: 补充说明
+      description: 是否免费、需不需要注册、与网站的关系等。
