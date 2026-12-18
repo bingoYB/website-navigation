@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>仙人指路</title>
+  <circle cx="50" cy="50" r="49" fill="#f2f6fb"/>
+<clipPath id="disc"><circle cx="50" cy="50" r="49"/></clipPath>
+<g clip-path="url(#disc)">
+<circle fill="#fcd133" cx="67" cy="21" r="12"/>
+<path fill="#839bb2" d="M21 69Q48 60 71 39C78 32 80 32 84 37L106 54V98H0Z"/>
+<path fill="#303b49" d="M-6 58C12 50 28 24 35 15Q38 12 41 16C54 34 62 55 100 66V102H0Z"/>
+<path fill="#ffffff" d="M39 27C19 57 82 51 67 72C63 78 51 85 48 102L22 98C33 81 68 72 54 65C36 55 16 55 39 27Z"/>
+</g>
+</svg>

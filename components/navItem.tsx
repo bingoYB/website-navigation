@@ -1,76 +1,198 @@
-// const getIconApiUrl = 'https://api.webmasterapi.com/v1/favicon/ENwLmFQiEWTLBzbU/'
-// const getIconApiUrl = 'https://api.clowntool.cn/getico/?url='
-// const getIconApiUrl = 'https://api.qqsuu.cn/api/favicon/get.php?url='
-// const getIconApiUrl = 'http://statics.dnspod.cn/proxy_favicon/_/favicon?domain='
+"use client";
+import { Star, ArrowUpRight, BookOpen, Search, X } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import type { Group, Site } from "@/data/schema";
+import { createSearch } from "@/utils/search";
+import SiteIcon from "./SiteIcon";
+import { useFavorites } from "./Favorites";
 
-import webData from "@/data";
-import { getWebsiteIcon } from "@/utils/getWebsiteIcon";
-import Image from "next/image";
-
-export default function NavItem(props: {
-  data: typeof webData.navData[number]["sub"];
+import { displayName, summary } from "@/utils/display";
+export function Card({
+  site,
+  slug,
+  home = false,
+}: {
+  site: Site;
+  slug?: string;
+  home?: boolean;
 }) {
+  const { items, save } = useFavorites();
+  const saved = items.some((item) => item.url === site.url);
+  const name = displayName(site.name);
+  const desc = summary(site.name, site.desc);
   return (
-    <div className='block block-list'>
-      {props.data.map((el, index) => (
-        <section
-          className='section'
-          data-title={el.title}
-          key={index + el.title}
+    <article className="card">
+      <a
+        href={site.disabled ? undefined : site.url}
+        aria-disabled={site.disabled}
+        data-outbound=""
+        target="_blank"
+        rel="nofollow noopener noreferrer"
+        title={site.name + " · " + site.desc}
+      >
+        <SiteIcon {...site} />
+        <div className="card-body">
+          <strong>{name}</strong>
+          <span>{site.disabled ? "暂时失效" : desc}</span>
+        </div>
+        {home && <ArrowUpRight className="out" size={16} />}
+      </a>
+      {!home && !site.disabled && (
+        <button
+          aria-pressed={saved}
+          aria-label={(saved ? "移出常用 · " : "加入常用 · ") + name}
+          title={saved ? "移出常用" : "加入常用"}
+          className="pin"
+          onClick={() =>
+            save(
+              saved
+                ? items.filter((s) => s.url !== site.url)
+                : [...items, site],
+            )
+          }
         >
-          <div className='title'>
-            {/* {{!-- <div className="title-icon"><i className="iconfont {{icon}}"></i></div> --}} */}
-            <h2 className='title-text'>{el.title}</h2>
-          </div>
-          <div className='list'>
-            <div className='card-wrapper'>
-              <div className='pure-g'>
-                {el.item.map((ii, iindex) => (
-                  <div
-                    key={iindex + ii.name}
-                    className='pure-u-lg-1-4 pure-u-md-1-3 pure-u-sm-23-24 pure-u-1-2'
-                  >
-                    <div
-                      className='card hint--bottom hint--bounce hint--medium'
-                      aria-label={ii.desc}
-                    >
-                      {ii.disabled ? (
-                        <div className='diabled-item-badge'>失效</div>
-                      ) : (
-                        ""
-                      )}
-                      <a
-                        href={ii.url}
-                        rel='nofollow'
-                        target='_blank'
-                        className={`card-default ${
-                          ii.disabled ? "web-disabled" : ""
-                        }`}
-                      >
-                        <div>
-                          <Image
-                            className='card-icon'
-                            alt='loading'
-                            src={getWebsiteIcon(ii.url)}
-                            width={32}
-                            height={32}
-                          />
-                          <div className='card-main'>
-                            <div className='card-name'>{ii.name}</div>
-                            <div style={{ width: "100%" }}>
-                              <div className='card-des'>{ii.desc}</div>
-                            </div>
-                          </div>
-                        </div>
-                      </a>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+          <Star size={16} fill={saved ? "currentColor" : "none"} />
+        </button>
+      )}
+      {slug && (
+        <Link
+          className="guide-link"
+          href={"/tools/" + slug}
+          aria-label={name + " 使用指南"}
+          prefetch={false}
+        >
+          <BookOpen size={13} />
+          指南
+        </Link>
+      )}
+    </article>
+  );
+}
+
+export default function NavItem({
+  tab,
+  description,
+  data,
+  title,
+  links,
+}: {
+  tab: string;
+  description: string;
+  data: Group[];
+  title: string;
+  links: Record<string, string>;
+}) {
+  const [query, setQuery] = useState("");
+  const search = useMemo(
+    () => createSearch(data.flatMap((group) => group.item)),
+    [data],
+  );
+  const results = search(query);
+  // Filtering replaces the anchored sections. Restore them before jumping.
+  useEffect(() => {
+    const jump = (event: CustomEvent<string>) => {
+      if (!query.trim()) return;
+      setQuery("");
+      requestAnimationFrame(() =>
+        document.getElementById(event.detail)?.scrollIntoView(),
+      );
+    };
+    window.addEventListener("jump-group", jump);
+    return () => window.removeEventListener("jump-group", jump);
+  }, [query]);
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const link = document.querySelector<HTMLElement>(".subnav a[aria-current]");
+    const nav = link?.parentElement;
+    if (link && nav && nav.scrollWidth > nav.clientWidth) {
+      nav.scrollLeft =
+        link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2;
+    }
+  }, [active]);
+  useEffect(() => {
+    if (query.trim()) return;
+    const groups = Array.from(
+      document.querySelectorAll<HTMLElement>(".category-section"),
+    );
+    const update = () => {
+      const bottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 2;
+      let index = 0;
+      groups.forEach((group, i) => {
+        if (group.getBoundingClientRect().top <= 168) index = i;
+      });
+      setActive(bottom ? groups.length - 1 : index);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, [query]);
+  return (
+    <div className="wrap categories">
+      <div className="category-banner">
+        <h1>{title}导航</h1>
+        <label className="filter">
+          <Search size={17} />
+          <input
+            aria-label="筛选当前分类"
+            placeholder={"搜索" + title + "网站"}
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+          />
+          {query && (
+            <button aria-label="清空筛选" onClick={() => setQuery("")}>
+              <X size={16} />
+            </button>
+          )}
+        </label>
+      </div>
+      {query.trim() ? (
+        <section className="category-section">
+          <h2 role="status">
+            {results.length ? "搜索结果" : "没有匹配的网站"}
+            <small>{results.length}</small>
+          </h2>
+          <div className="grid">
+            {results.map((site) => (
+              <Card site={site} slug={links[site.url]} key={site.url} />
+            ))}
           </div>
         </section>
-      ))}
+      ) : (
+        <>
+          <p className="category-intro">{description}</p>
+          <nav className="subnav" aria-label="细分分类">
+            {data.map((group, i) => (
+              <a
+                aria-current={active === i ? "location" : undefined}
+                href={"#" + tab + "-" + i}
+                key={group.title}
+              >
+                {group.title}
+              </a>
+            ))}
+          </nav>
+          {data.map((group, i) => (
+            <section
+              className="category-section"
+              id={tab + "-" + i}
+              key={group.title}
+            >
+              <h2>
+                {group.title}
+                <small>{group.item.length}</small>
+              </h2>
+              <div className="grid">
+                {group.item.map((site, j) => (
+                  <Card site={site} slug={links[site.url]} key={j} />
+                ))}
+              </div>
+            </section>
+          ))}
+        </>
+      )}
     </div>
   );
 }

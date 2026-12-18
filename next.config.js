@@ -1,29 +1,10 @@
-/** @type {import('next').NextConfig} */
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+const { PHASE_PRODUCTION_BUILD } = require("next/constants");
 
-const nextConfig = {
-  exportPathMap: async function() {
-    return {
-      '/': { page: '/' },
-      '/nav/study': { page: '/nav/[tab]', query: { tab: 'study' } },
-      '/nav/life': { page: '/nav/[tab]', query: { tab: 'life' } },
-      '/nav/films': { page: '/nav/[tab]', query: { tab: 'films' } },
-      '/nav/tools': { page: '/nav/[tab]', query: { tab: 'tools' } },
-    };
-  },
-  basePath,
-  assetPrefix: basePath,
-  reactStrictMode: true,
-  output: "standalone",
-  images: {
-    unoptimized: true,
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "api.iowen.cn",
-      },
-    ],
-  },
-};
-
-module.exports = nextConfig;
+/** @returns {import('next').NextConfig} */
+module.exports = (phase) => ({
+  output: "export",
+  // Keep dev and generated types out of the published directory.
+  distDir: phase === PHASE_PRODUCTION_BUILD ? "docs" : ".next",
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || "",
+  images: { unoptimized: true },
+});
