@@ -9,13 +9,14 @@ import {
   useState,
 } from "react";
 import type { SupabaseClient, User } from "@supabase/supabase-js";
-import { X } from "lucide-react";
+import Link from "next/link";
+import { Shield, X } from "lucide-react";
 import { friendlyError, getSupabase, mayHaveSession } from "@/utils/supabase";
 import { assetPath } from "@/utils/assetPath";
 
 export const defaultFavoriteLimit = 30;
 
-type Profile = { plan: string; favorite_limit: number };
+type Profile = { plan: string; favorite_limit: number; is_admin: boolean };
 type Mode = "signin" | "signup" | "forgot" | "recover" | "account";
 type AuthState = {
   ready: boolean;
@@ -85,7 +86,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     let stale = false;
     client
       .from("profiles")
-      .select("plan,favorite_limit")
+      .select("plan,favorite_limit,is_admin")
       .eq("id", uid)
       .maybeSingle()
       .then(({ data }) => {
@@ -233,6 +234,12 @@ function AccountPanel({
             <dd>{profile?.favorite_limit ?? defaultFavoriteLimit} 个网站</dd>
           </dl>
           <p className="form-note">收藏仅自己可见，登录后在任意设备同步。</p>
+          {profile?.is_admin && (
+            <Link href="/admin" className="form-link" onClick={close}>
+              <Shield size={14} aria-hidden="true" />
+              进入管理后台
+            </Link>
+          )}
           <div className="editor-foot">
             <span />
             <button onClick={() => setMode("recover")}>修改密码</button>

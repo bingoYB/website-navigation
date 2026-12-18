@@ -56,6 +56,15 @@ export async function loadCatalog() {
   }
 }
 
+// Drop the cached catalog after an admin edit so pages show the change.
+export function refreshCatalog() {
+  try {
+    sessionStorage.removeItem(cacheKey);
+  } catch {}
+  started = false;
+  return loadCatalog();
+}
+
 export function useLoadCatalog() {
   useEffect(() => {
     loadCatalog();

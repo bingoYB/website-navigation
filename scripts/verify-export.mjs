@@ -160,7 +160,10 @@ for (const filename of htmlFiles) {
     .split(path.sep)
     .join("/")
     .replace(/\.html$/, "");
-  if (!["404", "_not-found"].includes(route)) {
+  if (route === "admin") {
+    // The admin console is private: keep it out of search engines.
+    assert.match(source, /<meta name="robots" content="noindex, nofollow"/);
+  } else if (!["404", "_not-found"].includes(route)) {
     const canonical = canonicalOrigin + "/" + (route === "index" ? "" : route);
     assert.ok(
       source.includes('rel="canonical" href="' + canonical + '"'),
