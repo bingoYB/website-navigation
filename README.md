@@ -84,12 +84,14 @@ NEXT_PUBLIC_BASE_PATH=/website-navigation npm run verify:export
 | 登录 | Supabase Auth 邮箱 + 密码（已关闭邮件验证，注册即登录） | [components/Account.tsx](components/Account.tsx) |
 | 私人收藏 | favorites 表 + RLS，仅本人可读写；数据库触发器限制条数，默认 30 | [components/Favorites.tsx](components/Favorites.tsx) |
 | 推荐网站 | Pages Function 校验 Turnstile 后创建 GitHub Issue（标签 site-submission），GitHub 发邮件通知 | [functions/api/submit.ts](functions/api/submit.ts) |
+| 失效巡检 | GitHub Actions 每天检查所有网址，连续 3 次无法访问自动标记失效，恢复后自动取消 | [scripts/check-sites.mjs](scripts/check-sites.mjs) |
+| 管理后台 | `/admin`（不公开、不收录）：网站搜索、多维筛选、批量删除；用户套餐、上限、封禁、删除 | [components/Admin.tsx](components/Admin.tsx) |
 
 Supabase 项目：`krrmxshtpajvvpuxddvw`（新加坡）。数据库密码保存在本机钥匙串 `supabase-website-navigation-db`，忘记可在 Supabase 控制台重置。
 
 ### 导航数据
 
-数据以 Supabase 为准。在 Supabase 控制台的 Table Editor 编辑 `sites`（`group_id` 指向分组，`sort` 控制顺序，`disabled` 标记失效）。
+数据以 Supabase 为准。日常在 [管理后台](https://nav.imbingo.top/admin) 增删改网站；批量调整分组或排序时，也可以在 Supabase 控制台的 Table Editor 直接编辑 `sites`（`group_id` 指向分组，`sort` 控制顺序，`disabled` 标记失效）。
 
 - 页面先用构建时的快照 [data/catalog.json](data/catalog.json) 渲染，浏览器再从 `nav_tree()` 拉取最新数据替换，所以改完刷新即可看到。
 - `npm run build` 前会自动拉取最新快照，拉取失败时沿用仓库里的快照，构建不依赖数据库在线。
@@ -99,7 +101,7 @@ Supabase 项目：`krrmxshtpajvvpuxddvw`（新加坡）。数据库密码保存�
 
 ### 收藏上限（付费扩容）
 
-每个用户在 `profiles` 表有 `plan` 和 `favorite_limit`（默认 `free` / 30）。用户只能读取自己的记录，不能修改。给某个用户扩容：
+每个用户在 `profiles` 表有 `plan` 和 `favorite_limit`（默认 `free` / 30）。用户只能读取自己的记录，不能修改。在管理后台「用户管理」里勾选用户即可修改套餐和上限，也可以直接执行 SQL：
 
 ~~~sql
 update public.profiles
@@ -121,6 +123,38 @@ node scripts/setup-secrets.mjs
 
 脚本会提示你粘贴一个 fine-grained token（仓库只选本仓库，权限 Issues: Read and write），自动创建 Turnstile 组件，并把变量写入 Cloudflare Pages 的生产和预览环境，不在屏幕或磁盘上留下密钥。
 
+### 失效巡检
+
+[site-check.yml](.github/workflows/site-check.yml) 每天 08:37（北京时间）运行 [scripts/check-sites.mjs](scripts/check-sites.mjs)，结果写入 `sites` 的 `check_status`、`check_detail`、`checked_at`、`fail_count`：
+
+| 结果 | 判定 | 处理 |
+| --- | --- | --- |
+| 正常 | 2xx/3xx | 清零失败次数；若之前被巡检标记失效，自动恢复 |
+| 需复核 | 401/403/429/503、超时、连接被重置、证书链不完整 | 只记录，不标记失效（多为反爬或海外访问受限） |
+| 无法访问 | 域名不存在、拒绝连接、证书过期或不匹配、404/410、其他 5xx | 连续 3 次后自动标记失效（`disabled_reason = 'auto'`） |
+
+有网站被自动标记时，工作流会开一个带 `link-check` 标签的 Issue，你会收到邮件。手动标记失效的网站（`disabled_reason = 'manual'`）不会被巡检自动恢复。本机试运行（不写入）：`node scripts/check-sites.mjs --dry-run`。
+
+### 管理后台
+
+`/admin` 只是一个静态页面外壳，数据读写全部由 Supabase 校验：`profiles.is_admin = true` 的账号才能修改网站、查看和管理用户（RLS 策略 + 仅管理员可调用的 `admin_*` 函数）。页面带 `noindex`，不进站点地图。
+
+- 网站管理：按名称、网址、简介、标签搜索；按分类、分组、展示状态、巡检结果筛选；批量标记失效、恢复、删除；新增和编辑网站。改动即时生效（页面实时读取数据库），静态快照在次日同步。
+- 用户管理：按邮箱搜索，按套餐、状态筛选；批量修改套餐和收藏上限、封禁（同时注销已登录会话）、解封、删除（收藏一并删除）。管理员账号不能被封禁或删除。
+
+首次启用：先在网站上注册自己的账号，再在本机运行（需已 `npx supabase login` 和 `gh auth login`）：
+
+~~~sh
+node scripts/setup-admin.mjs
+~~~
+
+脚本会把你的账号设为管理员，新建一个专用的 Supabase secret key（`github_site_check`）并直接写入 GitHub Actions secret `SUPABASE_SECRET_KEY`，最后触发一次巡检。密钥不会显示或落盘，可随时在 Supabase 控制台单独吊销。之后增加管理员：
+
+~~~sql
+update public.profiles set is_admin = true
+where id = (select id from auth.users where email = 'someone@example.com');
+~~~
+
 ### 数据库变更
 
 在 `supabase/migrations` 新增迁移（`npx supabase migration new <name>`）。本地开发可运行 `npx supabase start` 启动本地栈，`npx supabase db reset` 会按迁移和 [seed.sql](supabase/seed.sql) 重建数据。推送到线上：
@@ -130,7 +164,7 @@ npx supabase db push --remote=krrmxshtpajvvpuxddvw --dry-run
 npx supabase db push --remote=krrmxshtpajvvpuxddvw
 ~~~
 
-数据库直连地址只有 IPv6。网络不支持 IPv6 时，`db push` 会连接失败，可改用 Supabase 控制台的 SQL Editor 执行迁移内容。
+数据库直连地址只有 IPv6。网络不支持 IPv6 时，`db push` 会连接失败，可改用 Supabase 控制台的 SQL Editor 执行迁移内容，或调用 Management API `POST /v1/projects/{ref}/database/migrations`（之后把本地迁移文件名的时间戳改成线上记录的版本号）。
 
 本地联调前端时，用以下变量指向本地栈（值来自 `npx supabase status`）：
 

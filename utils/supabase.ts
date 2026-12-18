@@ -38,6 +38,11 @@ const messages: [RegExp, string][] = [
   [/rate limit|too many|security purposes/i, "操作太频繁，请稍后再试"],
   [/favorite_limit_reached/i, "收藏数量已达上限"],
   [/new password should be different/i, "新密码不能与旧密码相同"],
+  [/user is banned|user_banned/i, "该账号已被停用"],
+  [/cannot_(ban|delete)_admin/i, "不能封禁或删除管理员账号"],
+  [/forbidden|row-level security|permission denied/i, "没有管理权限"],
+  [/sites_group_id_url_key/i, "这个分组里已经有该网址"],
+  [/sites_url_check/i, "网址需以 http:// 或 https:// 开头"],
   [/failed to fetch|network/i, "网络连接失败，请稍后重试"],
 ];
 
