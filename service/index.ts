@@ -1,24 +1,14 @@
 import { jsonp } from "@/utils/jsonp";
-// 关键词联想地址
-const suggestUrl = "//api.bing.com/qsonhs.aspx";
 
-export async function getSearchSuggestions(searchWord: string) : Promise<string[]>{
-  return new Promise((resolve) => {
-    // http://api.bing.com/qsonhs.aspx?type=cb&q=#content#&cb=window.bing.sug
-    jsonp({
-      url: suggestUrl,
-      jsonp: "cb",
-      data: {
-        type: "cb",
-        q: searchWord,
-      },
-      success(datas) {
-        if (datas.AS.FullResults) {
-            resolve(datas.AS.Results[0].Suggests);
-        }else{
-            resolve([]);
-        }
-      },
-    });
+export async function getSearchSuggestions(query: string): Promise<string[]> {
+  const data = await jsonp("https://api.bing.com/qsonhs.aspx", {
+    type: "cb",
+    q: query,
   });
+  const suggestions = data?.AS?.Results?.[0]?.Suggests;
+  return Array.isArray(suggestions)
+    ? suggestions.flatMap((item) =>
+        typeof item?.Txt === "string" ? [item.Txt] : [],
+      )
+    : [];
 }

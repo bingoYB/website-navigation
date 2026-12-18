@@ -1,3 +1,7 @@
+import { siteSchema } from "../../data/schema";
+import { createSearch } from "../../utils/search";
+import { guides } from "../../data/guides";
+
 import webData from "../../data";
 
 describe("test data", () => {
@@ -6,4 +10,45 @@ describe("test data", () => {
     expect(webData.search("http").length).toBeGreaterThan(0);
     expect(webData.search("图虫EXIF查看器")[0].name).toBe("图虫EXIF查看器");
   });
+});
+
+const site = { name: "A[B]", url: "https://example.com/", desc: "PDF 翻译" };
+
+test("search treats input literally, normalizes width, and excludes disabled or duplicate URLs", () => {
+  const search = createSearch([
+    site,
+    site,
+    { ...site, url: "https://other.org/", disabled: true },
+  ]);
+  expect(search(" [ ")).toEqual([site]);
+  expect(search("  ｐｄｆ 翻译 ")).toEqual([site]);
+  expect(search(".*")).toEqual([]);
+  expect(search("  ")).toEqual([]);
+});
+
+test("schema rejects invalid names, protocols and embedded credentials", () => {
+  expect(siteSchema.safeParse(site).success).toBe(true);
+  for (const invalid of [
+    { name: " " },
+    { url: "javascript:void(0)" },
+    { url: "https://user:secret@example.org/" },
+  ]) {
+    expect(siteSchema.safeParse({ ...site, ...invalid }).success).toBe(false);
+  }
+});
+
+test("published guides have stable unique slugs and distinct targets", () => {
+  expect(new Set(guides.map((g) => g.slug)).size).toBe(guides.length);
+  expect(new Set(guides.map((g) => g.site.url)).size).toBe(guides.length);
+  guides.forEach((g) => expect(g.slug).toMatch(/^[a-z0-9-]+$/));
+});
+
+test("guide questions are unique and answers cite HTTPS sources", () => {
+  expect(new Set(guides.map((g) => g.question)).size).toBe(guides.length);
+  for (const guide of guides) {
+    expect(guide.question).toMatch(/？$/);
+    expect(guide.answer.trim()).toBeTruthy();
+    expect(new URL(guide.source).protocol).toBe("https:");
+    expect(guide.sourceTitle.trim()).toBeTruthy();
+  }
 });
