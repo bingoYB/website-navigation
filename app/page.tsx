@@ -4,6 +4,7 @@ import { guides } from "@/data/guides";
 import Search from "@/components/Search";
 import Scene from "@/components/Scene";
 import Dashboard from "@/components/Dashboard";
+import { HomeContent } from "@/components/content/lists";
 
 import Link from "next/link";
 import PageData from "@/components/PageData";
@@ -49,6 +50,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <HomeContent />
       <PageData
         path="/"
         name="仙人指路 · 实用网址导航"

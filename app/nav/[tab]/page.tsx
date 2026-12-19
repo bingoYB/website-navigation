@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import { categories } from "@/data";
 import { guides } from "@/data/guides";
+import { articleLinks } from "@/data/content";
+import { RelatedTopics } from "@/components/content/lists";
 import PageData from "@/components/PageData";
 import NavItem from "@/components/navItem";
 import { metadataFor } from "@/utils/seo";
@@ -42,7 +44,9 @@ export default async function Page(props: Props) {
         data={sub}
         links={Object.fromEntries(guides.map((g) => [g.site.url, g.slug]))}
         pages={categories.map((item) => item.id)}
+        articles={articleLinks}
       />
+      <RelatedTopics category={id} />
     </div>
   );
 }

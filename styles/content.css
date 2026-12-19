@@ -1,0 +1,578 @@
+/* Topics and articles (/topics, /articles), plus their entry points on the
+   home page, category pages and site cards. */
+
+.content-page {
+  padding-bottom: 24px;
+}
+.content-page nav [aria-current] {
+  word-spacing: normal;
+}
+.content-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: linear-gradient(120deg, var(--paper), var(--bg));
+  border-radius: 20px;
+  padding: 34px 36px 30px;
+  margin-bottom: 22px;
+  animation: appear 0.35s var(--ease);
+}
+.content-hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../public/img/shanshui.webp") right bottom / auto 105%
+    no-repeat;
+  mask-image: linear-gradient(90deg, transparent 46%, black 100%);
+  opacity: 0.85;
+}
+[data-theme="dark"] .content-hero:after {
+  filter: brightness(0.48);
+}
+.content-hero h1 {
+  font-size: 30px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  max-width: 74%;
+}
+.content-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 3px 11px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.content-summary {
+  margin-top: 14px;
+  max-width: 68%;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+.content-meta {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+}
+.article-tags li {
+  padding: 2px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.content-main > section,
+.content-body,
+.content-related {
+  margin-top: 30px;
+}
+.content-main h2,
+.content-related > h2 {
+  margin-bottom: 12px;
+}
+.content-intro {
+  margin: -4px 0 14px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+/* Answer first: one line per site. */
+.content-verdict {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--action);
+  border-radius: 16px;
+  padding: 20px 24px;
+}
+.content-main > .content-verdict {
+  margin-top: 0;
+}
+.content-verdict ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.85;
+}
+.content-verdict li + li {
+  margin-top: 6px;
+}
+.content-verdict a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-underline-offset: 4px;
+}
+.content-verdict a:hover {
+  color: var(--accent);
+}
+
+.topic-sites {
+  display: grid;
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.topic-site {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 20px 52px 18px 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  scroll-margin-top: 90px;
+}
+.topic-site:target {
+  border-color: color-mix(in srgb, var(--accent) 50%, var(--line));
+  box-shadow: var(--shadow);
+}
+.topic-site > div {
+  min-width: 0;
+  flex: 1;
+}
+.topic-site h3 {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.topic-site h3 a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.topic-site h3 a:hover {
+  color: var(--accent);
+}
+.topic-site h3 svg {
+  color: var(--soft);
+}
+.topic-site-desc {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.topic-site-note {
+  margin-top: 10px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+.topic-site-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.topic-site-links a,
+.article-guide {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+}
+.topic-site-links a:hover,
+.article-guide:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Main site card on article pages. */
+.article-site {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.content-main > .article-site {
+  margin-top: 0;
+}
+.article-site-body {
+  min-width: 0;
+  flex: 1;
+}
+.article-site-body strong,
+.article-site-body span {
+  display: block;
+}
+.article-site-body strong {
+  font-size: 17px;
+}
+.article-site-body span {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.article-site-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px 16px;
+}
+.article-visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  background: var(--action);
+  color: var(--on-action);
+  border-radius: 12px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.article-visit:hover {
+  background: var(--action-hover);
+  transform: translateY(-1px);
+}
+.article-off {
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* Markdown body. */
+.content-body {
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+.content-body h2 {
+  margin: 34px 0 10px;
+}
+.content-body h3 {
+  margin: 24px 0 8px;
+  font-size: 17px;
+}
+.content-body > :first-child {
+  margin-top: 0;
+}
+.content-body p,
+.content-body ul,
+.content-body ol,
+.content-body blockquote,
+.content-body pre,
+.content-body table {
+  margin: 10px 0 0;
+}
+.content-body ul,
+.content-body ol {
+  padding-left: 22px;
+}
+.content-body li + li {
+  margin-top: 4px;
+}
+.content-body a {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 4px;
+}
+.content-body a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.content-body code {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-size: 0.9em;
+}
+.content-body pre {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  overflow: auto;
+}
+.content-body pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.content-body blockquote {
+  padding: 4px 16px;
+  border-left: 3px solid var(--line);
+  color: var(--muted);
+}
+.content-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.content-body table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+.content-body th,
+.content-body td {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+  text-align: left;
+}
+
+/* FAQ and sources. */
+.content-faq dl {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.content-faq dl > div {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 20px;
+}
+.content-faq dt {
+  font-weight: 600;
+}
+.content-faq dd {
+  margin: 6px 0 0;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.content-sources ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 2;
+}
+.content-sources a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.content-sources a:hover {
+  color: var(--accent);
+}
+.content-sources p {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* Topic and article lists: index pages, related topics, home page. */
+.content-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.content-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
+  padding: 20px 22px 18px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  transition:
+    box-shadow 0.28s var(--ease),
+    border-color 0.25s,
+    transform 0.28s var(--ease);
+}
+.content-card.with-icon {
+  padding-right: 76px;
+}
+.content-card .mark {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+.content-card strong {
+  font-size: 16px;
+  line-height: 1.5;
+}
+.content-card span {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.content-card small {
+  margin-top: auto;
+  font-size: 12px;
+  color: var(--soft);
+}
+@media (hover: hover) {
+  .content-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+  }
+}
+.content-empty {
+  color: var(--muted);
+}
+
+.content-home {
+  margin-top: 38px;
+}
+.content-latest {
+  margin-top: 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px 20px 12px;
+}
+.content-latest h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 4px;
+  font-size: 16px;
+}
+.content-latest h3 svg {
+  color: var(--accent);
+}
+.content-latest a:not(.more) {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+  font-size: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.content-latest a:not(.more):hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.content-latest time {
+  flex: none;
+  font-size: 12px;
+  color: var(--muted);
+}
+.content-latest .more {
+  justify-content: flex-end;
+  padding-top: 10px;
+}
+.my-nav > .content-related {
+  margin-top: 40px;
+}
+
+/* Guide page: link to the matching article. */
+.guide-article {
+  font-size: 13px;
+  margin-top: 6px;
+}
+.guide-article a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Site cards: 「介绍」 sits left of 「指南」 when a card has both. */
+.card .guide-link + .article-link {
+  right: 63px;
+}
+.card:has(.guide-link + .article-link) .card-body span {
+  padding-right: 106px;
+}
+@media (max-width: 1120px) {
+  .card .guide-link + .article-link {
+    right: 58px;
+  }
+  .card:has(.guide-link + .article-link) .card-body span {
+    padding-right: 96px;
+  }
+}
+@media (max-width: 995px) {
+  .card .guide-link + .article-link {
+    right: 68px;
+  }
+  .card:has(.guide-link + .article-link) .card-body span {
+    padding-right: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .content-hero h1,
+  .content-summary {
+    max-width: none;
+  }
+  .content-hero:after {
+    mask-image: linear-gradient(180deg, transparent 45%, black);
+    opacity: 0.6;
+  }
+}
+@media (max-width: 600px) {
+  .content-hero {
+    padding: 20px 18px;
+    border-radius: 16px;
+  }
+  .content-hero h1 {
+    font-size: 23px;
+  }
+  .content-summary {
+    font-size: 14px;
+  }
+  .content-verdict,
+  .content-faq dl > div {
+    padding: 14px 16px;
+  }
+  .topic-site {
+    display: block;
+    padding: 16px 16px 14px;
+  }
+  .topic-site > .mark {
+    float: left;
+    margin: 2px 12px 0 0;
+  }
+  .topic-site h3 {
+    padding-right: 28px;
+  }
+  .topic-site-note {
+    clear: left;
+    padding-top: 2px;
+  }
+  .article-site {
+    flex-wrap: wrap;
+    padding: 16px;
+  }
+  .article-site-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+  .content-main > section,
+  .content-body,
+  .content-related {
+    margin-top: 24px;
+  }
+}

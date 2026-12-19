@@ -76,6 +76,70 @@ NEXT_PUBLIC_BASE_PATH=/website-navigation npm run verify:export
 
 发布后用 Search Console 检查主站网址的抓取与索引状态，并检查 CDN 是否误拦 Googlebot 或 OAI-SearchBot。可参考 [Google AI 搜索功能说明](https://developers.google.com/search/docs/appearance/ai-features) 和 [OpenAI 爬虫说明](https://developers.openai.com/api/docs/bots)。
 
+## 专题与文章
+
+专题（`/topics/[slug]`）围绕一个场景介绍一组网站，文章（`/articles/[slug]`）介绍单个网站，索引页分别是 `/topics` 和 `/articles`。两类页面都在构建时生成静态 HTML，内容放在仓库里：
+
+~~~text
+content/
+  topics/<slug>.md     专题
+  articles/<slug>.md   文章
+~~~
+
+文件名就是 slug，只能用小写字母、数字和连字符，发布后不要改。加载、校验和渲染集中在 [data/content.ts](data/content.ts)，页面只依赖它的导出，以后把内容迁到私有仓库或 Supabase 时只需替换这一处。构建时用 gray-matter 解析 frontmatter、marked 渲染正文、zod 校验字段，字段写错或缺失会让构建失败并指出文件。
+
+### 专题字段
+
+| 字段 | 说明 |
+| --- | --- |
+| `title` | 标题，也是页面 h1 |
+| `description` | 80–160 字，既是 meta description，也是页面首段 |
+| `category` | 可选，顶层分类 id（如 `tools`、`study`），用于分类页的「相关专题」；id 不存在时忽略 |
+| `updated` | 更新日期，`YYYY-MM-DD` |
+| `sections` | `[{ heading, intro?, sites: [{ url, note }] }]`；`note` 用一句话写适合什么场景、有什么限制 |
+| `faq` | 可选，`[{ q, a }]` |
+| `related` | 可选，相关专题的 slug；同分类的专题会自动补充 |
+
+正文 Markdown 可选，显示在网站列表之后、常见问题之前，适合写选型建议。
+
+### 文章字段
+
+| 字段 | 说明 |
+| --- | --- |
+| `title` | 标题，也是页面 h1 |
+| `description` | 80–160 字，同上 |
+| `site` | 主站点网址 |
+| `category` | 可选，同上 |
+| `tags` | 标签列表 |
+| `published` / `updated` | 发布、更新日期 |
+| `sources` | `[{ title, url }]`，能核实文中事实的官方资料，至少 1 条，必须是 https |
+| `faq` | 可选，`[{ q, a }]` |
+| `alternatives` | 可选，同类网站的网址 |
+
+正文建议按「是什么 / 适合谁 / 核心功能 / 怎么用 / 限制与注意」组织。标题从 `##` 开始，正文出现一级标题会让构建失败；常见问题写在 `faq` 里，不要在正文重复。网站在 [data/guides.ts](data/guides.ts) 有指南时，文章和指南页会互相链接。
+
+### 引用目录中的网站
+
+`sites[].url`、`site` 和 `alternatives` 都要指向公开目录里的网站。匹配按域名进行，忽略协议和 `www.`；同一域名有多个条目时按路径区分。网站名称和简介以目录为准。目录可以在线修改，所以引用失效不会让构建失败：
+
+- 引用的网站不在目录中或已标记失效：跳过该条，并输出警告。
+- 专题的有效网站少于 3 个，或文章的主站点不在目录中：该页不生成。
+- 文章的主站点只是被标记失效：照常生成，显示「暂时失效」，不提供出站链接。
+
+构建日志中以 `[content]` 开头的警告就是这类情况，需要修改内容或目录。
+
+### 写作规范
+
+沿用上面 AEO 小节的要求：答案先行，`description` 直接说明这是什么、适合谁；专题的「快速结论」由每个网站的 `note` 生成。功能、额度、价格和限制都要先到官方页面核实，拿不准的不写，也不要照搬官网宣传语；文章在 `sources` 里列出依据。免费额度和价格变化快，正文写明「以官网页面为准」，复核后更新 `updated`。
+
+正文里以 `/` 开头的站内链接和图片会自动加上路径前缀，外部链接会加上 `target="_blank" rel="nofollow noopener noreferrer"` 和出站统计标记。不要在正文里手写 HTML 链接，否则 GitHub Pages 路径构建会缺少前缀。
+
+### 站内入口与校验
+
+侧栏有「专题」「文章」入口；首页有「专题与文章」区块；分类页有同分类专题时显示「相关专题」；有文章的网站卡片显示「介绍」。sitemap 收录四类路由，专题和文章带 `lastModified`。统计的 page_view 新增 `topic`、`article` 两个固定标签。
+
+`npm test` 覆盖 frontmatter 校验、站点匹配与失效回退、slug 唯一性。`npm run verify:export` 额外检查新页面的 canonical 与 sitemap、唯一 h1、面包屑、JSON-LD 与正文一致（专题 `ItemList` 与网站列表、FAQ、文章日期与标签）、文章 citation 为 https 且在页面可见，以及索引页是否列出全部已导出的页面。
+
 ## 后端：Supabase + Cloudflare Pages Functions
 
 | 功能 | 实现 | 位置 |

@@ -5,7 +5,10 @@ export default {
   transform: {
     '^.+\\.tsx?$': 'ts-jest',
     '^.+\\.ts?$': 'ts-jest',
+    // marked ships ES modules only; compile it for the CommonJS test runtime.
+    'node_modules/marked/.+\\.js$': ['ts-jest', { tsconfig: { allowJs: true } }],
   },
+  transformIgnorePatterns: ['/node_modules/(?!marked/)'],
   testMatch: ['**/*.(test|spec).(ts|tsx|js|jsx)'],
 //   globals: {
 //     'ts-jest': {

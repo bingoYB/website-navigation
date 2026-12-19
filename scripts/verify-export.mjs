@@ -86,6 +86,121 @@ const groupAnchor = (category, group, index) =>
   group.slug || category.id + "-" + index;
 const questions = new Map();
 const answers = new Map();
+// Topics and articles: index pages must list every exported detail page.
+const contentIndex = { topics: new Set(), articles: new Set() };
+const contentPages = { topics: new Set(), articles: new Set() };
+const textOf = (node) => node.textContent.replace(/\s+/g, " ").trim();
+function localHref(url) {
+  const { pathname } = new URL(url);
+  return basePath && pathname === "/" ? basePath : basePath + pathname;
+}
+function verifyCrumbs(doc, page, route) {
+  const nav = doc.querySelector('nav[aria-label="面包屑"]');
+  assert.ok(nav, "Missing breadcrumb " + route);
+  const crumbs = page.breadcrumb.itemListElement;
+  const links = nav.querySelectorAll("a");
+  assert.equal(links.length, crumbs.length - 1, route);
+  links.forEach((link, i) => {
+    assert.equal(link.textContent.trim(), crumbs[i].name, route);
+    assert.equal(link.getAttribute("href"), localHref(crumbs[i].item), route);
+  });
+  assert.equal(
+    nav.querySelector('[aria-current="page"]')?.textContent.trim(),
+    crumbs.at(-1).name,
+    route,
+  );
+}
+function verifyFaq(doc, page, route) {
+  const parts = (page.hasPart ?? []).filter((p) => p["@type"] === "FAQPage");
+  const items = doc.querySelectorAll(".content-faq dl > div");
+  assert.ok(parts.length <= 1, route);
+  const questions = parts[0]?.mainEntity ?? [];
+  assert.equal(questions.length, items.length, "FAQ mismatch " + route);
+  questions.forEach((question, i) => {
+    assert.equal(question["@type"], "Question");
+    assert.equal(question.name, items[i].querySelector("dt").textContent);
+    assert.equal(
+      question.acceptedAnswer.text,
+      items[i].querySelector("dd").textContent,
+    );
+  });
+}
+function verifyDates(doc, data, keys, route) {
+  for (const key of keys) {
+    assert.match(data[key] ?? "", /^\d{4}-\d{2}-\d{2}$/, key + " " + route);
+    assert.ok(
+      doc.querySelector('main time[datetime="' + data[key] + '"]'),
+      "Missing visible " + key + " " + route,
+    );
+  }
+}
+function verifyContent(doc, page, canonical, route) {
+  const [kind, slug] = route.split("/");
+  const entity = page.mainEntity;
+  if (!slug) {
+    assert.equal(page["@type"], "CollectionPage", route);
+    assert.equal(entity["@type"], "ItemList", route);
+    const links = doc.querySelectorAll(".content-list a");
+    assert.equal(entity.itemListElement.length, links.length, route);
+    links.forEach((link, i) => {
+      const entry = entity.itemListElement[i];
+      assert.equal(entry.position, i + 1);
+      assert.equal(link.getAttribute("href"), localHref(entry.url), route);
+      assert.equal(link.querySelector("strong").textContent, entry.name);
+      contentIndex[kind].add(entry.url);
+    });
+    return;
+  }
+  contentPages[kind].add(canonical);
+  verifyFaq(doc, page, route);
+  for (const link of doc.querySelectorAll('main a[href^="http"]')) {
+    assert.ok(link.hasAttribute("data-outbound"), "Outbound mark " + route);
+    assert.equal(link.getAttribute("target"), "_blank", route);
+    assert.match(link.getAttribute("rel"), /noopener/, route);
+  }
+  if (kind === "topics") {
+    assert.equal(page["@type"], "CollectionPage", route);
+    assert.equal(entity["@type"], "ItemList", route);
+    const links = doc.querySelectorAll(".topic-site h3 a");
+    const verdict = doc.querySelectorAll(".content-verdict li");
+    assert.ok(links.length >= 3, "Topic needs three sites " + route);
+    assert.equal(entity.itemListElement.length, links.length, route);
+    assert.equal(entity.numberOfItems, links.length, route);
+    assert.equal(verdict.length, links.length, route);
+    links.forEach((link, i) => {
+      const entry = entity.itemListElement[i];
+      assert.equal(entry.position, i + 1);
+      assert.equal(entry.name, link.textContent.trim(), route);
+      assert.equal(entry.url, link.getAttribute("href"), route);
+      assert.ok(textOf(verdict[i]).startsWith(entry.name), route);
+    });
+    verifyDates(doc, page, ["dateModified"], route);
+    return;
+  }
+  assert.equal(page["@type"], "WebPage", route);
+  assert.equal(entity["@type"], "Article", route);
+  assert.equal(entity.headline, page.name, route);
+  assert.equal(entity.description, page.description, route);
+  assert.equal(entity.mainEntityOfPage["@id"], page["@id"], route);
+  assert.equal(entity.publisher.url, canonicalOrigin + "/", route);
+  assert.ok(textOf(doc.querySelector("main")).includes(entity.publisher.name));
+  verifyDates(doc, entity, ["datePublished", "dateModified"], route);
+  assert.equal(page.dateModified, entity.dateModified, route);
+  const site = doc.querySelector(".article-site");
+  assert.ok(textOf(site).includes(entity.about.name), route);
+  const visit = site.querySelector("a[data-outbound]");
+  assert.equal(visit?.getAttribute("href"), entity.about.url, route);
+  const sources = doc.querySelectorAll(".content-sources a");
+  assert.ok(entity.citation.length >= 1, "Article needs sources " + route);
+  assert.equal(entity.citation.length, sources.length, route);
+  entity.citation.forEach((citation, i) => {
+    assert.match(citation.url, /^https:\/\//, route);
+    assert.equal(sources[i].getAttribute("href"), citation.url, route);
+    assert.equal(sources[i].textContent.trim(), citation.name, route);
+  });
+  const tags = [...doc.querySelectorAll(".article-tags li")].map(textOf);
+  assert.deepEqual(entity.keywords ?? [], tags, route);
+}
 function verifyPage(source, canonical, route) {
   const doc = new JSDOM(source).window.document;
   const nodes = doc.querySelectorAll('script[type="application/ld+json"]');
@@ -110,6 +225,11 @@ function verifyPage(source, canonical, route) {
     assert.equal(crumbs[0].item, canonicalOrigin + "/");
     assert.equal(crumbs.at(-1).item, canonical);
     crumbs.forEach((crumb, i) => assert.equal(crumb.position, i + 1));
+  }
+  if (/^(topics|articles)(\/|$)/.test(route)) {
+    verifyCrumbs(doc, page, route);
+    verifyContent(doc, page, canonical, route);
+    return;
   }
   const entity = page.mainEntity;
   if (route.startsWith("tools/")) {
@@ -180,6 +300,8 @@ for (const route of [
   "nav/tools",
   "tools/doc2x",
   ...listed.map((category) => "nav/" + category.id),
+  "topics",
+  "articles",
 ]) {
   assert.ok(
     fs.existsSync(path.join(root, route + ".html")),
@@ -196,6 +318,9 @@ for (const filename of htmlFiles) {
   if (route === "admin") {
     // The admin console is private: keep it out of search engines.
     assert.match(source, /<meta name="robots" content="noindex, nofollow"/);
+  } else if (/^(topics|articles)\/_none$/.test(route)) {
+    // Placeholder for an empty collection (see data/content.ts): a 404 page.
+    assert.match(source, /<meta name="robots" content="noindex/);
   } else if (!["404", "_not-found"].includes(route)) {
     const canonical = canonicalOrigin + "/" + (route === "index" ? "" : route);
     assert.ok(
@@ -246,6 +371,13 @@ assert.deepEqual(
   answers,
   "Homepage questions must match all exported guides",
 );
+for (const kind of ["topics", "articles"]) {
+  assert.deepEqual(
+    contentIndex[kind],
+    contentPages[kind],
+    "The " + kind + " index must list every exported page",
+  );
+}
 assert.equal(urls.size, 0, "Unknown sitemap entries " + [...urls]);
 assert.equal(errors.length, 0, errors.join("\n"));
 console.log(
