@@ -1,3 +1,5 @@
+import type { PlacementId } from "../data/placements";
+
 declare global {
   interface Window {
     _hmt?: string[][];
@@ -13,10 +15,14 @@ export function trackingAllowed() {
   );
 }
 
+// Ad events are labeled only with the placement id: no creative, URL or user.
+export function track(event: "ad_view" | "ad_click", label: PlacementId): void;
 export function track(
   event: "page_view" | "search" | "search_no_result" | "outbound_click",
-  label: "home" | "category" | "detail" | "local" | "engine" = "local",
-) {
+  label?: "home" | "category" | "detail" | "local" | "engine",
+): void;
+export function track(event: string, label = "local") {
+  const category = event.startsWith("ad_") ? "ad" : "navigation";
   if (trackingAllowed())
-    window._hmt?.push(["_trackEvent", "navigation", event, label]);
+    window._hmt?.push(["_trackEvent", category, event, label]);
 }
