@@ -64,7 +64,7 @@ NEXT_PUBLIC_BASE_PATH=/website-navigation npm run verify:export
 
 ## 路由与搜索引擎
 
-保留首页和 `/nav/study`、`/nav/life`、`/nav/films`、`/nav/tools`。卡片仍直达官网，带「指南」的条目还可以打开 `/tools/[slug]`。在 [data/guides.ts](data/guides.ts) 维护稳定的 slug、匹配域名、主题和使用建议。已发布的 slug 请保持不变。
+保留首页和 `/nav/study`、`/nav/life`、`/nav/films`、`/nav/tools`；两级分类上线后新增 `/nav/ai`、`/nav/dev`、`/nav/design`、`/nav/news`。分类页内的分组锚点是 `/nav/<分类>#<分组标识>`，旧的 `#<分类>-<序号>` 锚点会在浏览器里跳到对应分组的新位置（见下文「两级分类」）。卡片仍直达官网，带「指南」的条目还可以打开 `/tools/[slug]`。在 [data/guides.ts](data/guides.ts) 维护稳定的 slug、匹配域名、主题和使用建议。已发布的 slug 请保持不变。
 
 两站的 canonical、Open Graph、sitemap 和 robots 默认指向 Cloudflare 主站。换域名时在两套构建与校验环境中统一设置 `SITE_URL` 为主站源地址（不含路径）。GitHub Pages 的 `NEXT_PUBLIC_BASE_PATH` 仅用于实际访问路径。
 
@@ -98,6 +98,81 @@ Supabase 项目：`krrmxshtpajvvpuxddvw`（新加坡）。数据库密码保存�
 - [catalog-sync.yml](.github/workflows/catalog-sync.yml) 每天把数据库快照提交回 main，同时保持免费项目活跃（Supabase 免费项目闲置 7 天会暂停）。
 - 新增「分类」（categories）需要重新构建才会生成对应页面；新增分组或网站不需要。
 - 运行 `npm run check:links` 查看重复网址，`npm run check:links -- --online` 联网检查链接。
+
+#### 两级分类
+
+目录是「顶层分类 → 分组 → 网站」两级结构：
+
+| 层级 | 表 | 说明 |
+| --- | --- | --- |
+| 顶层分类 | `categories` | `id` 即页面地址 `/nav/<id>`，已发布的不要改；`description` 是页面简介和 meta description，写具体用途并点名代表网站 |
+| 分组 | `site_groups` | `slug` 是页内锚点 `/nav/<id>#<slug>`，同一分类内唯一，只能用小写字母、数字和连字符；`description` 显示在分组标题下，可留空 |
+
+顶层分类依次为 AI 工具（ai）、开发（dev）、设计（design）、工具（tools）、学习（study）、资讯（news）、生活（life）、影音娱乐（films），隐藏分类 `often` 是首页默认常用。完整的分组词表、简介和每个网站的归属在 [scripts/taxonomy-v2.json](scripts/taxonomy-v2.json)，没有网站的词表分组（如 ai/image、design/fonts、life/travel）暂未创建，收录对应网站时按词表的 slug 新建。[data/taxonomy.ts](data/taxonomy.ts) 导出顶层分类与 HamHome 插件预设分类的对应表，供插件联动和书签导入使用；推荐网站的分类选项也取自这里。
+
+维护分组：在管理后台「网站管理」选中分类后可「新增分组」，选中分组后可「编辑分组」（标题、标识、简介、排序）。也可以执行 SQL：
+
+~~~sql
+update public.site_groups
+set description = '临时邮箱、临时手机号接码和不追踪的搜索引擎。'
+where category_id = 'tools' and slug = 'privacy';
+~~~
+
+已发布的分组标识不要随意修改，否则外部链接无法定位到该分组。
+
+分类调整的数据迁移由脚本生成：修改 `scripts/taxonomy-v2.json` 后运行 `node scripts/taxonomy-sql.mjs seed > supabase/seed.sql` 重新生成种子数据；`migration`、`legacy`、`tree`、`report` 子命令分别输出数据迁移、旧结构种子、迁移后的目录树和「旧位置 → 新位置」清单。已经在线上执行过的迁移文件不要再改，新的调整另写迁移。
+
+本地验证迁移（需 Docker）：
+
+~~~sh
+node scripts/taxonomy-sql.mjs legacy > /tmp/legacy.sql
+npx supabase db reset --no-seed --version 20261218060000   # 旧结构
+docker exec -i supabase_db_website-navigation psql -U postgres < /tmp/legacy.sql
+npx supabase migration up                                 # 结构迁移 + 数据迁移
+docker exec -i supabase_db_website-navigation psql -U postgres -Atc "select nav_tree()" > /tmp/migrated.json
+npx supabase db reset                                     # 全新库 + 新 seed
+docker exec -i supabase_db_website-navigation psql -U postgres -Atc "select nav_tree()" > /tmp/seeded.json
+cmp /tmp/migrated.json /tmp/seeded.json
+~~~
+
+#### 两级分类上线与回滚
+
+两个迁移：[20261219090000_site_group_slugs.sql](supabase/migrations/20261219090000_site_group_slugs.sql)（结构：分组 `slug`、`description`，`nav_tree()` 返回这两个字段）和 [20261219090100_taxonomy_v2.sql](supabase/migrations/20261219090100_taxonomy_v2.sql)（数据：新建分类与分组，按网址把网站移到新分组，删除迁空的旧分组）。数据迁移按网址匹配、不改网站 id、可重复执行；映射表里没有的网站（迁移文件生成之后在后台新增的）留在原分组，原分组排到新分组之后，上线后在后台手动归类。
+
+上线顺序：
+
+1. 先发前端（合并到 main）。前端同时兼容旧树和新树：没有 `slug` 时锚点仍是 `#<分类>-<序号>`，有 `slug` 时用 `#<slug>`。
+2. 执行结构迁移。之后旧分组已有标识（例如 `/nav/films#video`），页面数据不变。
+3. 备份目录后执行数据迁移。备份放在不对外暴露的 schema 里：
+
+   ~~~sql
+   create schema if not exists backup;
+   create table backup.categories as table public.categories;
+   create table backup.site_groups as table public.site_groups;
+   create table backup.sites as table public.sites;
+   ~~~
+
+   迁移命令见下文「数据库变更」（`db push` 会依次执行两个迁移；也可以在 SQL Editor 里分别执行文件内容）。
+4. 同步快照并重新构建：手动运行 [catalog-sync.yml](.github/workflows/catalog-sync.yml)（或本地 `npm run catalog:pull` 后提交），main 重新发布后才会生成 `/nav/ai` 等新页面、侧栏和站点地图。重新构建之前，旧页面已经显示新分组，指向尚未生成页面的旧锚点停在当前页顶部。
+5. 在 Search Console 重新提交站点地图。
+
+回滚（按相反顺序，先数据库后前端；数据迁移之后不要单独回退前端，旧版指南查找只在「工具」分类里找 Carbon、Tool.lu、Supabase，构建会失败）：
+
+~~~sql
+-- 撤销数据迁移：恢复第 3 步的备份
+begin;
+delete from public.categories;  -- 级联删除分组和网站
+insert into public.categories select * from backup.categories;
+insert into public.site_groups overriding system value select * from backup.site_groups;
+insert into public.sites overriding system value select * from backup.sites;
+commit;
+
+-- 撤销结构迁移（可选，前端不依赖这两个字段）：
+-- 先把 20261218050308_init_navigation.sql 里的 nav_tree() 改成 create or replace 执行一遍，再执行
+alter table public.site_groups drop column slug, drop column description;
+~~~
+
+恢复备份会丢掉备份之后在后台做的改动和巡检记录。撤销后用 `npx supabase migration repair --status reverted <版本号>` 修正迁移记录，再同步快照、重新构建。
 
 ### 收藏上限（付费扩容）
 
