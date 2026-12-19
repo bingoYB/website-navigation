@@ -41,6 +41,7 @@ export default async function Page(props: Props) {
         title={title}
         data={sub}
         links={Object.fromEntries(guides.map((g) => [g.site.url, g.slug]))}
+        pages={categories.map((item) => item.id)}
       />
     </div>
   );

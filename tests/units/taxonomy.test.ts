@@ -115,6 +115,12 @@ test("old anchors resolve against old and new catalogs", () => {
   // Moved to another category.
   expect(resolveLegacyAnchor("tools", "tools-4", tools)).toEqual({ tab: "study", anchor: "typing" });
   expect(resolveLegacyAnchor("study", "study-2", [{ slug: "courses" }])).toEqual({ tab: "design" });
+  // Moved to a category page this build does not have yet: stay here.
+  expect(resolveLegacyAnchor("tools", "tools-4", tools, ["tools", "life"])).toEqual({});
+  expect(resolveLegacyAnchor("tools", "tools-4", tools, ["tools", "study"])).toEqual({
+    tab: "study",
+    anchor: "typing",
+  });
   // Split up: the page itself is the closest match.
   expect(resolveLegacyAnchor("tools", "tools-2", tools)).toEqual({});
   // Mapped group not created yet: page top.

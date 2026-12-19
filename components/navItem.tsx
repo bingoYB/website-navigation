@@ -80,12 +80,15 @@ export default function NavItem({
   data: snapshot,
   title,
   links,
+  pages,
 }: {
   tab: string;
   description: string;
   data: Group[];
   title: string;
   links: Record<string, string>;
+  // Category pages in this build (old anchors may point at another one).
+  pages: string[];
 }) {
   const data = useLiveGroups(tab, snapshot);
   const [query, setQuery] = useState("");
@@ -106,45 +109,51 @@ export default function NavItem({
     window.addEventListener("jump-group", jump);
     return () => window.removeEventListener("jump-group", jump);
   }, [query]);
-  // The browser scrolls to anchors present in the static HTML. Also cover
-  // anchors that appear once the live catalog replaces the snapshot, and the
-  // old index anchors (#tools-2) from before groups had slugs.
+  // Anchors: client navigations and the live catalog (which may replace the
+  // snapshot's sections) need an explicit scroll, and old index anchors
+  // (#tools-2) from before groups had slugs are sent to their new place.
   const router = useRouter();
   const settled = useRef("");
-  const mounted = useRef(false);
   useEffect(() => {
-    const initial = !mounted.current;
-    mounted.current = true;
-    let hash = "";
-    try {
-      hash = decodeURIComponent(window.location.hash.slice(1));
-    } catch {}
-    if (!hash) return;
-    const target = document.getElementById(hash);
-    if (target) {
-      if (!initial && settled.current !== hash) target.scrollIntoView();
-      settled.current = hash;
-      return;
-    }
-    const legacy = resolveLegacyAnchor(tab, hash, data);
-    if (!legacy) return;
-    if (legacy.tab) {
-      router.replace(
-        "/nav/" + legacy.tab + (legacy.anchor ? "#" + legacy.anchor : ""),
+    // Instant, like the browser's own jump on load: Next.js re-renders after
+    // history changes, which would cut a smooth scroll short.
+    const scrollTo = (id: string) =>
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    const resolve = (event?: HashChangeEvent) => {
+      let hash = "";
+      try {
+        hash = decodeURIComponent(window.location.hash.slice(1));
+      } catch {}
+      if (!hash) return;
+      if (document.getElementById(hash)) {
+        // The browser scrolls by itself for in-page links.
+        if (!event && settled.current !== hash) scrollTo(hash);
+        settled.current = hash;
+        return;
+      }
+      const legacy = resolveLegacyAnchor(tab, hash, data, pages);
+      if (!legacy) return;
+      if (legacy.tab) {
+        router.replace(
+          "/nav/" + legacy.tab + (legacy.anchor ? "#" + legacy.anchor : ""),
+        );
+        return;
+      }
+      settled.current = legacy.anchor ?? "";
+      window.history.replaceState(
+        window.history.state,
+        "",
+        legacy.anchor
+          ? "#" + legacy.anchor
+          : window.location.pathname + window.location.search,
       );
-      return;
-    }
-    settled.current = legacy.anchor ?? "";
-    window.history.replaceState(
-      window.history.state,
-      "",
-      legacy.anchor
-        ? "#" + legacy.anchor
-        : window.location.pathname + window.location.search,
-    );
-    if (legacy.anchor)
-      document.getElementById(legacy.anchor)?.scrollIntoView();
-  }, [tab, data, router]);
+      if (legacy.anchor) scrollTo(legacy.anchor);
+      else window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    resolve();
+    window.addEventListener("hashchange", resolve);
+    return () => window.removeEventListener("hashchange", resolve);
+  }, [tab, data, router, pages]);
   const [active, setActive] = useState(0);
   useEffect(() => {
     const link = document.querySelector<HTMLElement>(".subnav a[aria-current]");
