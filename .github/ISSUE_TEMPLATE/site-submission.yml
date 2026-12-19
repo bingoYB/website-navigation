@@ -27,8 +27,8 @@ body:
     id: category
     attributes:
       label: 建议分类
-      options: [学习, 生活, 影视, 工具, 不确定]
-      default: 4
+      options: [AI 工具, 开发, 设计, 工具, 学习, 资讯, 生活, 影音娱乐, 不确定]
+      default: 8
     validations:
       required: true
   - type: textarea
