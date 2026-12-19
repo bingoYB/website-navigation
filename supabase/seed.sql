@@ -18,7 +18,7 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
 cross join (select id from public.site_groups where category_id = 'often' and slug = 'general') g;
 
 -- AI 工具
-insert into public.categories (id, title, icon, description, listed, sort) values ('ai', 'AI 工具', null, 'AI 工具导航收录 AI 对话助手、写作翻译和大模型接入平台。在同一窗口切换 GPT、Claude、Gemini 可用 Whizi，翻译外文资料可用 DeepL，用一个 API Key 调用多家模型可用 MoeRouter。', true, 1);
+insert into public.categories (id, title, icon, description, listed, sort) values ('ai', 'AI 工具', null, 'AI 工具导航收录 AI 对话、绘图、写作翻译、编程辅助、音视频生成和搜索研究工具，以及大模型官网与 API 接入平台，按用途分为七组。翻译外文资料可用 DeepL。', true, 1);
 insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('ai', 'chat', '对话助手', null, '通用 AI 对话和多模型聊天工作台，可以在同一个对话里切换或对比不同模型的回答。', 0);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values

@@ -27,7 +27,7 @@ begin
     sort integer not null
   ) on commit drop;
   insert into taxonomy_categories (id, title, description, sort) values
-    ('ai', 'AI 工具', 'AI 工具导航收录 AI 对话助手、写作翻译和大模型接入平台。在同一窗口切换 GPT、Claude、Gemini 可用 Whizi，翻译外文资料可用 DeepL，用一个 API Key 调用多家模型可用 MoeRouter。', 1),
+    ('ai', 'AI 工具', 'AI 工具导航收录 AI 对话、绘图、写作翻译、编程辅助、音视频生成和搜索研究工具，以及大模型官网与 API 接入平台，按用途分为七组。翻译外文资料可用 DeepL。', 1),
     ('dev', '开发', '开发导航收录技术社区、前端资料、编程教程、算法题库和在线开发工具。查浏览器兼容性可用 Can I use，刷算法题可用力扣，格式化 JSON 可用程序员工具箱 Tool.lu，生成代码图片可用 Carbon。', 2),
     ('design', '设计', '设计导航收录设计网站导航、图标、配色、图库素材和在线设计工具。找图标可用 iconfont 和 Flaticon，挑中国传统色可查中国色手册，免费可商用的图片可以在 Pexels 下载。', 3),
     ('tools', '工具', '工具导航收录文档转换、图片处理、网盘传输、常用软件，以及网络检测和隐私保护工具。提取论文公式可用 Doc2X，编辑 PSD 可用 Photopea，抠图去背景可用 remove.bg，传大文件可用文叔叔。', 4),

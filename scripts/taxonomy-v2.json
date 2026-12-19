@@ -30,7 +30,7 @@
     {
       "id": "ai",
       "title": "AI 工具",
-      "description": "AI 工具导航收录 AI 对话助手、写作翻译和大模型接入平台。在同一窗口切换 GPT、Claude、Gemini 可用 Whizi，翻译外文资料可用 DeepL，用一个 API Key 调用多家模型可用 MoeRouter。",
+      "description": "AI 工具导航收录 AI 对话、绘图、写作翻译、编程辅助、音视频生成和搜索研究工具，以及大模型官网与 API 接入平台，按用途分为七组。翻译外文资料可用 DeepL。",
       "groups": [
         {
           "slug": "chat",
