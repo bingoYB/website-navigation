@@ -61,7 +61,11 @@ export default function FavoriteDialog({
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
-    if (target && !dialog.open) dialog.showModal();
+    if (target && !dialog.open) {
+      dialog.showModal();
+      // showModal() focuses the close button; start in the URL field when adding.
+      dialog.querySelector<HTMLElement>("[data-autofocus]")?.focus();
+    }
     if (!target && dialog.open) dialog.close();
   }, [target]);
   return (
@@ -170,7 +174,7 @@ function FavoriteForm({
             autoComplete="url"
             spellCheck={false}
             required
-            autoFocus={!item}
+            data-autofocus={item ? undefined : ""}
             maxLength={favoriteLimits.url}
             placeholder="https://"
             value={url}

@@ -56,7 +56,7 @@
 }
 .fav-all {
   width: max-content;
-  margin: 14px 0 0;
+  margin: 14px 0 0 auto;
 }
 
 /* Add/edit dialog */
@@ -130,6 +130,10 @@
   padding: 9px 12px;
   background: var(--paper);
   border: 1px solid var(--line);
+}
+.me-toolbar .filters {
+  order: 3;
+  flex-basis: 100%;
 }
 .me-toolbar .filters small {
   margin-left: 5px;

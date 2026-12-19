@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import type { Site } from "@/data/schema";
 import { useLiveSites } from "@/state/catalog";
-import { displayName } from "@/utils/display";
+import { displayName, summary } from "@/utils/display";
 import {
   catalogIndex,
   countFavorites,
@@ -100,7 +100,7 @@ function SiteFavorites({ catalog: snapshot, categories: fallback }: Props) {
 
   useEffect(() => {
     if (!undo) return;
-    const timer = setTimeout(() => setUndo(undefined), 6000);
+    const timer = setTimeout(() => setUndo(undefined), 8000);
     return () => clearTimeout(timer);
   }, [undo]);
 
@@ -118,10 +118,20 @@ function SiteFavorites({ catalog: snapshot, categories: fallback }: Props) {
   // A lone "未分类" group needs no heading.
   const headings = groups.length > 1 || groups[0]?.id !== null;
 
-  async function remove(item: Favorite) {
+  async function remove(item: Favorite, neighbor?: Favorite) {
     const previous = items;
-    if (await save(items.filter((f) => f.url !== item.url)))
-      setUndo({ name: displayName(item.name), list: previous });
+    if (!(await save(items.filter((f) => f.url !== item.url)))) return;
+    setUndo({ name: displayName(item.name), list: previous });
+    // The row is gone: keep keyboard focus nearby instead of losing it.
+    requestAnimationFrame(() => {
+      const row = neighbor
+        ? document.querySelector(`[data-url="${CSS.escape(neighbor.url)}"]`)
+        : null;
+      (
+        row?.querySelector<HTMLElement>("[data-action=delete]") ??
+        document.querySelector<HTMLElement>(".me-actions .edit")
+      )?.focus();
+    });
   }
 
   return (
@@ -204,7 +214,7 @@ function SiteFavorites({ catalog: snapshot, categories: fallback }: Props) {
                 const prev = group.items[i - 1];
                 const next = group.items[i + 1];
                 return (
-                  <li className="me-row" key={item.url}>
+                  <li className="me-row" key={item.url} data-url={item.url}>
                     <SiteIcon {...item} personal={custom} />
                     <div className="me-row-body">
                       <a
@@ -215,7 +225,9 @@ function SiteFavorites({ catalog: snapshot, categories: fallback }: Props) {
                       >
                         {name}
                       </a>
-                      <span>{item.desc || hostname(item.url)}</span>
+                      <span>
+                        {summary(item.name, item.desc) || hostname(item.url)}
+                      </span>
                     </div>
                     <span className="me-host">{hostname(item.url)}</span>
                     <div className="me-row-actions">
@@ -268,8 +280,9 @@ function SiteFavorites({ catalog: snapshot, categories: fallback }: Props) {
                         className="icon"
                         aria-label={"删除" + name}
                         title="删除"
+                        data-action="delete"
                         disabled={locked}
-                        onClick={() => remove(item)}
+                        onClick={() => remove(item, next ?? prev)}
                       >
                         <Trash2 />
                       </button>
@@ -303,7 +316,7 @@ function SiteFavorites({ catalog: snapshot, categories: fallback }: Props) {
           已删除「{undo.name}」
           <button
             onClick={() => {
-              save(undo.list);
+              save(undo.list, { restore: true });
               setUndo(undefined);
             }}
           >

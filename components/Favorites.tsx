@@ -48,7 +48,8 @@ const toItem = ({ url, name, desc, icon, category }: Favorite) => ({
 
 type State = {
   items: Favorite[];
-  save: (next: Favorite[]) => Promise<boolean>;
+  /** `restore: true` saves the list as given (undo), without grouping new entries. */
+  save: (next: Favorite[], options?: { restore?: boolean }) => Promise<boolean>;
   /** Signed in: favorites live in the account and are capped at `limit`. */
   cloud: boolean;
   syncing: boolean;
@@ -155,13 +156,15 @@ export function Favorites({
   const grouping = !cloud || stored?.grouping !== false;
 
   const save = useCallback(
-    (requested: Favorite[]): Promise<boolean> => {
+    (requested: Favorite[], options?: { restore?: boolean }): Promise<boolean> => {
       // New catalog entries are grouped under their catalog category unless
       // a group was chosen. Uses the live catalog; without it they stay ungrouped.
       const tree = useCatalogStore.getState().tree ?? [];
-      const next = deriveCategories(requested, latest.current.items, (url) =>
-        categoryOf(url, tree),
-      );
+      const next = options?.restore
+        ? requested
+        : deriveCategories(requested, latest.current.items, (url) =>
+            categoryOf(url, tree),
+          );
       if (!cloud) {
         saveLocal(next);
         return Promise.resolve(true);
