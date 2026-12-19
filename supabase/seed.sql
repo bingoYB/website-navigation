@@ -99,7 +99,7 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('前端进阶之道', 'https://yuchengkai.cn/', '内容涵盖计算机通识，前端等知识。完善你的知识体系，让你的面试如虎添翼！', null, '面试', false, 5)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'dev' and slug = 'interview') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'devtools', '开发工具', null, '在线代码编辑、格式转换、代码截图、徽标生成和端口网络检测等开发工具。', 6);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'devtools', '开发工具', null, '在线代码编辑、格式转换、代码截图、徽标生成和端口检测等开发工具。', 6);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('在线工具', 'https://tool.lu/', '程序员的工具箱', 'https://tool.lu/favicon.ico', null, false, 0),
@@ -110,9 +110,8 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('自定义徽标', 'https://shields.io/category/build', '自定义徽标', null, '徽标', false, 5),
   ('骨架生成器', 'https://skeletonreact.com/', '该工具可轻松创建具有动画效果的骨架屏幕组件，代替通常的加载并为用户提供更好的体验，为页面提供线框图，例如内容和图像的占位符框。支持React，React Native，Vue和Vanilla HTML。.', null, null, false, 6),
   ('任意文件转base64-直接拖进来', 'https://www.zhangxinxu.com/sp/base64.html', '任意文件转base64-直接拖进来', null, null, false, 7),
-  ('Anagnoraxis 网络检测', 'https://net.anagnoraxis.com/', '查看网络出口，比较多次 HTTPS 采样结果，检测 IPv4 和 IPv6 连通性，也可单独查询 DNS。', null, null, false, 8),
-  ('postjson--端口检测', 'http://coolaf.com/tool/port', '在线端口检测,端口扫描,端口开放检查-在线工具-postjson', 'http://coolaf.com/favicon.ico', null, false, 9),
-  ('国外端口扫描', 'https://www.yougetsignal.com/tools/open-ports/', '国外端口检测', 'https://www.yougetsignal.com/favicon.ico', null, false, 10)
+  ('postjson--端口检测', 'http://coolaf.com/tool/port', '在线端口检测,端口扫描,端口开放检查-在线工具-postjson', 'http://coolaf.com/favicon.ico', null, false, 8),
+  ('国外端口扫描', 'https://www.yougetsignal.com/tools/open-ports/', '国外端口检测', 'https://www.yougetsignal.com/favicon.ico', null, false, 9)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'dev' and slug = 'devtools') g;
 
@@ -170,7 +169,7 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
 cross join (select id from public.site_groups where category_id = 'design' and slug = 'design-tools') g;
 
 -- 工具
-insert into public.categories (id, title, icon, description, listed, sort) values ('tools', '工具', 'icon-tool', '工具导航收录文档转换、图片处理、网盘传输、常用软件和隐私保护工具。提取论文公式可用 Doc2X，编辑 PSD 可用 Photopea，抠图去背景可用 remove.bg，传大文件可用文叔叔。', true, 4);
+insert into public.categories (id, title, icon, description, listed, sort) values ('tools', '工具', 'icon-tool', '工具导航收录文档转换、图片处理、网盘传输、常用软件，以及网络检测和隐私保护工具。提取论文公式可用 Doc2X，编辑 PSD 可用 Photopea，抠图去背景可用 remove.bg，传大文件可用文叔叔。', true, 4);
 insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'convert', '文档转换', null, 'PDF 与 Office 文档互转、各类文件格式转换，以及 PDF 公式和表格识别。', 0);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
@@ -231,16 +230,17 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('一纸简历', 'https://cv.devtool.tech/app', '在线免费简历', null, null, false, 0)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'tools' and slug = 'office') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'privacy', '隐私保护', null, '临时邮箱、临时手机号接码和不追踪的搜索引擎，注册陌生网站时少留个人信息。', 7);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'network', '网络与隐私', null, '查看网络出口 IP、检测 IPv4/IPv6 连通性和 DNS 的网络检测工具，以及临时邮箱、临时手机号接码和不追踪的搜索引擎，注册陌生网站时少留个人信息。', 7);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('临时邮箱', 'https://www.suiyongsuiqi.com/zh/mail/', '临时邮箱、免费临时邮箱、临时十分钟邮箱、隐私邮箱、24小时邮箱', null, null, false, 0),
-  ('临时邮箱chacuo', 'http://24mail.chacuo.net/', '临时邮箱、免费临时邮箱、临时十分钟邮箱、隐私邮箱、24小时邮箱', null, null, false, 1),
-  ('在线隐私保护工具', 'https://www.suiyongsuiqi.com/zh/', '5年经验老司机69伙伴的随用随弃，永久免费提供临时手机号接码。一次性手机短信验证码接收服务，使用虚拟号码保护个人隐私、免除信息打扰。', null, null, false, 2),
-  ('无敌云短信', 'https://www.clearcode.cn/', '一个在线接收短信验证码的网站', null, null, false, 3),
-  ('秘迹搜索', 'https://mijisou.com/', '这是一个 不追踪 你的搜索引擎', null, null, false, 4)
+  ('Anagnoraxis 网络检测', 'https://net.anagnoraxis.com/', '查看网络出口，比较多次 HTTPS 采样结果，检测 IPv4 和 IPv6 连通性，也可单独查询 DNS。', null, null, false, 0),
+  ('临时邮箱', 'https://www.suiyongsuiqi.com/zh/mail/', '临时邮箱、免费临时邮箱、临时十分钟邮箱、隐私邮箱、24小时邮箱', null, null, false, 1),
+  ('临时邮箱chacuo', 'http://24mail.chacuo.net/', '临时邮箱、免费临时邮箱、临时十分钟邮箱、隐私邮箱、24小时邮箱', null, null, false, 2),
+  ('在线隐私保护工具', 'https://www.suiyongsuiqi.com/zh/', '5年经验老司机69伙伴的随用随弃，永久免费提供临时手机号接码。一次性手机短信验证码接收服务，使用虚拟号码保护个人隐私、免除信息打扰。', null, null, false, 3),
+  ('无敌云短信', 'https://www.clearcode.cn/', '一个在线接收短信验证码的网站', null, null, false, 4),
+  ('秘迹搜索', 'https://mijisou.com/', '这是一个 不追踪 你的搜索引擎', null, null, false, 5)
 ) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'tools' and slug = 'privacy') g;
+cross join (select id from public.site_groups where category_id = 'tools' and slug = 'network') g;
 insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'directory', '导航索引', null, '其他综合导航和分领域的网址大全。', 8);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values

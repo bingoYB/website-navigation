@@ -178,8 +178,8 @@ Supabase 项目：`krrmxshtpajvvpuxddvw`（新加坡）。数据库密码保存�
 
 ~~~sql
 update public.site_groups
-set description = '临时邮箱、临时手机号接码和不追踪的搜索引擎。'
-where category_id = 'tools' and slug = 'privacy';
+set description = '网络检测、临时邮箱、临时手机号接码和不追踪的搜索引擎。'
+where category_id = 'tools' and slug = 'network';
 ~~~
 
 已发布的分组标识不要随意修改，否则外部链接无法定位到该分组。

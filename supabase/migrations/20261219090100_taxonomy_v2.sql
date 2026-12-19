@@ -30,7 +30,7 @@ begin
     ('ai', 'AI 工具', 'AI 工具导航收录 AI 对话助手、写作翻译和大模型接入平台。在同一窗口切换 GPT、Claude、Gemini 可用 Whizi，翻译外文资料可用 DeepL，用一个 API Key 调用多家模型可用 MoeRouter。', 1),
     ('dev', '开发', '开发导航收录技术社区、前端资料、编程教程、算法题库和在线开发工具。查浏览器兼容性可用 Can I use，刷算法题可用力扣，格式化 JSON 可用程序员工具箱 Tool.lu，生成代码图片可用 Carbon。', 2),
     ('design', '设计', '设计导航收录设计网站导航、图标、配色、图库素材和在线设计工具。找图标可用 iconfont 和 Flaticon，挑中国传统色可查中国色手册，免费可商用的图片可以在 Pexels 下载。', 3),
-    ('tools', '工具', '工具导航收录文档转换、图片处理、网盘传输、常用软件和隐私保护工具。提取论文公式可用 Doc2X，编辑 PSD 可用 Photopea，抠图去背景可用 remove.bg，传大文件可用文叔叔。', 4),
+    ('tools', '工具', '工具导航收录文档转换、图片处理、网盘传输、常用软件，以及网络检测和隐私保护工具。提取论文公式可用 Doc2X，编辑 PSD 可用 Photopea，抠图去背景可用 remove.bg，传大文件可用文叔叔。', 4),
     ('study', '学习', '学习导航收录大学课程、电子书、数学科学、科普百科和打字练习网站。找古籍善本可用书格，直观地学数学可用数学乐，练英文打字和双拼可用 TypingClub 和双拼练习。', 5),
     ('news', '资讯', '资讯导航收录热榜聚合、科技互联网和财经新闻。一页看全网热点可用今日热榜，三分钟读完科技新闻可用 Readhub，看财经快讯和股票讨论可用财联社和雪球。', 6),
     ('life', '生活', '生活导航收录购物优惠、日常服务、健康科普和有趣的小网站。买东西前查优惠可用什么值得买，找菜谱可用下厨房，查包裹可用快递100。', 7),
@@ -59,7 +59,7 @@ begin
     ('dev', 'docs', '文档教程', 'JavaScript、ES6、C 语言等编程教程，中文文档合集和免费编程课程。', 3, true),
     ('dev', 'opensource', '开源代码', '值得收藏的 GitHub 开源仓库和最佳实践清单。', 4, true),
     ('dev', 'interview', '算法面试', '算法题库、编程竞赛知识和面试题整理。', 5, true),
-    ('dev', 'devtools', '开发工具', '在线代码编辑、格式转换、代码截图、徽标生成和端口网络检测等开发工具。', 6, true),
+    ('dev', 'devtools', '开发工具', '在线代码编辑、格式转换、代码截图、徽标生成和端口检测等开发工具。', 6, true),
     ('design', 'inspiration', '灵感导航', '设计网站导航和设计师学习社区，适合找灵感、看教程。', 0, true),
     ('design', 'icons', '图标插画', '矢量图标库、SVG 图标和 iOS 应用图标合集。', 1, true),
     ('design', 'color', '配色', '配色方案、渐变色生成和中国传统色彩手册。', 2, true),
@@ -73,7 +73,7 @@ begin
     ('tools', 'files', '网盘传输', '大文件传输和网盘资源搜索。', 4, true),
     ('tools', 'software', '软件插件', '免费软件、浏览器扩展、用户脚本和系统镜像下载。', 5, true),
     ('tools', 'office', '效率办公', '在线简历、表单和日常办公效率工具。', 6, true),
-    ('tools', 'privacy', '隐私保护', '临时邮箱、临时手机号接码和不追踪的搜索引擎，注册陌生网站时少留个人信息。', 7, true),
+    ('tools', 'network', '网络与隐私', '查看网络出口 IP、检测 IPv4/IPv6 连通性和 DNS 的网络检测工具，以及临时邮箱、临时手机号接码和不追踪的搜索引擎，注册陌生网站时少留个人信息。', 7, true),
     ('tools', 'directory', '导航索引', '其他综合导航和分领域的网址大全。', 8, true),
     ('study', 'courses', '课程', '大学专业课程视频和考试题库。', 0, true),
     ('study', 'books', '书籍阅读', '免费电子书、数字古籍图书馆和学习资料目录。', 1, true),
@@ -154,9 +154,8 @@ begin
     ('https://shields.io/category/build', 'dev', 'devtools', 5), -- 学习/设计 · 自定义徽标
     ('https://skeletonreact.com/', 'dev', 'devtools', 6), -- 学习/前端 · 骨架生成器
     ('https://www.zhangxinxu.com/sp/base64.html', 'dev', 'devtools', 7), -- 工具/在线工具 · 任意文件转base64-直接拖进来
-    ('https://net.anagnoraxis.com/', 'dev', 'devtools', 8), -- 工具/在线工具 · Anagnoraxis 网络检测
-    ('http://coolaf.com/tool/port', 'dev', 'devtools', 9), -- 工具/在线工具 · postjson--端口检测
-    ('https://www.yougetsignal.com/tools/open-ports/', 'dev', 'devtools', 10), -- 工具/在线工具 · 国外端口扫描
+    ('http://coolaf.com/tool/port', 'dev', 'devtools', 8), -- 工具/在线工具 · postjson--端口检测
+    ('https://www.yougetsignal.com/tools/open-ports/', 'dev', 'devtools', 9), -- 工具/在线工具 · 国外端口扫描
     -- design/inspiration 灵感导航
     ('https://hao.uisdc.com/', 'design', 'inspiration', 0), -- 学习/设计 · 优设导航 - 学设计从这里开始！
     ('http://hao.shejidaren.com/', 'design', 'inspiration', 1), -- 学习/设计 · 设计导航
@@ -219,12 +218,13 @@ begin
     ('https://msdn.itellyou.cn/', 'tools', 'software', 4), -- 工具/其他工具 · MSDN, 我告诉你
     -- tools/office 效率办公
     ('https://cv.devtool.tech/app', 'tools', 'office', 0), -- 工具/在线工具 · 一纸简历
-    -- tools/privacy 隐私保护
-    ('https://www.suiyongsuiqi.com/zh/mail/', 'tools', 'privacy', 0), -- 工具/其他工具 · 临时邮箱
-    ('http://24mail.chacuo.net/', 'tools', 'privacy', 1), -- 工具/其他工具 · 临时邮箱chacuo
-    ('https://www.suiyongsuiqi.com/zh/', 'tools', 'privacy', 2), -- 工具/在线工具 · 在线隐私保护工具
-    ('https://www.clearcode.cn/', 'tools', 'privacy', 3), -- 工具/在线工具 · 无敌云短信
-    ('https://mijisou.com/', 'tools', 'privacy', 4), -- 工具/其他工具 · 秘迹搜索
+    -- tools/network 网络与隐私
+    ('https://net.anagnoraxis.com/', 'tools', 'network', 0), -- 工具/在线工具 · Anagnoraxis 网络检测
+    ('https://www.suiyongsuiqi.com/zh/mail/', 'tools', 'network', 1), -- 工具/其他工具 · 临时邮箱
+    ('http://24mail.chacuo.net/', 'tools', 'network', 2), -- 工具/其他工具 · 临时邮箱chacuo
+    ('https://www.suiyongsuiqi.com/zh/', 'tools', 'network', 3), -- 工具/在线工具 · 在线隐私保护工具
+    ('https://www.clearcode.cn/', 'tools', 'network', 4), -- 工具/在线工具 · 无敌云短信
+    ('https://mijisou.com/', 'tools', 'network', 5), -- 工具/其他工具 · 秘迹搜索
     -- tools/directory 导航索引
     ('http://guozhivip.com/', 'tools', 'directory', 0), -- 工具/导航 · 果汁导航
     ('http://ilxdh.com/', 'tools', 'directory', 1), -- 工具/导航 · 龙轩导航

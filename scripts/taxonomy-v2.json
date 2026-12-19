@@ -155,7 +155,7 @@
         {
           "slug": "devtools",
           "title": "开发工具",
-          "description": "在线代码编辑、格式转换、代码截图、徽标生成和端口网络检测等开发工具。",
+          "description": "在线代码编辑、格式转换、代码截图、徽标生成和端口检测等开发工具。",
           "sites": [
             "https://tool.lu/",
             "https://www.toolfk.com/",
@@ -165,7 +165,6 @@
             "https://shields.io/category/build",
             "https://skeletonreact.com/",
             "https://www.zhangxinxu.com/sp/base64.html",
-            "https://net.anagnoraxis.com/",
             "http://coolaf.com/tool/port",
             "https://www.yougetsignal.com/tools/open-ports/"
           ]
@@ -248,7 +247,7 @@
     {
       "id": "tools",
       "title": "工具",
-      "description": "工具导航收录文档转换、图片处理、网盘传输、常用软件和隐私保护工具。提取论文公式可用 Doc2X，编辑 PSD 可用 Photopea，抠图去背景可用 remove.bg，传大文件可用文叔叔。",
+      "description": "工具导航收录文档转换、图片处理、网盘传输、常用软件，以及网络检测和隐私保护工具。提取论文公式可用 Doc2X，编辑 PSD 可用 Photopea，抠图去背景可用 remove.bg，传大文件可用文叔叔。",
       "groups": [
         {
           "slug": "convert",
@@ -321,10 +320,11 @@
           "sites": ["https://cv.devtool.tech/app"]
         },
         {
-          "slug": "privacy",
-          "title": "隐私保护",
-          "description": "临时邮箱、临时手机号接码和不追踪的搜索引擎，注册陌生网站时少留个人信息。",
+          "slug": "network",
+          "title": "网络与隐私",
+          "description": "查看网络出口 IP、检测 IPv4/IPv6 连通性和 DNS 的网络检测工具，以及临时邮箱、临时手机号接码和不追踪的搜索引擎，注册陌生网站时少留个人信息。",
           "sites": [
+            "https://net.anagnoraxis.com/",
             "https://www.suiyongsuiqi.com/zh/mail/",
             "http://24mail.chacuo.net/",
             "https://www.suiyongsuiqi.com/zh/",

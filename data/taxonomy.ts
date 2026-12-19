@@ -176,5 +176,5 @@ export const legacyAnchors: Record<string, { tab: CategoryId; anchor?: string }>
   "tools-2": { tab: "tools" },
   "tools-3": { tab: "tools", anchor: "files" },
   "tools-4": { tab: "study", anchor: "typing" },
-  "tools-5": { tab: "tools", anchor: "privacy" },
+  "tools-5": { tab: "tools", anchor: "network" },
 };
