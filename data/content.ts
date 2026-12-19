@@ -43,9 +43,7 @@ export const topicSchema = z.strictObject({
       z.strictObject({
         heading: text,
         intro: text.optional(),
-        sites: z
-          .array(z.strictObject({ url: z.httpUrl(), note: text }))
-          .min(1),
+        sites: z.array(z.strictObject({ url: z.httpUrl(), note: text })).min(1),
       }),
     )
     .min(1),
@@ -159,7 +157,9 @@ export const sameSite = (a: string, b: string) => {
 function parse<T extends z.ZodType>(schema: T, data: unknown, file: string) {
   const result = schema.safeParse(data);
   if (!result.success) {
-    throw new Error(file + " frontmatter 无效：\n" + z.prettifyError(result.error));
+    throw new Error(
+      file + " frontmatter 无效：\n" + z.prettifyError(result.error),
+    );
   }
   return result.data as z.output<T>;
 }
@@ -171,7 +171,8 @@ const escapeHtml = (value: string) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
-const internal = (href: string) => href.startsWith("/") && !href.startsWith("//");
+const internal = (href: string) =>
+  href.startsWith("/") && !href.startsWith("//");
 
 /**
  * Render trusted Markdown. Body headings start at h2 (the page owns the h1),
@@ -236,7 +237,9 @@ export function buildTopic(
       sites: sites.flatMap(({ url, note }) => {
         const site = findSite(url, context.sites);
         if (!site || site.disabled) {
-          warn(`[content] ${file}: ${url} ${site ? "已失效" : "不在目录中"}，已跳过`);
+          warn(
+            `[content] ${file}: ${url} ${site ? "已失效" : "不在目录中"}，已跳过`,
+          );
           return [];
         }
         if (listed.has(site.url)) {
@@ -282,7 +285,9 @@ export function buildArticle(
   const alternatives = meta.alternatives.flatMap((url) => {
     const item = findSite(url, context.sites);
     if (!item || item.disabled) {
-      warn(`[content] ${file}: ${url} ${item ? "已失效" : "不在目录中"}，已跳过`);
+      warn(
+        `[content] ${file}: ${url} ${item ? "已失效" : "不在目录中"}，已跳过`,
+      );
       return [];
     }
     if (seen.has(item.url)) return [];
@@ -391,6 +396,7 @@ export const topicSiteCount = (topic: Topic) =>
 
 export const newest = (items: { updated: string }[]) =>
   items.reduce<string | undefined>(
-    (latest, item) => (!latest || item.updated > latest ? item.updated : latest),
+    (latest, item) =>
+      !latest || item.updated > latest ? item.updated : latest,
     undefined,
   );

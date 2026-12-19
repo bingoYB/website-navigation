@@ -49,7 +49,10 @@ function topic(fields: Record<string, unknown> = {}) {
           { url: "https://beta.org/app/", note: "适合 B" },
         ],
       },
-      { heading: "第二组", sites: [{ url: "https://gamma.io/x", note: "适合 C" }] },
+      {
+        heading: "第二组",
+        sites: [{ url: "https://gamma.io/x", note: "适合 C" }],
+      },
     ],
     ...fields,
   };
@@ -65,7 +68,11 @@ function article(fields: Record<string, unknown> = {}, body = "## 是什么\n") 
     published: "2026-11-01",
     updated: "2026-12-01",
     sources: [{ title: "官方说明", url: "https://alpha.com/docs" }],
-    alternatives: ["https://gamma.io", "https://delta.dev", "https://alpha.com"],
+    alternatives: [
+      "https://gamma.io",
+      "https://delta.dev",
+      "https://alpha.com",
+    ],
     ...fields,
   };
   return "---\n" + JSON.stringify(meta) + "\n---\n\n" + body;
@@ -79,7 +86,9 @@ describe("site lookup", () => {
   });
 
   test("uses the path to tell entries on one host apart", () => {
-    expect(findSite("https://github.com/b/two", catalog)?.name).toBe("Repo two");
+    expect(findSite("https://github.com/b/two", catalog)?.name).toBe(
+      "Repo two",
+    );
     expect(findSite("https://github.com/c/three", catalog)).toBeUndefined();
   });
 
