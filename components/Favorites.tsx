@@ -10,33 +10,51 @@ import {
 } from "react";
 import { useLocalStorageState } from "@/utils/hooks/useLocalStorage";
 import type { Site } from "@/data/schema";
-import { siteSchema } from "@/data/schema";
+import {
+  categoryOf,
+  deriveCategories,
+  parseFavorites,
+  type Favorite,
+} from "@/utils/favorites";
 import { friendlyError } from "@/utils/supabase";
+import { useCatalogStore } from "@/state/catalog";
 import { useAuth } from "./Account";
+import "./favorites.css";
 
-const parse = (value: string) => siteSchema.array().parse(JSON.parse(value));
+const parse = (value: string) => parseFavorites(JSON.parse(value));
 
 type Row = {
   url: string;
   name: string;
   description: string;
   icon: string | null;
+  // Absent until the favorite_categories migration has run.
+  category_id?: string | null;
 };
-const toSite = (row: Row): Site => ({
+const toFavorite = (row: Row): Favorite => ({
   url: row.url,
   name: row.name,
-  desc: row.description || row.name,
+  desc: row.description ?? "",
   ...(row.icon ? { icon: row.icon } : {}),
+  ...(row.category_id ? { category: row.category_id } : {}),
 });
-const toItem = ({ url, name, desc, icon }: Site) => ({ url, name, desc, icon });
+const toItem = ({ url, name, desc, icon, category }: Favorite) => ({
+  url,
+  name,
+  desc,
+  icon,
+  category: category ?? null,
+});
 
 type State = {
-  items: Site[];
-  save: (next: Site[]) => Promise<boolean>;
+  items: Favorite[];
+  save: (next: Favorite[]) => Promise<boolean>;
   /** Signed in: favorites live in the account and are capped at `limit`. */
   cloud: boolean;
   syncing: boolean;
   limit: number;
+  /** False when the account's database cannot store groups yet. */
+  grouping: boolean;
 };
 
 const Context = createContext<State>(null);
@@ -50,17 +68,22 @@ export function Favorites({
   children: React.ReactNode;
 }) {
   const { user, client, limit } = useAuth();
-  const [local, saveLocal] = useLocalStorageState<Site[]>("favorites.v1", {
+  const [local, saveLocal] = useLocalStorageState<Favorite[]>("favorites.v1", {
     defaultValue: defaults,
     deserializer: parse,
   });
-  const [stored, setStored] = useState<{ uid: string; list: Site[] }>();
+  const [stored, setStored] = useState<{
+    uid: string;
+    list: Favorite[];
+    grouping: boolean;
+  }>();
   const [notice, setNotice] = useState("");
-  const confirmed = useRef<Site[]>([]);
+  const confirmed = useRef<Favorite[]>([]);
   const queue = useRef<Promise<unknown>>(Promise.resolve());
-  const latest = useRef({ local, limit });
-  useEffect(() => {
-    latest.current = { local, limit };
+  const latest = useRef<{ local: Favorite[]; limit: number; items: Favorite[] }>({
+    local,
+    limit,
+    items: [],
   });
   const uid = user?.id;
   const remote = stored && stored.uid === uid ? stored.list : null;
@@ -69,17 +92,26 @@ export function Favorites({
     if (!client || !uid) return;
     let stale = false;
     (async () => {
-      const { data, error } = await client
-        .from("favorites")
-        .select("url,name,description,icon")
-        .order("sort_order")
-        .order("id");
+      let grouping = true;
+      const read = (columns: string) =>
+        client
+          .from("favorites")
+          .select(columns)
+          .order("sort_order")
+          .order("id")
+          .overrideTypes<Row[], { merge: false }>();
+      let { data, error } = await read("url,name,description,icon,category_id");
+      if (error?.code === "42703") {
+        // The column does not exist yet (migration pending): read without groups.
+        grouping = false;
+        ({ data, error } = await read("url,name,description,icon"));
+      }
       if (stale) return;
       if (error) {
         setNotice("收藏加载失败：" + friendlyError(error));
         return;
       }
-      let list = (data as Row[]).map(toSite);
+      let list = data.map(toFavorite);
       const flag = "favorites.imported." + uid;
       let imported = false;
       try {
@@ -95,7 +127,7 @@ export function Favorites({
           });
           if (stale) return;
           if (!result.error) {
-            list = (result.data as Row[]).map(toSite);
+            list = (result.data as Row[]).map(toFavorite);
             if (source.length > seed.length)
               setNotice(`已同步前 ${seed.length} 个本地收藏到账号`);
           }
@@ -105,7 +137,7 @@ export function Favorites({
         localStorage.setItem(flag, "1");
       } catch {}
       confirmed.current = list;
-      setStored({ uid, list });
+      setStored({ uid, list, grouping });
     })();
     return () => {
       stale = true;
@@ -120,9 +152,16 @@ export function Favorites({
 
   const cloud = !!uid && !!client;
   const syncing = cloud && remote === null;
+  const grouping = !cloud || stored?.grouping !== false;
 
   const save = useCallback(
-    (next: Site[]): Promise<boolean> => {
+    (requested: Favorite[]): Promise<boolean> => {
+      // New catalog entries are grouped under their catalog category unless
+      // a group was chosen. Uses the live catalog; without it they stay ungrouped.
+      const tree = useCatalogStore.getState().tree ?? [];
+      const next = deriveCategories(requested, latest.current.items, (url) =>
+        categoryOf(url, tree),
+      );
       if (!cloud) {
         saveLocal(next);
         return Promise.resolve(true);
@@ -135,7 +174,11 @@ export function Favorites({
         setNotice(`收藏已满：最多 ${limit} 个网站，请先移除一些`);
         return Promise.resolve(false);
       }
-      setStored({ uid, list: next });
+      setStored((current) => ({
+        uid,
+        list: next,
+        grouping: current?.grouping ?? true,
+      }));
       // Serialize writes so the last change always wins.
       const run = queue.current.then(async () => {
         const { data, error } = await client.rpc("set_favorites", {
@@ -147,10 +190,14 @@ export function Favorites({
               ? `收藏已满：最多 ${limit} 个网站`
               : "保存失败：" + friendlyError(error),
           );
-          setStored({ uid, list: confirmed.current });
+          setStored((current) => ({
+            uid,
+            list: confirmed.current,
+            grouping: current?.grouping ?? true,
+          }));
           return false;
         }
-        confirmed.current = (data as Row[]).map(toSite);
+        confirmed.current = (data as Row[]).map(toFavorite);
         return true;
       });
       queue.current = run.catch(() => false);
@@ -160,9 +207,12 @@ export function Favorites({
   );
 
   const items = (cloud ? remote : null) ?? local ?? defaults;
+  useEffect(() => {
+    latest.current = { local, limit, items };
+  });
   const value = useMemo(
-    () => ({ items, save, cloud, syncing, limit }),
-    [items, save, cloud, syncing, limit],
+    () => ({ items, save, cloud, syncing, limit, grouping }),
+    [items, save, cloud, syncing, limit, grouping],
   );
   return (
     <Context.Provider value={value}>
@@ -173,5 +223,26 @@ export function Favorites({
         </div>
       )}
     </Context.Provider>
+  );
+}
+
+/** Where favorites are kept, shared by the home dashboard and /me. */
+export function SyncNote() {
+  const { items, cloud, syncing, limit } = useFavorites();
+  const { user, openAccount } = useAuth();
+  return (
+    <p className="sync-note" role="status">
+      {syncing ? (
+        "正在同步收藏…"
+      ) : cloud ? (
+        `已同步到账号 · ${items.length} / ${limit} · 仅自己可见`
+      ) : user ? null : (
+        <>
+          收藏目前只保存在本浏览器。
+          <button onClick={() => openAccount("signin")}>登录</button>
+          后可在多设备同步（免费版最多 {limit} 个）。
+        </>
+      )}
+    </p>
   );
 }

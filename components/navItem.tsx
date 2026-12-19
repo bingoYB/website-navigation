@@ -13,10 +13,13 @@ export function Card({
   site,
   slug,
   home = false,
+  personal = false,
 }: {
   site: Site;
   slug?: string;
   home?: boolean;
+  /** Private favorite that is not in the public catalog. */
+  personal?: boolean;
 }) {
   const { items, save } = useFavorites();
   const saved = items.some((item) => item.url === site.url);
@@ -32,7 +35,7 @@ export function Card({
         rel="nofollow noopener noreferrer"
         title={site.name + " · " + site.desc}
       >
-        <SiteIcon {...site} />
+        <SiteIcon {...site} personal={personal} />
         <div className="card-body">
           <strong>{name}</strong>
           <span>{site.disabled ? "暂时失效" : desc}</span>

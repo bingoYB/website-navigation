@@ -1,0 +1,290 @@
+/* Private favorites: lock badge, home shortcuts, the add/edit dialog and /me.
+   Imported by components/Favorites.tsx; app/index.css holds the shared styles. */
+
+/* Lock badge on the icon of entries that are not in the public catalog. */
+.personal-mark {
+  position: relative;
+  flex: none;
+  width: max-content;
+}
+.personal-badge {
+  position: absolute;
+  right: -5px;
+  bottom: -5px;
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--line);
+}
+.personal-badge svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2.4;
+}
+.row .personal-badge,
+.results .personal-badge,
+.me-row .personal-badge {
+  right: -4px;
+  bottom: -4px;
+  width: 15px;
+  height: 15px;
+}
+.row .personal-badge svg,
+.results .personal-badge svg,
+.me-row .personal-badge svg {
+  width: 9px;
+  height: 9px;
+}
+.results [aria-selected="true"] .personal-badge {
+  background: var(--tint);
+}
+
+/* Home: "添加网站" next to "管理常用", and the link to /me. */
+.fav-actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  margin-right: -8px;
+}
+.fav-actions .edit {
+  margin: 0;
+}
+.fav-all {
+  width: max-content;
+  margin: 14px 0 0;
+}
+
+/* Add/edit dialog */
+.fav-listed {
+  margin-top: -6px;
+  color: var(--accent);
+}
+.form input:disabled,
+.form textarea:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.fav-foot {
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.fav-foot-start {
+  display: flex;
+  gap: 14px;
+  margin-right: auto;
+  font-size: 14px;
+  color: var(--muted);
+}
+.fav-foot-start button:hover {
+  color: var(--accent);
+}
+.fav-foot-start .fav-danger,
+.fav-foot-start .fav-danger:hover {
+  color: #d1435b;
+}
+
+/* /me */
+.me {
+  padding: 28px 0 60px;
+}
+.me h1 {
+  font-size: 24px;
+  line-height: 1.4;
+  margin-bottom: 4px;
+}
+.me > div > .sync-note {
+  margin: 0 0 18px;
+}
+.me-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.me-tabs button {
+  padding: 9px 14px;
+  margin-bottom: -1px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+.me-tabs button[aria-selected="true"] {
+  color: var(--ink);
+  border-color: var(--action);
+  font-weight: 600;
+}
+.me-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: 8px;
+}
+.me-toolbar .filter {
+  flex: 1 1 240px;
+  max-width: 360px;
+  padding: 9px 12px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.me-toolbar .filters small {
+  margin-left: 5px;
+  color: inherit;
+  opacity: 0.75;
+}
+.me-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+.me-actions .edit {
+  margin: 0;
+}
+.me-actions .edit[aria-pressed="true"] {
+  background: var(--tint);
+  color: var(--accent);
+}
+.me-actions .primary {
+  padding: 8px 14px;
+  font-size: 14px;
+}
+.me-empty {
+  margin-top: 28px;
+  color: var(--muted);
+}
+.me-group {
+  margin-top: 26px;
+}
+.me-group h2 {
+  margin-bottom: 14px;
+}
+.me-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0 16px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.me-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 10px 0;
+}
+.me-row + .me-row {
+  border-top: 1px solid var(--line);
+}
+.me-row .mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  font-size: 17px;
+}
+.me-row .mark.kr {
+  font-size: 12px;
+}
+.me-row-body {
+  flex: 1;
+  min-width: 0;
+}
+.me-row-body a,
+.me-row-body span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.me-row-body a {
+  font-weight: 600;
+  width: max-content;
+  max-width: 100%;
+}
+.me-row-body a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.me-row-body span,
+.me-host {
+  font-size: 13px;
+  color: var(--muted);
+}
+.me-host {
+  flex: none;
+  max-width: 22%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.me-row-actions {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+.me-row-actions .icon {
+  width: 34px;
+  height: 34px;
+  color: var(--muted);
+}
+.me-row-actions .icon svg {
+  width: 17px;
+}
+.me-undo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.me-undo button {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+}
+@media (max-width: 760px) {
+  .me {
+    padding-top: 20px;
+  }
+  .me h1 {
+    font-size: 21px;
+  }
+  .me-toolbar .filter {
+    max-width: none;
+  }
+  .me-host {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .me-toolbar {
+    gap: 10px;
+  }
+  .me-toolbar .filter {
+    flex-basis: 100%;
+  }
+  .me-actions {
+    order: 2;
+    width: 100%;
+  }
+  .me-actions .primary {
+    margin-left: auto;
+  }
+  .me-rows {
+    padding: 0 12px;
+  }
+  .me-row {
+    gap: 9px;
+  }
+  .me-row .mark {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+  .me-row-actions .icon {
+    width: 30px;
+  }
+}
