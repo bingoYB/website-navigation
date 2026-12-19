@@ -4,6 +4,7 @@ import { ArrowUpRight, BookOpen, FileText } from "lucide-react";
 import PageData from "@/components/PageData";
 import SiteIcon from "@/components/SiteIcon";
 import { Card } from "@/components/navItem";
+import AdSlot from "@/components/AdSlot";
 import {
   Crumbs,
   Day,
@@ -171,6 +172,7 @@ export default async function ArticlePage(props: Props) {
           className="content-body"
           dangerouslySetInnerHTML={{ __html: html }}
         />
+        <AdSlot id="article-end" />
         <FaqSection items={faq} />
         <section className="content-sources" aria-labelledby="sources-heading">
           <h2 id="sources-heading">官方资料</h2>

@@ -340,9 +340,11 @@ Pages Function 需用 `npx wrangler pages dev docs` 在构建产物上运行，�
 | `guide-end` | 工具指南页 | “相关工具”之前 | 横幅 | banner、network | 同 `home-mid` |
 | `sidebar-foot` | 全站 | 侧栏底部操作区之前，侧栏收起时隐藏 | 一行文字 | text | 高 34px；标题 ≤12 字 |
 | `footer-text` | 全站 | 页脚，≤560px 时单独一行 | 文字链接 | text | 标题 ≤14 字 |
-| `topic-inline`、`topic-end`、`article-inline`、`article-end` | 专题页、文章页 | 已登记，专题与文章页上线后再插入 | 横幅；`topic-end` 为推广卡片 | 同上 | 同上 |
+| `topic-end` | 专题页 | 网站列表和正文之后、常见问题之前 | 推广卡片，最多 4 张 | card | 同 `category-top` |
+| `article-end` | 文章页 | 正文之后、常见问题之前 | 横幅 | banner、network | 同 `home-mid` |
+| `topic-inline`、`article-inline` | 专题页、文章页 | 正文中部，只登记、尚未插入页面 | 横幅 | banner、network | 同 `home-mid` |
 
-横幅和卡片的 `image` 是 1:1 图（横幅建议 128×128，卡片 96×96），未提供时按标题首字生成图标。`/admin` 不展示广告；`profiles.plan = 'pro'` 的用户也不展示，登录用户在套餐读取完成前只保留占位、不显示内容。
+横幅和卡片的 `image` 是 1:1 图（横幅建议 128×128，卡片 96×96），未提供时按标题首字生成图标。`/admin` 和 `/me`（我的收藏）不展示广告，新增私人页面时加入 `adFreeRoutes`；`profiles.plan = 'pro'` 的用户也不展示，登录用户在套餐读取完成前只保留占位、不显示内容。
 
 ### 配置素材
 
@@ -404,8 +406,8 @@ NEXT_PUBLIC_ADS_DEMO=1 npm run dev
 
 | 收入来源 | 对应位置或字段 |
 | --- | --- |
-| 付费收录、分类推广 | `category-top` 推广卡片、`category-inline` 横幅 |
-| 品牌赞助 | `home-mid`、`guide-end` 横幅，`sidebar-foot`、`footer-text` 文字赞助 |
+| 付费收录、分类推广 | `category-top`、`topic-end` 推广卡片，`category-inline` 横幅 |
+| 品牌赞助 | `home-mid`、`guide-end`、`article-end` 横幅，`sidebar-foot`、`footer-text` 文字赞助 |
 | 广告联盟 | 横幅位置的 `network` 素材（尚未接入） |
 | 会员（高级版） | `profiles.plan = 'pro'` 去广告；`favorite_limit` 扩容收藏，见[收藏上限（付费扩容）](#收藏上限付费扩容) |
 

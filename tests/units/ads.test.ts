@@ -37,7 +37,7 @@ test("shipped config is empty and normal builds carry no demo creatives", () => 
   expect(creatives).toEqual([]);
 });
 
-test("placements register the six live slots and the reserved ones", () => {
+test("placements register the eight live slots and the reserved ones", () => {
   const live = placementIds.filter((id) => placements[id].live);
   expect(live).toEqual([
     "home-mid",
@@ -46,6 +46,8 @@ test("placements register the six live slots and the reserved ones", () => {
     "guide-end",
     "sidebar-foot",
     "footer-text",
+    "topic-end",
+    "article-end",
   ]);
   expect(placements["category-top"]).toMatchObject({ format: "cards", max: 4 });
   for (const id of placementIds) {
@@ -226,6 +228,7 @@ test("seeded random is deterministic and spread across slots", () => {
 test("the admin console stays ad-free", () => {
   expect(adFree("/admin")).toBe(true);
   expect(adFree("/admin/users")).toBe(true);
+  expect(adFree("/me")).toBe(true);
   expect(adFree("/administrator")).toBe(false);
   expect(adFree("/")).toBe(false);
   expect(adFree(null)).toBe(false);

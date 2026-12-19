@@ -109,9 +109,9 @@ export const placements: Record<PlacementId, Placement> = {
   },
   "topic-end": {
     ...cards,
-    page: "专题页",
-    position: "专题末尾",
-    live: false,
+    page: "/topics/[slug]",
+    position: "专题页，网站列表和正文之后、常见问题之前",
+    live: true,
   },
   "article-inline": {
     ...banner,
@@ -121,14 +121,14 @@ export const placements: Record<PlacementId, Placement> = {
   },
   "article-end": {
     ...banner,
-    page: "文章页",
-    position: "文章末尾",
-    live: false,
+    page: "/articles/[slug]",
+    position: "文章页，正文之后、常见问题之前",
+    live: true,
   },
 };
 
 /** Routes that never show ads, including site-wide placements. */
-export const adFreeRoutes = ["/admin"];
+export const adFreeRoutes = ["/admin", "/me"];
 
 export function adFree(pathname: string | null) {
   return adFreeRoutes.some(

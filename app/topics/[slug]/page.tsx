@@ -3,6 +3,7 @@ import { Layers, ListChecks } from "lucide-react";
 import PageData from "@/components/PageData";
 import SiteEntry from "@/components/content/SiteEntry";
 import { TopicList } from "@/components/content/lists";
+import AdSlot from "@/components/AdSlot";
 import { Crumbs, Day, FaqSection, faqPart } from "@/components/content/shared";
 import {
   articleLinks,
@@ -125,6 +126,7 @@ export default async function TopicPage(props: Props) {
             dangerouslySetInnerHTML={{ __html: html }}
           />
         )}
+        <AdSlot id="topic-end" />
         <FaqSection items={faq} />
       </article>
       {!!related.length && (
