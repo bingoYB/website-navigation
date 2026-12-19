@@ -4,6 +4,7 @@ import { guides } from "@/data/guides";
 import PageData from "@/components/PageData";
 import NavItem from "@/components/navItem";
 import { metadataFor } from "@/utils/seo";
+import { groupAnchor } from "@/utils/groupAnchor";
 
 export function generateStaticParams() {
   return categories.map(({ id }) => ({ tab: id }));
@@ -31,7 +32,7 @@ export default async function Page(props: Props) {
         parents={[{ name: "首页", path: "/" }]}
         entries={sub.map((group, index) => ({
           name: group.title,
-          path: "/nav/" + id + "#" + id + "-" + index,
+          path: "/nav/" + id + "#" + groupAnchor(id, group, index),
         }))}
       />
       <NavItem

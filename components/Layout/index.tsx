@@ -21,6 +21,10 @@ import {
   Coffee,
   Clapperboard,
   Wrench,
+  Sparkles,
+  CodeXml,
+  Palette,
+  Newspaper,
   Moon,
   Sun,
   ArrowUp,
@@ -35,10 +39,14 @@ import { GithubMark } from "../SiteIcon";
 export type Menu = typeof import("@/data").menu;
 const icons = {
   home: House,
+  ai: Sparkles,
+  dev: CodeXml,
+  design: Palette,
+  tools: Wrench,
   study: BookOpen,
+  news: Newspaper,
   life: Coffee,
   films: Clapperboard,
-  tools: Wrench,
 };
 
 function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
@@ -242,16 +250,16 @@ export default function Layout({
                 {!!sub.length && (
                   <div className="rail-group" id={"group-" + id} inert={!open}>
                     <div>
-                      {sub.map((label, i) => (
+                      {sub.map(({ title: label, anchor }) => (
                         <Link
-                          key={i}
-                          href={href + "#" + id + "-" + i}
+                          key={anchor}
+                          href={href + "#" + anchor}
                           prefetch={false}
                           onClick={() => {
                             if (tab === id)
                               window.dispatchEvent(
                                 new CustomEvent("jump-group", {
-                                  detail: id + "-" + i,
+                                  detail: anchor,
                                 }),
                               );
                           }}

@@ -1,4 +1,4 @@
-import { categories } from "./index";
+import { sites } from "./index";
 
 const entries = [
   {
@@ -114,11 +114,10 @@ const entries = [
   },
 ] as const;
 
-const tools = categories
-  .find((tab) => tab.id === "tools")!
-  .sub.flatMap((group) => group.item);
+// Guides may point at any listed category: the taxonomy moved some tools
+// (Carbon, Tool.lu, Supabase) to 开发.
 export const guides = entries.map(({ host, ...entry }) => {
-  const site = tools.find(
+  const site = sites.find(
     (item) => new URL(item.url).hostname === host && !item.disabled,
   );
   if (!site) throw new Error("工具指南缺少有效条目 " + host);

@@ -1,12 +1,15 @@
 "use client";
 import { Star, ArrowUpRight, BookOpen, Search, X } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { Group, Site } from "@/data/schema";
 import { createSearch } from "@/utils/search";
 import SiteIcon from "./SiteIcon";
 import { useFavorites } from "./Favorites";
 import { useLiveGroups } from "@/state/catalog";
+import { groupAnchor, resolveLegacyAnchor } from "@/utils/groupAnchor";
+import styles from "./navItem.module.css";
 
 import { displayName, summary } from "@/utils/display";
 export function Card({
@@ -103,6 +106,45 @@ export default function NavItem({
     window.addEventListener("jump-group", jump);
     return () => window.removeEventListener("jump-group", jump);
   }, [query]);
+  // The browser scrolls to anchors present in the static HTML. Also cover
+  // anchors that appear once the live catalog replaces the snapshot, and the
+  // old index anchors (#tools-2) from before groups had slugs.
+  const router = useRouter();
+  const settled = useRef("");
+  const mounted = useRef(false);
+  useEffect(() => {
+    const initial = !mounted.current;
+    mounted.current = true;
+    let hash = "";
+    try {
+      hash = decodeURIComponent(window.location.hash.slice(1));
+    } catch {}
+    if (!hash) return;
+    const target = document.getElementById(hash);
+    if (target) {
+      if (!initial && settled.current !== hash) target.scrollIntoView();
+      settled.current = hash;
+      return;
+    }
+    const legacy = resolveLegacyAnchor(tab, hash, data);
+    if (!legacy) return;
+    if (legacy.tab) {
+      router.replace(
+        "/nav/" + legacy.tab + (legacy.anchor ? "#" + legacy.anchor : ""),
+      );
+      return;
+    }
+    settled.current = legacy.anchor ?? "";
+    window.history.replaceState(
+      window.history.state,
+      "",
+      legacy.anchor
+        ? "#" + legacy.anchor
+        : window.location.pathname + window.location.search,
+    );
+    if (legacy.anchor)
+      document.getElementById(legacy.anchor)?.scrollIntoView();
+  }, [tab, data, router]);
   const [active, setActive] = useState(0);
   useEffect(() => {
     const link = document.querySelector<HTMLElement>(".subnav a[aria-current]");
@@ -169,7 +211,7 @@ export default function NavItem({
             {data.map((group, i) => (
               <a
                 aria-current={active === i ? "location" : undefined}
-                href={"#" + tab + "-" + i}
+                href={"#" + groupAnchor(tab, group, i)}
                 key={group.title}
               >
                 {group.title}
@@ -179,13 +221,16 @@ export default function NavItem({
           {data.map((group, i) => (
             <section
               className="category-section"
-              id={tab + "-" + i}
+              id={groupAnchor(tab, group, i)}
               key={group.title}
             >
               <h2>
                 {group.title}
                 <small>{group.item.length}</small>
               </h2>
+              {group.description && (
+                <p className={styles.intro}>{group.description}</p>
+              )}
               <div className="grid">
                 {group.item.map((site, j) => (
                   <Card site={site} slug={links[site.url]} key={j} />
