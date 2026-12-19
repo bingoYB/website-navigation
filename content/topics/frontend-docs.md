@@ -1,7 +1,7 @@
 ---
 title: 前端开发文档与速查网站推荐
 description: 学 JavaScript、查浏览器兼容性、找现成代码片段、统一代码风格，这 6 个中英文网站能覆盖前端开发里最常见的查阅需求。下面按系统学习、开发速查和规范进阶分组，并说明每个网站适合什么场景、有哪些限制。
-category: study
+category: dev
 updated: 2026-12-19
 sections:
   - heading: 系统学习 JavaScript
