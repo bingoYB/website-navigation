@@ -1,6 +1,6 @@
 /** @jest-environment jsdom */
 
-import { track } from "../../utils/events";
+import { pageLabel, track } from "../../utils/events";
 import { jsonp } from "../../utils/jsonp";
 
 test("events use fixed labels and honor privacy signals", () => {
@@ -54,4 +54,15 @@ test("suggestions encode input and clean up callbacks on timeout", async () => {
   } finally {
     jest.useRealTimers();
   }
+});
+
+test("page views use one fixed label per page type", () => {
+  expect(pageLabel("/")).toBe("home");
+  expect(pageLabel("/nav/dev")).toBe("category");
+  expect(pageLabel("/tools/doc2x")).toBe("detail");
+  expect(pageLabel("/topics")).toBe("topic");
+  expect(pageLabel("/topics/pdf-tools")).toBe("topic");
+  expect(pageLabel("/articles/doc2x")).toBe("article");
+  expect(pageLabel("/me")).toBe("personal");
+  expect(pageLabel("/media")).toBe("home");
 });

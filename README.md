@@ -136,7 +136,7 @@ content/
 
 ### 站内入口与校验
 
-侧栏有「专题」「文章」入口；首页有「专题与文章」区块；分类页有同分类专题时显示「相关专题」；有文章的网站卡片显示「介绍」。sitemap 收录四类路由，专题和文章带 `lastModified`。统计的 page_view 新增 `topic`、`article` 两个固定标签。
+侧栏有「专题」「文章」入口；首页有「专题与文章」区块；分类页有同分类专题时显示「相关专题」；有文章的网站卡片显示「介绍」。sitemap 收录四类路由，专题和文章带 `lastModified`。统计的 page_view 新增 `topic`、`article` 两个固定标签（完整标签见「统计与隐私」）。
 
 `npm test` 覆盖 frontmatter 校验、站点匹配与失效回退、slug 唯一性。`npm run verify:export` 额外检查新页面的 canonical 与 sitemap、唯一 h1、面包屑、JSON-LD 与正文一致（专题 `ItemList` 与网站列表、FAQ、文章日期与标签）、文章 citation 为 https 且在页面可见，以及索引页是否列出全部已导出的页面。
 
@@ -413,7 +413,7 @@ NEXT_PUBLIC_ADS_DEMO=1 npm run dev
 
 ## 统计与隐私
 
-沿用百度统计。浏览器启用 DNT 或 GPC 时不加载统计脚本。新增的 navigation 事件仅使用固定标签，记录页面类型、搜索提交、提交时无本地结果和出站点击，不附带搜索文本、目标 URL 或用户标识。百度统计自身的访问数据由其脚本处理。搜索引擎偏好保存在本地，原有 Bing 联想会将输入内容发送到 Bing，失败或超时不影响本地检索。
+沿用百度统计。浏览器启用 DNT 或 GPC 时不加载统计脚本。新增的 navigation 事件仅使用固定标签，记录页面类型、搜索提交、提交时无本地结果和出站点击，不附带搜索文本、目标 URL 或用户标识。页面类型标签由 [utils/events.ts](utils/events.ts) 的 `pageLabel()` 按路由给出：`home`、`category`、`detail`（指南页）、`topic`、`article`、`personal`（`/me`）。百度统计自身的访问数据由其脚本处理。搜索引擎偏好保存在本地，原有 Bing 联想会将输入内容发送到 Bing，失败或超时不影响本地检索。
 
 登录后，账号邮箱和收藏保存在 Supabase，收藏只有本人可读写。自定义收藏属于个人数据，不产生任何带内容的统计事件。未登录的访客只会向 Supabase 请求公开的导航数据，不加载登录脚本。推荐网站的内容会公开发布为 GitHub Issue，表单提示用户不要填写个人信息；人机验证由 Cloudflare Turnstile 完成。
 

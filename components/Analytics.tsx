@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { track, trackingAllowed } from "@/utils/events";
+import { pageLabel, track, trackingAllowed } from "@/utils/events";
 
 export default function Analytics() {
   const pathname = usePathname();
@@ -28,18 +28,7 @@ export default function Analytics() {
     return () => document.removeEventListener("click", click);
   }, []);
   useEffect(() => {
-    track(
-      "page_view",
-      pathname.startsWith("/tools/")
-        ? "detail"
-        : pathname.startsWith("/nav/")
-          ? "category"
-          : /^\/topics(\/|$)/.test(pathname)
-            ? "topic"
-            : /^\/articles(\/|$)/.test(pathname)
-              ? "article"
-              : "home",
-    );
+    track("page_view", pageLabel(pathname));
   }, [pathname]);
   return null;
 }

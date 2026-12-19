@@ -15,18 +15,29 @@ export function trackingAllowed() {
   );
 }
 
+export type PageLabel =
+  | "home"
+  | "category"
+  | "detail"
+  | "topic"
+  | "article"
+  | "personal";
+
+/** Fixed page_view label for a route (pathname without the base path). */
+export function pageLabel(pathname: string): PageLabel {
+  if (pathname.startsWith("/tools/")) return "detail";
+  if (pathname.startsWith("/nav/")) return "category";
+  if (/^\/topics(\/|$)/.test(pathname)) return "topic";
+  if (/^\/articles(\/|$)/.test(pathname)) return "article";
+  if (/^\/me\/?$/.test(pathname)) return "personal";
+  return "home";
+}
+
 // Ad events are labeled only with the placement id: no creative, URL or user.
 export function track(event: "ad_view" | "ad_click", label: PlacementId): void;
 export function track(
   event: "page_view" | "search" | "search_no_result" | "outbound_click",
-  label?:
-    | "home"
-    | "category"
-    | "detail"
-    | "topic"
-    | "article"
-    | "local"
-    | "engine",
+  label?: PageLabel | "local" | "engine",
 ): void;
 export function track(event: string, label = "local") {
   const category = event.startsWith("ad_") ? "ad" : "navigation";
