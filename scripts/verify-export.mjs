@@ -160,8 +160,8 @@ for (const filename of htmlFiles) {
     .split(path.sep)
     .join("/")
     .replace(/\.html$/, "");
-  if (route === "admin") {
-    // The admin console is private: keep it out of search engines.
+  if (["admin", "me"].includes(route)) {
+    // Private pages (admin console, personal favorites): keep them out of search engines.
     assert.match(source, /<meta name="robots" content="noindex, nofollow"/);
   } else if (!["404", "_not-found"].includes(route)) {
     const canonical = canonicalOrigin + "/" + (route === "index" ? "" : route);

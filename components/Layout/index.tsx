@@ -132,7 +132,7 @@ export default function Layout({
   const menu = useLiveMenu(snapshotMenu);
   const { tab, slug } = useParams();
   const pathname = usePathname();
-  const current = slug ? "tools" : tab || "home";
+  const current = slug ? "tools" : tab || (pathname === "/" ? "home" : pathname);
   const [up, setUp] = useState(false);
   useEffect(() => {
     const scroll = () => setUp(window.scrollY > 520);
@@ -266,7 +266,12 @@ export default function Layout({
             );
           })}
           <div className="rail-row saved">
-            <Link href="/#favorites" aria-label="我的收藏" title="我的收藏">
+            <Link
+              href="/me"
+              aria-current={current === "/me" ? "page" : undefined}
+              aria-label="我的收藏"
+              title="我的收藏"
+            >
               <Star size={19} />
               <span>我的收藏</span>
             </Link>
