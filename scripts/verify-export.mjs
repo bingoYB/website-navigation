@@ -366,6 +366,22 @@ for (const filename of stylesheets) {
     verifyReference(reference.trim(), filename);
   }
 }
+// Ad slots leave no trace until data/ads.json has creatives, and the demo
+// creatives (NEXT_PUBLIC_ADS_DEMO=1) never ship in a normal build.
+const ads = JSON.parse(
+  fs.readFileSync(new URL("../data/ads.json", import.meta.url), "utf8"),
+);
+const adsDemo = process.env.NEXT_PUBLIC_ADS_DEMO === "1";
+for (const filename of files.filter((f) => /\.(?:html|txt|js)$/.test(f))) {
+  const source = fs.readFileSync(filename, "utf8");
+  const relativeFile = path.relative(root, filename);
+  if (!ads.length && !adsDemo && !filename.endsWith(".js")) {
+    assert.doesNotMatch(source, /data-ad-slot/, "Ad slot in " + relativeFile);
+  }
+  if (!adsDemo) {
+    assert.ok(!source.includes("ads-demo="), "Demo ads in " + relativeFile);
+  }
+}
 assert.deepEqual(
   questions,
   answers,

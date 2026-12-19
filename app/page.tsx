@@ -5,6 +5,7 @@ import Search from "@/components/Search";
 import Scene from "@/components/Scene";
 import Dashboard from "@/components/Dashboard";
 import { HomeContent } from "@/components/content/lists";
+import AdSlot from "@/components/AdSlot";
 
 import Link from "next/link";
 import PageData from "@/components/PageData";
@@ -32,6 +33,7 @@ export default function Home() {
         categories={categories.map(({ id, title }) => ({ id, title }))}
         guides={guides.map(({ slug, site, topic }) => ({ slug, site, topic }))}
       />
+      <AdSlot id="home-mid" />
       <section className="wrap tasks" aria-labelledby="task-heading">
         <h2 id="task-heading">按任务找工具</h2>
         <p>{description}</p>

@@ -18,6 +18,7 @@ import { useLiveGroups } from "@/state/catalog";
 import { groupAnchor, resolveLegacyAnchor } from "@/utils/groupAnchor";
 import styles from "./navItem.module.css";
 import "@/styles/content.css";
+import AdSlot from "./AdSlot";
 
 import { displayName, summary } from "@/utils/display";
 export function Card({
@@ -259,6 +260,7 @@ export default function NavItem({
               </a>
             ))}
           </nav>
+          <AdSlot id="category-top" />
           {data.map((group, i) => (
             <section
               className="category-section"
@@ -282,6 +284,7 @@ export default function NavItem({
                   />
                 ))}
               </div>
+              {i === 1 && <AdSlot id="category-inline" />}
             </section>
           ))}
         </>

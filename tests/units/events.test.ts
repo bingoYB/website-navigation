@@ -23,6 +23,22 @@ test("events use fixed labels and honor privacy signals", () => {
   ]);
 });
 
+test("ad events carry only the placement id and honor privacy signals", () => {
+  window._hmt = [];
+  track("ad_view", "home-mid");
+  track("ad_click", "category-top");
+  Object.defineProperty(navigator, "globalPrivacyControl", {
+    configurable: true,
+    value: true,
+  });
+  track("ad_click", "home-mid");
+  Reflect.deleteProperty(navigator, "globalPrivacyControl");
+  expect(window._hmt).toEqual([
+    ["_trackEvent", "ad", "ad_view", "home-mid"],
+    ["_trackEvent", "ad", "ad_click", "category-top"],
+  ]);
+});
+
 test("suggestions encode input and clean up callbacks on timeout", async () => {
   jest.useFakeTimers();
   try {

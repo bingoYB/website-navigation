@@ -2,6 +2,7 @@
 import { Favorites } from "../Favorites";
 import { AuthProvider, useAuth } from "../Account";
 import Submit, { openSubmit } from "../Submit";
+import AdSlot from "../AdSlot";
 import { useLiveMenu, useLoadCatalog } from "@/state/catalog";
 import type { Site } from "@/data/schema";
 import Link from "next/link";
@@ -318,6 +319,7 @@ export default function Layout({
           </div>
           <AccountRow />
         </nav>
+        <AdSlot id="sidebar-foot" />
         <div className="actions">
           <ThemeButton />
           <button
@@ -401,6 +403,7 @@ export default function Layout({
         </Favorites>
         <footer className="wrap">
           <span>仙人指路 · 网址导航</span>
+          <AdSlot id="footer-text" />
           <a
             href="https://bingoyb.github.io/learn-blog/dist"
             target="_blank"
