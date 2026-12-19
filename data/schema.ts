@@ -15,6 +15,12 @@ export const siteSchema = z.object({
 export const groupsSchema = z.array(
   z.object({
     title: text,
+    // Stable in-page anchor; absent until the taxonomy migration has run.
+    slug: z
+      .string()
+      .regex(/^[a-z][a-z0-9-]*$/)
+      .optional(),
+    description: z.string().optional(),
     icon: z.string().optional(),
     item: z.array(siteSchema),
   }),

@@ -77,6 +77,13 @@ const urls = new Set(
   Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]),
 );
 assert.match(robots, /User-agent: \*\s+Allow: \/\s/i);
+// The snapshot the pages were built from (old catalogs have no group slugs).
+const catalog = JSON.parse(
+  fs.readFileSync(new URL("../data/catalog.json", import.meta.url), "utf8"),
+);
+const listed = catalog.filter((category) => category.listed !== false);
+const groupAnchor = (category, group, index) =>
+  group.slug || category.id + "-" + index;
 const questions = new Map();
 const answers = new Map();
 function verifyPage(source, canonical, route) {
@@ -136,8 +143,33 @@ function verifyPage(source, canonical, route) {
           ?.querySelector("h2")
           .textContent.startsWith(entry.name),
       );
+      assert.equal(
+        doc.querySelectorAll('[id="' + href.slice(1) + '"]').length,
+        1,
+        route + ": duplicate id " + href,
+      );
     }
   });
+  if (!home) {
+    // Anchors are group slugs, or list positions for catalogs without slugs.
+    const category = listed.find((item) => "nav/" + item.id === route);
+    assert.ok(category, "Unknown category page " + route);
+    assert.deepEqual(
+      Array.from(links, (link) => link.getAttribute("href")),
+      category.sub.map((group, i) => "#" + groupAnchor(category, group, i)),
+      route + ": group anchors",
+    );
+    category.sub.forEach((group, i) => {
+      if (!group.description) return;
+      const section = doc.getElementById(groupAnchor(category, group, i));
+      assert.ok(
+        Array.from(section.querySelectorAll("p")).some(
+          (p) => p.textContent === group.description,
+        ),
+        route + ": missing description of " + group.title,
+      );
+    });
+  }
 }
 const titles = new Set();
 for (const route of [
@@ -147,6 +179,7 @@ for (const route of [
   "nav/films",
   "nav/tools",
   "tools/doc2x",
+  ...listed.map((category) => "nav/" + category.id),
 ]) {
   assert.ok(
     fs.existsSync(path.join(root, route + ".html")),

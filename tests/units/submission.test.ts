@@ -1,4 +1,6 @@
+import { readFileSync } from "node:fs";
 import {
+  categoryOptions,
   inert,
   issueBody,
   issueTitle,
@@ -44,6 +46,25 @@ test("submission rejects bad urls and lengths", () => {
 test("unknown categories fall back to 不确定", () => {
   const result = parseSubmission({ ...valid, category: "<script>" });
   expect(result.ok && result.value.category).toBe("不确定");
+});
+
+test("categories follow the top-level taxonomy and the issue form", () => {
+  expect(categoryOptions).toEqual([
+    "AI 工具", "开发", "设计", "工具", "学习", "资讯", "生活", "影音娱乐", "不确定",
+  ]);
+  const form = readFileSync(".github/ISSUE_TEMPLATE/site-submission.yml", "utf8");
+  const options = form.match(/options: \[([^\]]+)\]/)?.[1].split(",").map((s) => s.trim());
+  expect(options).toEqual(categoryOptions);
+  expect(Number(form.match(/default: (\d+)/)?.[1])).toBe(categoryOptions.indexOf("不确定"));
+  for (const category of categoryOptions) {
+    const result = parseSubmission({ ...valid, category });
+    expect(result.ok && result.value.category).toBe(category);
+  }
+  // Pages built before the taxonomy still send the old title.
+  const renamed = parseSubmission({ ...valid, category: "影视" });
+  expect(renamed.ok && renamed.value.category).toBe("影音娱乐");
+  const inherited = parseSubmission({ ...valid, category: "constructor" });
+  expect(inherited.ok && inherited.value.category).toBe("不确定");
 });
 
 test("issue text cannot mention users or inject markdown", () => {

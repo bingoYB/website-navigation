@@ -3,6 +3,7 @@ import { useEffect, useMemo } from "react";
 import { create } from "zustand";
 import { catalogSchema, type Category, type Group, type Site } from "@/data/schema";
 import { supabaseKey, supabaseUrl } from "@/utils/config";
+import { groupAnchor } from "@/utils/groupAnchor";
 
 // Pages render from the build-time snapshot, then swap in the live catalog so
 // edits made in Supabase show up without waiting for the next deploy.
@@ -84,16 +85,24 @@ export function useLiveSites(fallback: Site[]): Site[] {
   }, [tree, fallback]);
 }
 
-export function useLiveMenu<T extends { id: string; sub: string[] }>(
-  fallback: T[],
-): T[] {
+export function useLiveMenu<
+  T extends { id: string; sub: { title: string; anchor: string }[] },
+>(fallback: T[]): T[] {
   const tree = useCatalogStore((s) => s.tree);
   return useMemo(() => {
     if (!tree) return fallback;
     // Only categories that have a pre-rendered page can be linked.
     return fallback.map((item) => {
       const live = tree.find((c) => c.id === item.id);
-      return live ? { ...item, sub: live.sub.map((g) => g.title) } : item;
+      return live
+        ? {
+            ...item,
+            sub: live.sub.map((g, i) => ({
+              title: g.title,
+              anchor: groupAnchor(item.id, g, i),
+            })),
+          }
+        : item;
     });
   }, [tree, fallback]);
 }

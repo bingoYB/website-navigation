@@ -1,6 +1,7 @@
 import catalog from "./catalog.json";
 import { catalogSchema } from "./schema";
 import { createSearch } from "../utils/search";
+import { groupAnchor } from "../utils/groupAnchor";
 
 // Build-time snapshot of the Supabase catalog (npm run catalog:pull).
 // Pages refresh it in the browser, see state/catalog.ts.
@@ -26,7 +27,10 @@ export const menu = navData.map(({ id, title, icon, sub }) => ({
   id,
   title,
   icon,
-  sub: sub.map((group) => group.title),
+  sub: sub.map((group, index) => ({
+    title: group.title,
+    anchor: groupAnchor(id, group, index),
+  })),
 }));
 export const sites = categories.flatMap((tab) =>
   tab.sub.flatMap((group) => group.item),
