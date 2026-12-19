@@ -11,13 +11,18 @@ import {
   faqPart,
   publisher,
 } from "@/components/content/shared";
-import { articleLinks, articles, findArticle } from "@/data/content";
+import {
+  articleLinks,
+  articles,
+  findArticle,
+  staticParams,
+} from "@/data/content";
 import { guides } from "@/data/guides";
 import { displayName, summary } from "@/utils/display";
 import { metadataFor, origin } from "@/utils/seo";
 
 export function generateStaticParams() {
-  return articles.map(({ slug }) => ({ slug }));
+  return staticParams(articles);
 }
 
 type Props = { params: Promise<{ slug: string }> };

@@ -244,6 +244,32 @@ describe("content collection", () => {
     ).toThrow(/slug/);
   });
 
+  test("body links to pages that were not generated become plain text", () => {
+    const ctx = context();
+    const source = topic().replace(
+      "正文。",
+      "[有效](/topics/b) [缺失](/articles/none) [指南](/tools/alpha#x) [首页](/)",
+    );
+    const { topics: list } = buildContent(
+      {
+        topics: [
+          { slug: "a", source },
+          { slug: "b", source: topic() },
+        ],
+        articles: [],
+      },
+      ctx,
+    );
+    const html = list.find((t) => t.slug === "a").html;
+    const prefix = process.env.NEXT_PUBLIC_BASE_PATH || "";
+    expect(html).toContain(`<a href="${prefix}/topics/b">有效</a>`);
+    expect(html).toContain(" 缺失 ");
+    expect(html).not.toContain("/articles/none");
+    expect(html).toContain(`<a href="${prefix}/tools/alpha#x">指南</a>`);
+    expect(html).toContain(`<a href="${prefix}/">首页</a>`);
+    expect(ctx.warnings).toEqual([expect.stringMatching(/\/articles\/none/)]);
+  });
+
   test("unknown related topics are dropped", () => {
     const ctx = context();
     const { topics: list } = buildContent(

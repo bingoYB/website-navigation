@@ -84,6 +84,8 @@ export type Topic = {
   sections: { heading: string; intro?: string; sites: TopicEntry[] }[];
   faq: Faq[];
   related: string[];
+  /** Raw Markdown body and its rendered HTML. */
+  body: string;
   html: string;
 };
 export type Article = {
@@ -102,6 +104,7 @@ export type Article = {
   alternatives: Site[];
   /** Slug of the matching /tools/[slug] guide, if any. */
   guide?: string;
+  body: string;
   html: string;
 };
 
@@ -174,11 +177,22 @@ const escapeHtml = (value: string) =>
 const internal = (href: string) =>
   href.startsWith("/") && !href.startsWith("//");
 
+type RenderOptions = {
+  /** False for a site path whose page was not generated. */
+  exists?: (path: string) => boolean;
+  warn?: (message: string) => void;
+};
+
 /**
  * Render trusted Markdown. Body headings start at h2 (the page owns the h1),
  * absolute site paths get the base path and external links open outbound.
+ * Links to pages that were not generated degrade to plain text.
  */
-export function renderMarkdown(source: string, file: string): string {
+export function renderMarkdown(
+  source: string,
+  file: string,
+  { exists, warn = console.warn }: RenderOptions = {},
+): string {
   const marked = new Marked({ gfm: true, async: false });
   marked.use({
     renderer: {
@@ -190,6 +204,12 @@ export function renderMarkdown(source: string, file: string): string {
         const label = this.parser.parseInline(tokens);
         const attrs = title ? ` title="${escapeHtml(title)}"` : "";
         if (internal(href)) {
+          if (exists && !exists(href)) {
+            warn(
+              `[content] ${file}: 站内链接 ${href} 对应的页面未生成，已改为纯文本`,
+            );
+            return label;
+          }
           return `<a href="${escapeHtml(assetPath(href))}"${attrs}>${label}</a>`;
         }
         if (/^https?:\/\//i.test(href)) {
@@ -264,6 +284,7 @@ export function buildTopic(
     sections,
     faq: meta.faq,
     related: meta.related.filter((item) => item !== slug),
+    body: content,
     html: renderMarkdown(content, file),
   };
 }
@@ -308,6 +329,7 @@ export function buildArticle(
     faq: meta.faq,
     alternatives,
     guide: context.guides.find((g) => sameSite(g.site.url, site.url))?.slug,
+    body: content,
     html: renderMarkdown(content, file),
   };
 }
@@ -339,6 +361,26 @@ export function buildContent(
     .map((item) => buildArticle(item, context))
     .filter(Boolean)
     .sort(newestFirst);
+  // Pages can drop with the catalog, so resolve body links once all are known.
+  const pages = new Set([
+    ...topics.map((topic) => "/topics/" + topic.slug),
+    ...articles.map((article) => "/articles/" + article.slug),
+    ...context.guides.map((guide) => "/tools/" + guide.slug),
+  ]);
+  const exists = (href: string) => {
+    const page = href.split(/[?#]/)[0].replace(/\/+$/, "");
+    return !/^\/(topics|articles|tools)\/[^/]+$/.test(page) || pages.has(page);
+  };
+  const warn = context.warn ?? console.warn;
+  for (const [kind, items] of [
+    ["topics", topics],
+    ["articles", articles],
+  ] as const) {
+    for (const item of items) {
+      const file = `content/${kind}/${item.slug}.md`;
+      item.html = renderMarkdown(item.body, file, { exists, warn });
+    }
+  }
   return { topics, articles };
 }
 
@@ -366,6 +408,16 @@ export const { topics, articles } = buildContent(
     guides,
   },
 );
+
+/**
+ * Static export refuses a dynamic route without params, so an empty
+ * collection (e.g. every referenced site was removed from the catalog)
+ * gets one placeholder that renders the 404 page. "_" never appears in
+ * real slugs.
+ */
+export const emptySlug = "_none";
+export const staticParams = (items: { slug: string }[]) =>
+  items.length ? items.map(({ slug }) => ({ slug })) : [{ slug: emptySlug }];
 
 export const findTopic = (slug: string) => topics.find((t) => t.slug === slug);
 export const findArticle = (slug: string) =>

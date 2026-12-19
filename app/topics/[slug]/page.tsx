@@ -8,6 +8,7 @@ import {
   articleLinks,
   findTopic,
   relatedTopics,
+  staticParams,
   topicSiteCount,
   topics,
 } from "@/data/content";
@@ -16,7 +17,7 @@ import { displayName } from "@/utils/display";
 import { metadataFor, origin } from "@/utils/seo";
 
 export function generateStaticParams() {
-  return topics.map(({ slug }) => ({ slug }));
+  return staticParams(topics);
 }
 
 type Props = { params: Promise<{ slug: string }> };
