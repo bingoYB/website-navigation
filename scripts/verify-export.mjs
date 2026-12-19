@@ -315,8 +315,8 @@ for (const filename of htmlFiles) {
     .split(path.sep)
     .join("/")
     .replace(/\.html$/, "");
-  if (route === "admin") {
-    // The admin console is private: keep it out of search engines.
+  if (["admin", "me"].includes(route)) {
+    // Private pages (admin console, personal favorites): keep them out of search engines.
     assert.match(source, /<meta name="robots" content="noindex, nofollow"/);
   } else if (/^(topics|articles)\/_none$/.test(route)) {
     // Placeholder for an empty collection (see data/content.ts): a 404 page.

@@ -36,6 +36,7 @@ import {
   FileText,
 } from "lucide-react";
 import { assetPath } from "@/utils/assetPath";
+import { railCurrent } from "@/utils/railCurrent";
 import { GithubMark } from "../SiteIcon";
 
 export type Menu = typeof import("@/data").menu;
@@ -145,14 +146,9 @@ export default function Layout({
 }) {
   useLoadCatalog();
   const menu = useLiveMenu(snapshotMenu);
-  const { tab, slug } = useParams();
+  const { tab } = useParams();
   const pathname = usePathname();
-  const section = pathname.split("/")[1];
-  const current = sections.some(({ id }) => id === section)
-    ? section
-    : slug
-      ? "tools"
-      : tab || "home";
+  const current = railCurrent(pathname);
   const [up, setUp] = useState(false);
   useEffect(() => {
     const scroll = () => setUp(window.scrollY > 520);
@@ -299,7 +295,12 @@ export default function Layout({
             </div>
           ))}
           <div className="rail-row saved">
-            <Link href="/#favorites" aria-label="我的收藏" title="我的收藏">
+            <Link
+              href="/me"
+              aria-current={current === "me" ? "page" : undefined}
+              aria-label="我的收藏"
+              title="我的收藏"
+            >
               <Star size={19} />
               <span>我的收藏</span>
             </Link>

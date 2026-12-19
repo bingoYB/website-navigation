@@ -1,5 +1,5 @@
 import { metadataFor } from "@/utils/seo";
-import { often, sites } from "@/data";
+import { categories, often, sites } from "@/data";
 import { guides } from "@/data/guides";
 import Search from "@/components/Search";
 import Scene from "@/components/Scene";
@@ -29,6 +29,7 @@ export default function Home() {
       </section>
       <Dashboard
         catalog={catalog}
+        categories={categories.map(({ id, title }) => ({ id, title }))}
         guides={guides.map(({ slug, site, topic }) => ({ slug, site, topic }))}
       />
       <section className="wrap tasks" aria-labelledby="task-heading">

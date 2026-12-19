@@ -14,7 +14,9 @@ import {
   CornerDownLeft,
 } from "lucide-react";
 import { displayName } from "@/utils/display";
+import { catalogIndex, isCustom } from "@/utils/favorites";
 import SiteIcon from "./SiteIcon";
+import { useFavorites } from "./Favorites";
 import { useLocalStorageState } from "@/utils/hooks/useLocalStorage";
 import { isDown, isEnter, isUp } from "@/utils/keyBoard";
 import Image from "next/image";
@@ -46,8 +48,17 @@ const searchEngines = [
 
 export default function Search({ sites: snapshot }: { sites: Site[] }) {
   const sites = useLiveSites(snapshot);
+  const { items } = useFavorites();
+  // The visitor's own custom favorites are searched too, ahead of the catalog.
+  const custom = useMemo(() => {
+    const index = catalogIndex(sites);
+    return items.filter((item) => isCustom(item, index));
+  }, [sites, items]);
   const composingRef = useRef(false);
-  const search = useMemo(() => createSearch(sites), [sites]);
+  const search = useMemo(
+    () => createSearch([...custom, ...sites]),
+    [custom, sites],
+  );
   const [query, setQuery] = useState("");
   const [engine, setEngine] = useState<string[]>([]);
   const local = useMemo(() => search(query), [search, query]);
@@ -293,7 +304,11 @@ export default function Search({ sites: snapshot }: { sites: Site[] }) {
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => openResult(i)}
                 >
-                  {site ? <SiteIcon {...site} /> : <Glass size={17} />}
+                  {site ? (
+                    <SiteIcon {...site} personal={custom.includes(site)} />
+                  ) : (
+                    <Glass size={17} />
+                  )}
                   <strong>{text}</strong>
                   <span>
                     {site

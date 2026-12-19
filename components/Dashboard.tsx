@@ -14,18 +14,32 @@ import {
 import { useRef, useState, useMemo } from "react";
 import Link from "next/link";
 import { Card } from "./navItem";
-import { useFavorites } from "./Favorites";
+import { SyncNote, useFavorites } from "./Favorites";
+import FavoriteDialog, {
+  useCategoryOptions,
+  type CategoryOption,
+  type FavoriteTarget,
+} from "./FavoriteDialog";
 import { displayName } from "@/utils/display";
 import SiteIcon from "./SiteIcon";
 import type { Site } from "@/data/schema";
 import { createSearch } from "@/utils/search";
+import {
+  catalogIndex,
+  isCustom,
+  withSummary,
+  type CatalogIndex,
+  type Favorite,
+} from "@/utils/favorites";
 import { useLiveSites } from "@/state/catalog";
-import { useAuth } from "./Account";
 
-function Editor({ catalog }: { catalog: Site[] }) {
+// The home page shows the first favorites as shortcuts; /me lists them all.
+const shortcuts = 16;
+
+function Editor({ catalog, index }: { catalog: Site[]; index: CatalogIndex }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { items, save, cloud, limit } = useFavorites();
-  const [draft, setDraft] = useState<Site[]>([]);
+  const [draft, setDraft] = useState<Favorite[]>([]);
   const full = cloud && draft.length >= limit;
   const [query, setQuery] = useState("");
   const search = useMemo(() => createSearch(catalog), [catalog]);
@@ -88,7 +102,7 @@ function Editor({ catalog }: { catalog: Site[] }) {
               const saved = draft.some((d) => d.url === s.url);
               return (
                 <div key={s.url} className="row">
-                  <SiteIcon {...s} />
+                  <SiteIcon {...s} personal={isCustom(s, index)} />
                   <strong>{displayName(s.name)}</strong>
                   {!query.trim() && (
                     <>
@@ -160,14 +174,19 @@ function Editor({ catalog }: { catalog: Site[] }) {
 
 export default function Dashboard({
   catalog: snapshot,
+  categories: fallback = [],
   guides,
 }: {
   catalog: Site[];
+  /** Top-level catalog categories offered as favorite groups. */
+  categories?: CategoryOption[];
   guides: { slug: string; site: Site; topic: string }[];
 }) {
   const catalog = useLiveSites(snapshot);
-  const { items, cloud, syncing, limit } = useFavorites();
-  const { user, openAccount } = useAuth();
+  const index = useMemo(() => catalogIndex(catalog), [catalog]);
+  const categories = useCategoryOptions(fallback);
+  const { items, syncing } = useFavorites();
+  const [adding, setAdding] = useState<FavoriteTarget>(null);
   const [topic, setTopic] = useState("精选");
   const list =
     topic === "精选"
@@ -183,29 +202,40 @@ export default function Dashboard({
             <Star />
             常用网站
           </h2>
-          <Editor catalog={catalog} />
+          <div className="fav-actions">
+            <button className="edit" onClick={() => setAdding({})}>
+              <Plus size={15} />
+              添加网站
+            </button>
+            <Editor catalog={catalog} index={index} />
+          </div>
         </div>
         <div className="grid">
-          {items.map((site) => (
-            <Card site={site} home key={site.url} />
+          {items.slice(0, shortcuts).map((site) => (
+            <Card
+              site={withSummary(site)}
+              home
+              personal={isCustom(site, index)}
+              key={site.url}
+            />
           ))}
         </div>
         {!items.length && !syncing && (
-          <p>点击「管理常用」添加网站，或在分类页点亮星标。</p>
+          <p>点击「添加网站」收藏任意网址，或在分类页点亮星标。</p>
         )}
-        <p className="sync-note" role="status">
-          {syncing ? (
-            "正在同步收藏…"
-          ) : cloud ? (
-            `已同步到账号 · ${items.length} / ${limit} · 仅自己可见`
-          ) : user ? null : (
-            <>
-              收藏目前只保存在本浏览器。
-              <button onClick={() => openAccount("signin")}>登录</button>
-              后可在多设备同步（免费版最多 {limit} 个）。
-            </>
-          )}
-        </p>
+        {items.length > shortcuts && (
+          <Link className="more fav-all" href="/me">
+            查看全部 {items.length} 个
+            <ChevronRight size={16} />
+          </Link>
+        )}
+        <SyncNote />
+        <FavoriteDialog
+          target={adding}
+          close={() => setAdding(null)}
+          index={index}
+          categories={categories}
+        />
       </section>
       <section>
         <div className="section-head">

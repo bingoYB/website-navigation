@@ -13,6 +13,7 @@ import {
   FileOutput,
   Cloud,
   Paintbrush,
+  Lock,
 } from "lucide-react";
 export function GithubMark() {
   return (
@@ -84,19 +85,38 @@ const colors = [
   "#667f51",
   "#a05c77",
 ];
-export default function SiteIcon({ url, name }: { url: string; name: string }) {
+export default function SiteIcon({
+  url,
+  name,
+  personal = false,
+}: {
+  url: string;
+  name: string;
+  /** Private entry that is not in the public catalog: adds a lock badge. */
+  personal?: boolean;
+}) {
   const host = new URL(url).hostname.replace(/^www\./, "");
   const [color, Mark] = marks[host] || [
     colors[host.charCodeAt(0) % colors.length],
     Array.from(name)[0].toUpperCase(),
   ];
-  return (
+  const mark = (
     <span
       className={"mark" + (host === "36kr.com" ? " kr" : "")}
       style={{ background: color }}
       aria-hidden="true"
     >
       {typeof Mark === "string" ? Mark : <Mark />}
+    </span>
+  );
+  if (!personal) return mark;
+  return (
+    <span className="personal-mark">
+      {mark}
+      <span className="personal-badge" title="仅自己可见">
+        <Lock aria-hidden="true" />
+        <span className="sr-only">仅自己可见</span>
+      </span>
     </span>
   );
 }

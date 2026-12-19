@@ -146,7 +146,7 @@ content/
 | --- | --- | --- |
 | 导航数据 | Supabase Postgres（categories → site_groups → sites），匿名只读 | [supabase/migrations](supabase/migrations) |
 | 登录 | Supabase Auth 邮箱 + 密码（已关闭邮件验证，注册即登录） | [components/Account.tsx](components/Account.tsx) |
-| 私人收藏 | favorites 表 + RLS，仅本人可读写；数据库触发器限制条数，默认 30 | [components/Favorites.tsx](components/Favorites.tsx) |
+| 私人收藏 | favorites 表 + RLS，仅本人可读写；数据库触发器限制条数，默认 30；`/me` 页面管理（不公开、不收录） | [components/Favorites.tsx](components/Favorites.tsx)、[components/PersonalSpace.tsx](components/PersonalSpace.tsx) |
 | 推荐网站 | Pages Function 校验 Turnstile 后创建 GitHub Issue（标签 site-submission），GitHub 发邮件通知 | [functions/api/submit.ts](functions/api/submit.ts) |
 | 失效巡检 | GitHub Actions 每天检查所有网址，连续 3 次无法访问自动标记失效，恢复后自动取消 | [scripts/check-sites.mjs](scripts/check-sites.mjs) |
 | 管理后台 | `/admin`（不公开、不收录）：网站搜索、多维筛选、批量删除；用户套餐、上限、封禁、删除 | [components/Admin.tsx](components/Admin.tsx) |
@@ -250,6 +250,16 @@ where id = (select id from auth.users where email = 'user@example.com');
 
 未登录时收藏只保存在浏览器本地；首次登录会把本地收藏（最多到上限）同步到账号。
 
+### 我的收藏
+
+`/me` 是个人空间（静态外壳，数据在浏览器加载，`noindex`，不进站点地图）：按分组列出全部收藏，支持搜索、按「全部 / 站内收录 / 自定义」筛选；「整理」模式下可上移、下移、编辑、删除（可撤销）。首页「常用网站」只展示前 16 个，超出时链接到 `/me`。
+
+- 添加网站：`/me` 和首页「常用网站」标题栏都有入口，可以收藏目录之外的任意 http/https 网址（规则同 `siteSchema`）。按规范化网址去重；网址已在公开目录（含隐藏的 often 分类）时直接采用目录数据。
+- 自定义：不落库，由「规范化网址是否在公开目录里」推导。自定义条目在卡片和全局搜索结果里带小锁角标（仅自己可见），全局搜索会一并检索本人的自定义收藏；分类页只展示公开目录。自定义条目可以一键「推荐收录」，打开推荐表单并预填。
+- 分组：`favorites.category_id` 引用公开目录的顶层分类（可空，分类删除后置空），选项从目录数据读取；新加入的站内网站默认归入它所在的分类。未登录时分组随本地收藏保存。
+- 兼容：线上未执行 [favorite_categories 迁移](supabase/migrations/20261219031000_favorite_categories.sql) 时，读取会退回不带分组的查询，页面隐藏分组选项，其余功能照常。
+- 纯函数在 [utils/favorites.ts](utils/favorites.ts)，有单元测试。页面结构预留了「插件书签」标签页的位置（见 `PersonalSpace` 的 `views`）。
+
 ### 推荐网站
 
 站内「推荐网站」提交后，Pages Function 会：校验 Turnstile → 检查是否已收录或已有人推荐 → 按 IP 每小时限 5 次 → 以「网站自荐｜名称」创建 Issue。也可以直接用 [Issue 表单](.github/ISSUE_TEMPLATE/site-submission.yml)。两种方式的 Issue 正文结构相同。
@@ -318,7 +328,7 @@ Pages Function 需用 `npx wrangler pages dev docs` 在构建产物上运行，�
 
 沿用百度统计。浏览器启用 DNT 或 GPC 时不加载统计脚本。新增的 navigation 事件仅使用固定标签，记录页面类型、搜索提交、提交时无本地结果和出站点击，不附带搜索文本、目标 URL 或用户标识。百度统计自身的访问数据由其脚本处理。搜索引擎偏好保存在本地，原有 Bing 联想会将输入内容发送到 Bing，失败或超时不影响本地检索。
 
-登录后，账号邮箱和收藏保存在 Supabase，收藏只有本人可读写。未登录的访客只会向 Supabase 请求公开的导航数据，不加载登录脚本。推荐网站的内容会公开发布为 GitHub Issue，表单提示用户不要填写个人信息；人机验证由 Cloudflare Turnstile 完成。
+登录后，账号邮箱和收藏保存在 Supabase，收藏只有本人可读写。自定义收藏属于个人数据，不产生任何带内容的统计事件。未登录的访客只会向 Supabase 请求公开的导航数据，不加载登录脚本。推荐网站的内容会公开发布为 GitHub Issue，表单提示用户不要填写个人信息；人机验证由 Cloudflare Turnstile 完成。
 
 ## 联系方式
 
