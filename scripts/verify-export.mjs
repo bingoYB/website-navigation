@@ -298,7 +298,6 @@ for (const route of [
   "nav/life",
   "nav/films",
   "nav/tools",
-  "tools/doc2x",
   ...listed.map((category) => "nav/" + category.id),
   "topics",
   "articles",
@@ -318,8 +317,9 @@ for (const filename of htmlFiles) {
   if (["admin", "me"].includes(route)) {
     // Private pages (admin console, personal favorites): keep them out of search engines.
     assert.match(source, /<meta name="robots" content="noindex, nofollow"/);
-  } else if (/^(topics|articles)\/_none$/.test(route)) {
-    // Placeholder for an empty collection (see data/content.ts): a 404 page.
+  } else if (/^(topics|articles|tools)\/_none$/.test(route)) {
+    // Placeholder for an empty collection (staticParams in data/content.ts):
+    // a 404 page. Guides drop out when their site leaves the catalog.
     assert.match(source, /<meta name="robots" content="noindex/);
   } else if (!["404", "_not-found"].includes(route)) {
     const canonical = canonicalOrigin + "/" + (route === "index" ? "" : route);

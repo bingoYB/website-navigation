@@ -7,11 +7,12 @@ import AdSlot from "@/components/AdSlot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guides } from "@/data/guides";
-import { articleForGuide, articleLinks } from "@/data/content";
+import { articleForGuide, articleLinks, staticParams } from "@/data/content";
 import { metadataFor } from "@/utils/seo";
 
 export function generateStaticParams() {
-  return guides.map(({ slug }) => ({ slug }));
+  // Every guide's site may drop out of the catalog: see staticParams.
+  return staticParams(guides);
 }
 
 type Props = { params: Promise<{ slug: string }> };

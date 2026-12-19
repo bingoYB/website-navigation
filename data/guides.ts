@@ -1,6 +1,7 @@
-import { sites } from "./index";
+import { often, sites } from "./index";
+import type { Site } from "./schema";
 
-const entries = [
+export const guideEntries = [
   {
     slug: "doc2x",
     host: "doc2x.noedgeai.com",
@@ -114,12 +115,28 @@ const entries = [
   },
 ] as const;
 
-// Guides may point at any listed category: the taxonomy moved some tools
-// (Carbon, Tool.lu, Supabase) to 开发.
-export const guides = entries.map(({ host, ...entry }) => {
-  const site = sites.find(
-    (item) => new URL(item.url).hostname === host && !item.disabled,
-  );
-  if (!site) throw new Error("工具指南缺少有效条目 " + host);
-  return { ...entry, site };
-});
+/**
+ * Pairs each guide with its catalog entry. The catalog is edited online and
+ * the daily snapshot sync rebuilds the site, so a guide whose site was
+ * removed or marked disabled is skipped with a warning instead of failing
+ * the build. Guides may point at any category (the taxonomy moved Carbon,
+ * Tool.lu and Supabase to 开发); listed categories win over the hidden one.
+ */
+export function resolveGuides(
+  catalog: Site[],
+  warn: (message: string) => void = console.warn,
+) {
+  return guideEntries.flatMap(({ host, ...entry }) => {
+    const site = catalog.find(
+      (item) => new URL(item.url).hostname === host && !item.disabled,
+    );
+    if (site) return [{ ...entry, site }];
+    warn(`[guides] ${entry.slug}: ${host} 不在目录中或已标记失效，跳过该指南`);
+    return [];
+  });
+}
+
+export const guides = resolveGuides([
+  ...sites,
+  ...often.flatMap((group) => group.item),
+]);

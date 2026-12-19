@@ -1,6 +1,6 @@
 import { siteSchema } from "../../data/schema";
 import { createSearch } from "../../utils/search";
-import { guides } from "../../data/guides";
+import { guideEntries, guides, resolveGuides } from "../../data/guides";
 
 import webData from "../../data";
 
@@ -38,14 +38,40 @@ test("schema rejects invalid names, protocols and embedded credentials", () => {
 });
 
 test("published guides have stable unique slugs and distinct targets", () => {
-  expect(new Set(guides.map((g) => g.slug)).size).toBe(guides.length);
+  const slugs = guideEntries.map((g) => g.slug);
+  expect(new Set(slugs).size).toBe(slugs.length);
+  expect(new Set(guideEntries.map((g) => g.host)).size).toBe(slugs.length);
+  slugs.forEach((slug) => expect(slug).toMatch(/^[a-z0-9-]+$/));
   expect(new Set(guides.map((g) => g.site.url)).size).toBe(guides.length);
-  guides.forEach((g) => expect(g.slug).toMatch(/^[a-z0-9-]+$/));
+});
+
+test("guides skip sites that left the catalog instead of failing", () => {
+  const warn = jest.fn();
+  const doc2x = { name: "Doc2X", url: "https://doc2x.noedgeai.com/", desc: "" };
+  const photopea = {
+    name: "Photopea",
+    url: "https://www.photopea.com/",
+    desc: "",
+  };
+  const found = resolveGuides([{ ...doc2x, disabled: true }, photopea], warn);
+  expect(found.map((g) => g.slug)).toEqual(["photopea"]);
+  expect(found[0].site).toBe(photopea);
+  expect(warn).toHaveBeenCalledTimes(guideEntries.length - 1);
+  expect(warn).toHaveBeenCalledWith(expect.stringContaining("doc2x"));
+  // A disabled entry does not hide an active one with the same host.
+  expect(
+    resolveGuides([{ ...doc2x, disabled: true }, doc2x], () => {}).map(
+      (g) => g.site,
+    ),
+  ).toEqual([doc2x]);
+  expect(resolveGuides([], () => {})).toEqual([]);
 });
 
 test("guide questions are unique and answers cite HTTPS sources", () => {
-  expect(new Set(guides.map((g) => g.question)).size).toBe(guides.length);
-  for (const guide of guides) {
+  expect(new Set(guideEntries.map((g) => g.question)).size).toBe(
+    guideEntries.length,
+  );
+  for (const guide of guideEntries) {
     expect(guide.question).toMatch(/？$/);
     expect(guide.answer.trim()).toBeTruthy();
     expect(new URL(guide.source).protocol).toBe("https:");
