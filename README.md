@@ -64,7 +64,19 @@ NEXT_PUBLIC_BASE_PATH=/website-navigation npm run verify:export
 
 ## 路由与搜索引擎
 
-保留首页和 `/nav/study`、`/nav/life`、`/nav/films`、`/nav/tools`；两级分类上线后新增 `/nav/ai`、`/nav/dev`、`/nav/design`、`/nav/news`。分类页内的分组锚点是 `/nav/<分类>#<分组标识>`，旧的 `#<分类>-<序号>` 锚点会在浏览器里跳到对应分组的新位置（见下文「两级分类」）。卡片仍直达官网，带「指南」的条目还可以打开 `/tools/[slug]`。在 [data/guides.ts](data/guides.ts) 维护稳定的 slug、匹配域名、主题和使用建议。已发布的 slug 请保持不变。
+| 路由 | 页面 | 收录 |
+| --- | --- | --- |
+| `/` | 首页 | 是 |
+| `/nav/<分类>` | 分类页。保留 `study`、`life`、`films`、`tools`，两级分类上线后新增 `ai`、`dev`、`design`、`news` | 是 |
+| `/tools/[slug]` | 工具指南 | 是 |
+| `/topics`、`/topics/[slug]` | 专题（见「专题与文章」） | 是 |
+| `/articles`、`/articles/[slug]` | 文章 | 是 |
+| `/me` | 我的收藏（见「我的收藏」） | 否，`noindex` |
+| `/admin` | 管理后台 | 否，`noindex` |
+
+分类页内的分组锚点是 `/nav/<分类>#<分组标识>`，旧的 `#<分类>-<序号>` 锚点会在浏览器里跳到对应分组的新位置（见下文「两级分类」）。侧栏按路由高亮（[utils/railCurrent.ts](utils/railCurrent.ts)）：指南页高亮「工具」，`/admin` 不高亮任何项。
+
+卡片仍直达官网，带「指南」的条目还可以打开 `/tools/[slug]`。在 [data/guides.ts](data/guides.ts) 维护稳定的 slug、匹配域名、主题和使用建议。已发布的 slug 请保持不变。指南按域名在全部分类（含隐藏的 often）里找网站；网站被删除或标记失效时，构建跳过这条指南并输出 `[guides]` 警告，不会失败。全部指南都失效时，`/tools/` 下只导出一个 404 占位页 `_none`（与专题、文章的空集合做法相同），`verify:export` 照常通过。
 
 两站的 canonical、Open Graph、sitemap 和 robots 默认指向 Cloudflare 主站。换域名时在两套构建与校验环境中统一设置 `SITE_URL` 为主站源地址（不含路径）。GitHub Pages 的 `NEXT_PUBLIC_BASE_PATH` 仅用于实际访问路径。
 
@@ -192,51 +204,16 @@ where category_id = 'tools' and slug = 'network';
 node scripts/taxonomy-sql.mjs legacy > /tmp/legacy.sql
 npx supabase db reset --no-seed --version 20261218060000   # 旧结构
 docker exec -i supabase_db_website-navigation psql -U postgres < /tmp/legacy.sql
-npx supabase migration up                                 # 结构迁移 + 数据迁移
+npx supabase migration up                                 # 收藏分组、分组结构、分类数据三个迁移
 docker exec -i supabase_db_website-navigation psql -U postgres -Atc "select nav_tree()" > /tmp/migrated.json
 npx supabase db reset                                     # 全新库 + 新 seed
 docker exec -i supabase_db_website-navigation psql -U postgres -Atc "select nav_tree()" > /tmp/seeded.json
 cmp /tmp/migrated.json /tmp/seeded.json
 ~~~
 
-#### 两级分类上线与回滚
+#### 两级分类的迁移
 
-两个迁移：[20261219090000_site_group_slugs.sql](supabase/migrations/20261219090000_site_group_slugs.sql)（结构：分组 `slug`、`description`，`nav_tree()` 返回这两个字段）和 [20261219090100_taxonomy_v2.sql](supabase/migrations/20261219090100_taxonomy_v2.sql)（数据：新建分类与分组，按网址把网站移到新分组，删除迁空的旧分组）。数据迁移按网址匹配、不改网站 id、可重复执行；映射表里没有的网站（迁移文件生成之后在后台新增的）留在原分组，原分组排到新分组之后，上线后在后台手动归类。
-
-上线顺序：
-
-1. 先发前端（合并到 main）。前端同时兼容旧树和新树：没有 `slug` 时锚点仍是 `#<分类>-<序号>`，有 `slug` 时用 `#<slug>`。
-2. 执行结构迁移。之后旧分组已有标识（例如 `/nav/films#video`），页面数据不变。
-3. 备份目录后执行数据迁移。备份放在不对外暴露的 schema 里：
-
-   ~~~sql
-   create schema if not exists backup;
-   create table backup.categories as table public.categories;
-   create table backup.site_groups as table public.site_groups;
-   create table backup.sites as table public.sites;
-   ~~~
-
-   迁移命令见下文「数据库变更」（`db push` 会依次执行两个迁移；也可以在 SQL Editor 里分别执行文件内容）。
-4. 同步快照并重新构建：手动运行 [catalog-sync.yml](.github/workflows/catalog-sync.yml)（或本地 `npm run catalog:pull` 后提交），main 重新发布后才会生成 `/nav/ai` 等新页面、侧栏和站点地图。重新构建之前，旧页面已经显示新分组，指向尚未生成页面的旧锚点停在当前页顶部。
-5. 在 Search Console 重新提交站点地图。
-
-回滚（按相反顺序，先数据库后前端；数据迁移之后不要单独回退前端，旧版指南查找只在「工具」分类里找 Carbon、Tool.lu、Supabase，构建会失败）：
-
-~~~sql
--- 撤销数据迁移：恢复第 3 步的备份
-begin;
-delete from public.categories;  -- 级联删除分组和网站
-insert into public.categories select * from backup.categories;
-insert into public.site_groups overriding system value select * from backup.site_groups;
-insert into public.sites overriding system value select * from backup.sites;
-commit;
-
--- 撤销结构迁移（可选，前端不依赖这两个字段）：
--- 先把 20261218050308_init_navigation.sql 里的 nav_tree() 改成 create or replace 执行一遍，再执行
-alter table public.site_groups drop column slug, drop column description;
-~~~
-
-恢复备份会丢掉备份之后在后台做的改动和巡检记录。撤销后用 `npx supabase migration repair --status reverted <版本号>` 修正迁移记录，再同步快照、重新构建。
+两个迁移：[20261219090000_site_group_slugs.sql](supabase/migrations/20261219090000_site_group_slugs.sql)（结构：分组 `slug`、`description`，`nav_tree()` 返回这两个字段）和 [20261219090100_taxonomy_v2.sql](supabase/migrations/20261219090100_taxonomy_v2.sql)（数据：新建分类与分组，按网址把网站移到新分组，删除迁空的旧分组）。数据迁移按网址匹配、不改网站 id、可重复执行；映射表里没有的网站（迁移文件生成之后在后台新增的）留在原分组，原分组排到新分组之后，上线后在后台手动归类。上线顺序和回滚见「上线与回滚」。
 
 ### 收藏上限（付费扩容）
 
@@ -256,8 +233,9 @@ where id = (select id from auth.users where email = 'user@example.com');
 
 - 添加网站：`/me` 和首页「常用网站」标题栏都有入口，可以收藏目录之外的任意 http/https 网址（规则同 `siteSchema`）。按规范化网址去重；网址已在公开目录（含隐藏的 often 分类）时直接采用目录数据。
 - 自定义：不落库，由「规范化网址是否在公开目录里」推导。自定义条目在卡片和全局搜索结果里带小锁角标（仅自己可见），全局搜索会一并检索本人的自定义收藏；分类页只展示公开目录。自定义条目可以一键「推荐收录」，打开推荐表单并预填。
-- 分组：`favorites.category_id` 引用公开目录的顶层分类（可空，分类删除后置空），选项从目录数据读取；新加入的站内网站默认归入它所在的分类。未登录时分组随本地收藏保存。
-- 兼容：线上未执行 [favorite_categories 迁移](supabase/migrations/20261219031000_favorite_categories.sql) 时，读取会退回不带分组的查询，页面隐藏分组选项，其余功能照常。
+- 分组：`favorites.category_id` 引用公开目录的顶层分类（可空，分类删除后置空），选项是目录里全部公开的顶层分类（`listed !== false`，两级分类上线后为 8 个）；新加入的站内网站默认归入目录里第一个包含它的分类。未登录时分组随本地收藏保存。
+- 兼容：线上未执行 [favorite_categories 迁移](supabase/migrations/20261219031000_favorite_categories.sql) 时，读取会退回不带分组的查询，页面隐藏分组选项，其余功能照常（上线见「上线与回滚」）。
+- `/me` 不展示广告，统计的 page_view 标签为 `personal`。
 - 纯函数在 [utils/favorites.ts](utils/favorites.ts)，有单元测试。页面结构预留了「插件书签」标签页的位置（见 `PersonalSpace` 的 `views`）。
 
 ### 推荐网站
@@ -323,6 +301,70 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<本地 publishable key> npm run dev
 ~~~
 
 Pages Function 需用 `npx wrangler pages dev docs` 在构建产物上运行，本地变量写在被忽略的 `.dev.vars`。Turnstile 可用官方测试密钥。
+
+### 上线与回滚
+
+两级分类、我的收藏、专题与文章、广告位一起上线时，数据库有三个迁移；专题、文章和广告位不需要改数据库。
+
+| 迁移（按执行顺序） | 内容 |
+| --- | --- |
+| [20261219031000_favorite_categories.sql](supabase/migrations/20261219031000_favorite_categories.sql) | 收藏分组：`favorites.category_id`，`set_favorites` 接收可选的 `category` |
+| [20261219090000_site_group_slugs.sql](supabase/migrations/20261219090000_site_group_slugs.sql) | 两级分类结构：分组 `slug`、`description`，`nav_tree()` 返回这两个字段 |
+| [20261219090100_taxonomy_v2.sql](supabase/migrations/20261219090100_taxonomy_v2.sql) | 两级分类数据：新建分类与分组，按网址移动网站，删除迁空的旧分组 |
+
+上线顺序：
+
+1. 先发前端（合并到 main）。前端兼容迁移前的数据库：没有分组 `slug` 时锚点仍是 `#<分类>-<序号>`，有 `slug` 时用 `#<slug>`；`favorites.category_id` 不存在时收藏退回不带分组的查询并隐藏分组选项（登录后每次加载页面控制台会有一条 400，执行迁移后消失）。
+2. 按文件名时间戳依次执行三个迁移，在第二个和第三个之间备份目录：
+   1. 执行 `20261219031000_favorite_categories.sql` 和 `20261219090000_site_group_slugs.sql`。之后旧分组已有标识（例如 `/nav/films#video`），页面数据不变。
+   2. 备份目录。备份放在不对外暴露的 schema 里，回滚时按这时的表结构恢复，所以要在结构迁移之后、数据迁移之前做：
+
+      ~~~sql
+      create schema if not exists backup;
+      create table backup.categories as table public.categories;
+      create table backup.site_groups as table public.site_groups;
+      create table backup.sites as table public.sites;
+      ~~~
+
+   3. 执行 `20261219090100_taxonomy_v2.sql`。之后旧页面已经显示新分组，指向尚未生成页面的旧锚点停在当前页顶部。
+
+   迁移命令见「数据库变更」。`db push` 会一次执行全部未执行的迁移，所以先把 `20261219090100_taxonomy_v2.sql` 暂时移出 `supabase/migrations` 再 push，备份后放回、再 push 一次；也可以在 SQL Editor 里按顺序分别执行三个文件的内容。
+3. 同步快照并重新构建：手动运行 [catalog-sync.yml](.github/workflows/catalog-sync.yml)（或本地 `npm run catalog:pull` 后提交），main 重新发布后才会生成 `/nav/ai` 等新页面、侧栏和站点地图。
+4. 在 Search Console 重新提交站点地图。
+
+执行数据迁移之后不要只回退前端：前端要按相反顺序回滚，先数据库后前端。旧版前端的指南查找只在「工具」分类里找 Carbon、Tool.lu、Supabase，遇到新分类的快照构建会失败。
+
+回滚数据迁移（恢复第 2 步中的备份）：
+
+~~~sql
+begin;
+-- 删除分类会把收藏的分组置空，先记下来，恢复后对仍存在的分类写回
+create temporary table favorite_groups on commit drop as
+  select user_id, url, category_id from public.favorites where category_id is not null;
+delete from public.categories;  -- 级联删除分组和网站
+insert into public.categories select * from backup.categories;
+insert into public.site_groups overriding system value select * from backup.site_groups;
+insert into public.sites overriding system value select * from backup.sites;
+update public.favorites f set category_id = g.category_id
+from favorite_groups g
+where f.user_id = g.user_id and f.url = g.url
+  and g.category_id in (select id from public.categories);
+commit;
+~~~
+
+可选的进一步回滚（前端不依赖这些字段，可以保留）：
+
+~~~sql
+-- 撤销两级分类结构迁移：
+-- 先把 20261218050308_init_navigation.sql 里的 nav_tree() 改成 create or replace 执行一遍，再执行
+alter table public.site_groups drop column slug, drop column description;
+
+-- 撤销收藏分组迁移：
+-- 先把 20261218050310_user_favorites.sql 里的 set_favorites() 改成 create or replace 执行一遍，再执行
+alter table public.favorites drop column category_id;
+~~~
+
+恢复备份会丢掉备份之后在后台做的改动和巡检记录；新分类（`ai`、`dev` 等）下的收藏分组会被置空。撤销后用 `npx supabase migration repair --status reverted <版本号>` 修正迁移记录，再同步快照、重新构建。
 
 ## 广告位
 
