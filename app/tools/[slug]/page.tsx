@@ -3,6 +3,7 @@ import { ArrowUpRight, Lightbulb } from "lucide-react";
 import PageData from "@/components/PageData";
 import SiteIcon from "@/components/SiteIcon";
 import { Card } from "@/components/navItem";
+import AdSlot from "@/components/AdSlot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guides } from "@/data/guides";
@@ -83,6 +84,7 @@ export default async function Detail(props: Props) {
           </p>
         </div>
       </article>
+      <AdSlot id="guide-end" />
       <h2>相关工具</h2>
       <div className="grid">
         {guides

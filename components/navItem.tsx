@@ -7,6 +7,7 @@ import { createSearch } from "@/utils/search";
 import SiteIcon from "./SiteIcon";
 import { useFavorites } from "./Favorites";
 import { useLiveGroups } from "@/state/catalog";
+import AdSlot from "./AdSlot";
 
 import { displayName, summary } from "@/utils/display";
 export function Card({
@@ -176,6 +177,7 @@ export default function NavItem({
               </a>
             ))}
           </nav>
+          <AdSlot id="category-top" />
           {data.map((group, i) => (
             <section
               className="category-section"
@@ -191,6 +193,7 @@ export default function NavItem({
                   <Card site={site} slug={links[site.url]} key={j} />
                 ))}
               </div>
+              {i === 1 && <AdSlot id="category-inline" />}
             </section>
           ))}
         </>
