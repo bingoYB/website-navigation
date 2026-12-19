@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { ExternalLink, Pencil, Plus, RefreshCw, X } from "lucide-react";
+import { ExternalLink, FolderPen, FolderPlus, Pencil, Plus, RefreshCw, X } from "lucide-react";
 import { useAuth } from "./Account";
 import { friendlyError } from "@/utils/supabase";
 import { refreshCatalog } from "@/state/catalog";
@@ -24,9 +24,23 @@ type SiteRow = {
   sort: number;
   updated_at: string;
 };
-type GroupRow = { id: number; title: string; category_id: string; sort: number };
+type GroupRow = {
+  id: number;
+  title: string;
+  category_id: string;
+  sort: number;
+  // Present once the taxonomy migration (site_groups.slug/description) has run.
+  slug?: string;
+  description?: string | null;
+};
 type CategoryRow = { id: string; title: string; sort: number };
-type Catalog = { sites: SiteRow[]; groups: GroupRow[]; categories: CategoryRow[] };
+type Catalog = {
+  sites: SiteRow[];
+  groups: GroupRow[];
+  categories: CategoryRow[];
+  // Whether groups have slug/description columns to edit.
+  groupMeta: boolean;
+};
 type UserRow = {
   id: string;
   email: string;
@@ -42,6 +56,19 @@ type UserRow = {
 const siteColumns =
   "id,group_id,name,url,description,icon,tag,disabled,disabled_reason,check_status,check_detail,checked_at,fail_count,sort,updated_at";
 const healthLabels: Record<Health, string> = { ok: "正常", warn: "需复核", down: "无法访问" };
+
+async function loadGroups(client: SupabaseClient) {
+  const full = await client
+    .from("site_groups")
+    .select("id,title,category_id,sort,slug,description")
+    .order("sort");
+  if (!full.error) return { ...full, meta: true };
+  // Before the taxonomy migration the table has no slug/description columns.
+  const basic = await client.from("site_groups").select("id,title,category_id,sort").order("sort");
+  return { ...basic, meta: false };
+}
+
+const slugPattern = /^[a-z][a-z0-9-]*$/;
 
 function param(name: string) {
   if (typeof window === "undefined") return "";
@@ -154,12 +181,13 @@ function SitesPanel({ client }: { client: SupabaseClient }) {
   const [health, setHealth] = useState(() => param("health"));
   const [sort, setSort] = useState("default");
   const [editing, setEditing] = useState<SiteRow | "new" | null>(null);
+  const [editingGroup, setEditingGroup] = useState<GroupRow | "new" | null>(null);
 
   useEffect(() => {
     let stale = false;
     Promise.all([
       client.from("sites").select(siteColumns).order("id"),
-      client.from("site_groups").select("id,title,category_id,sort").order("sort"),
+      loadGroups(client),
       client.from("categories").select("id,title,sort").order("sort"),
     ]).then(([sites, groups, categories]) => {
       if (stale) return;
@@ -170,6 +198,7 @@ function SitesPanel({ client }: { client: SupabaseClient }) {
           sites: sites.data as SiteRow[],
           groups: groups.data as GroupRow[],
           categories: categories.data as CategoryRow[],
+          groupMeta: groups.meta,
         });
     });
     return () => {
@@ -320,6 +349,21 @@ function SitesPanel({ client }: { client: SupabaseClient }) {
           <RefreshCw size={15} aria-hidden="true" />
           刷新
         </button>
+        {catalog?.groupMeta && group && (
+          <button
+            className="plain"
+            onClick={() => setEditingGroup(groups.get(Number(group)) ?? null)}
+          >
+            <FolderPen size={15} aria-hidden="true" />
+            编辑分组
+          </button>
+        )}
+        {catalog?.groupMeta && category && !group && (
+          <button className="plain" onClick={() => setEditingGroup("new")}>
+            <FolderPlus size={15} aria-hidden="true" />
+            新增分组
+          </button>
+        )}
         <button className="primary" onClick={() => setEditing("new")}>
           <Plus size={15} aria-hidden="true" />
           新增网站
@@ -458,9 +502,26 @@ function SitesPanel({ client }: { client: SupabaseClient }) {
         </div>
       )}
 
+      {editingGroup && catalog && (
+        <GroupEditor
+          group={editingGroup}
+          category={category}
+          catalog={catalog}
+          client={client}
+          close={() => setEditingGroup(null)}
+          saved={(label) => {
+            setEditingGroup(null);
+            setNotice(label);
+            setVersion((value) => value + 1);
+            refreshCatalog();
+          }}
+        />
+      )}
+
       {editing && catalog && (
         <SiteEditor
           site={editing}
+          defaultGroup={group}
           catalog={catalog}
           client={client}
           close={() => setEditing(null)}
@@ -478,12 +539,15 @@ function SitesPanel({ client }: { client: SupabaseClient }) {
 
 function SiteEditor({
   site,
+  defaultGroup,
   catalog,
   client,
   close,
   saved,
 }: {
   site: SiteRow | "new";
+  // The group filter, preselected for new sites.
+  defaultGroup: string;
   catalog: Catalog;
   client: SupabaseClient;
   close: () => void;
@@ -572,7 +636,11 @@ function SiteEditor({
           </label>
           <label>
             分组
-            <select name="group_id" required defaultValue={current?.group_id}>
+            <select
+              name="group_id"
+              required
+              defaultValue={current?.group_id ?? (defaultGroup || undefined)}
+            >
               {catalog.categories.map((category) => (
                 <optgroup key={category.id} label={category.title}>
                   {catalog.groups
@@ -606,6 +674,131 @@ function SiteEditor({
               {when(current.checked_at)}
             </p>
           )}
+          {error && <p className="form-error">{error}</p>}
+          <button className="primary" disabled={busy}>
+            {busy ? "正在保存…" : "保存"}
+          </button>
+        </form>
+      </div>
+    </dialog>
+  );
+}
+
+function GroupEditor({
+  group,
+  category,
+  catalog,
+  client,
+  close,
+  saved,
+}: {
+  group: GroupRow | "new";
+  // The category filter; new groups are created there.
+  category: string;
+  catalog: Catalog;
+  client: SupabaseClient;
+  close: () => void;
+  saved: (label: string) => void;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const current = group === "new" ? null : group;
+  const categoryId = current?.category_id ?? category;
+  const siblings = catalog.groups.filter((item) => item.category_id === categoryId);
+  const [slug, setSlug] = useState(current?.slug ?? "");
+
+  useEffect(() => {
+    dialog.current?.showModal();
+  }, []);
+
+  async function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
+    const text = (name: string) => String(form.get(name) ?? "").trim();
+    const row = {
+      title: text("title"),
+      slug: text("slug"),
+      description: text("description") || null,
+      sort: Number(text("sort") || 0),
+    };
+    if (!slugPattern.test(row.slug))
+      return setError("标识只能用小写字母、数字和连字符，且以字母开头");
+    if (!Number.isInteger(row.sort)) return setError("排序需为整数");
+    setBusy(true);
+    setError("");
+    const { error } = current
+      ? await client.from("site_groups").update(row).eq("id", current.id)
+      : await client.from("site_groups").insert({ ...row, category_id: categoryId });
+    setBusy(false);
+    if (error) return setError(friendlyError(error));
+    saved((current ? "已保存分组 " : "已新增分组 ") + row.title);
+  }
+
+  return (
+    <dialog
+      ref={dialog}
+      aria-labelledby="group-editor-title"
+      onClose={close}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) dialog.current?.close();
+      }}
+    >
+      <div className="dialog-body">
+        <div className="section-head">
+          <h2 id="group-editor-title">
+            {(current ? "编辑分组" : "新增分组") +
+              " · " +
+              (catalog.categories.find((item) => item.id === categoryId)?.title ?? categoryId)}
+          </h2>
+          <button className="icon" aria-label="关闭" onClick={() => dialog.current?.close()}>
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
+        <form className="form" onSubmit={submit}>
+          <div className="admin-pair">
+            <label>
+              标题
+              <input name="title" required maxLength={20} defaultValue={current?.title} />
+            </label>
+            <label>
+              排序
+              <input
+                name="sort"
+                type="number"
+                step={1}
+                required
+                defaultValue={
+                  current?.sort ?? Math.max(-1, ...siblings.map((item) => item.sort)) + 1
+                }
+              />
+            </label>
+          </div>
+          <label>
+            标识（页面锚点）
+            <input
+              name="slug"
+              required
+              maxLength={40}
+              pattern={"[a-z][a-z0-9\\-]*"}
+              placeholder="例如 devtools"
+              value={slug}
+              onChange={(e) => setSlug(e.target.value.trim().toLowerCase())}
+            />
+          </label>
+          <p className="form-note">
+            链接为 /nav/{categoryId}#{slug || "标识"}
+            {current?.slug && "。修改后旧链接不再定位到这个分组。"}
+          </p>
+          <label>
+            简介（可选，显示在分组标题下）
+            <textarea
+              name="description"
+              rows={2}
+              maxLength={300}
+              defaultValue={current?.description ?? ""}
+            />
+          </label>
           {error && <p className="form-error">{error}</p>}
           <button className="primary" disabled={busy}>
             {busy ? "正在保存…" : "保存"}
