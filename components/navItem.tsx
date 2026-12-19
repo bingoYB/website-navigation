@@ -1,5 +1,12 @@
 "use client";
-import { Star, ArrowUpRight, BookOpen, Search, X } from "lucide-react";
+import {
+  Star,
+  ArrowUpRight,
+  BookOpen,
+  FileText,
+  Search,
+  X,
+} from "lucide-react";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { Group, Site } from "@/data/schema";
@@ -7,15 +14,19 @@ import { createSearch } from "@/utils/search";
 import SiteIcon from "./SiteIcon";
 import { useFavorites } from "./Favorites";
 import { useLiveGroups } from "@/state/catalog";
+import "@/styles/content.css";
 
 import { displayName, summary } from "@/utils/display";
 export function Card({
   site,
   slug,
+  article,
   home = false,
 }: {
   site: Site;
   slug?: string;
+  /** Slug of an /articles/[slug] introduction for this site. */
+  article?: string;
   home?: boolean;
 }) {
   const { items, save } = useFavorites();
@@ -67,6 +78,17 @@ export function Card({
           指南
         </Link>
       )}
+      {article && (
+        <Link
+          className="guide-link article-link"
+          href={"/articles/" + article}
+          aria-label={name + " 网站介绍"}
+          prefetch={false}
+        >
+          <FileText size={13} />
+          介绍
+        </Link>
+      )}
     </article>
   );
 }
@@ -77,12 +99,14 @@ export default function NavItem({
   data: snapshot,
   title,
   links,
+  articles = {},
 }: {
   tab: string;
   description: string;
   data: Group[];
   title: string;
   links: Record<string, string>;
+  articles?: Record<string, string>;
 }) {
   const data = useLiveGroups(tab, snapshot);
   const [query, setQuery] = useState("");
@@ -158,7 +182,12 @@ export default function NavItem({
           </h2>
           <div className="grid">
             {results.map((site) => (
-              <Card site={site} slug={links[site.url]} key={site.url} />
+              <Card
+                site={site}
+                slug={links[site.url]}
+                article={articles[site.url]}
+                key={site.url}
+              />
             ))}
           </div>
         </section>
@@ -188,7 +217,12 @@ export default function NavItem({
               </h2>
               <div className="grid">
                 {group.item.map((site, j) => (
-                  <Card site={site} slug={links[site.url]} key={j} />
+                  <Card
+                    site={site}
+                    slug={links[site.url]}
+                    article={articles[site.url]}
+                    key={j}
+                  />
                 ))}
               </div>
             </section>

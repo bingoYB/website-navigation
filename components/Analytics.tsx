@@ -34,7 +34,11 @@ export default function Analytics() {
         ? "detail"
         : pathname.startsWith("/nav/")
           ? "category"
-          : "home",
+          : /^\/topics(\/|$)/.test(pathname)
+            ? "topic"
+            : /^\/articles(\/|$)/.test(pathname)
+              ? "article"
+              : "home",
     );
   }, [pathname]);
   return null;

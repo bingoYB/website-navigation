@@ -28,6 +28,8 @@ import {
   Folder,
   Send,
   UserRound,
+  Layers,
+  Newspaper,
 } from "lucide-react";
 import { assetPath } from "@/utils/assetPath";
 import { GithubMark } from "../SiteIcon";
@@ -40,6 +42,11 @@ const icons = {
   films: Clapperboard,
   tools: Wrench,
 };
+// Content sections live outside the catalog menu.
+const sections = [
+  { id: "topics", title: "专题", Icon: Layers },
+  { id: "articles", title: "文章", Icon: Newspaper },
+];
 
 function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
   const root = document.documentElement;
@@ -132,7 +139,12 @@ export default function Layout({
   const menu = useLiveMenu(snapshotMenu);
   const { tab, slug } = useParams();
   const pathname = usePathname();
-  const current = slug ? "tools" : tab || "home";
+  const section = pathname.split("/")[1];
+  const current = sections.some(({ id }) => id === section)
+    ? section
+    : slug
+      ? "tools"
+      : tab || "home";
   const [up, setUp] = useState(false);
   useEffect(() => {
     const scroll = () => setUp(window.scrollY > 520);
@@ -265,6 +277,19 @@ export default function Layout({
               </div>
             );
           })}
+          {sections.map(({ id, title, Icon }) => (
+            <div className="rail-row" key={id}>
+              <Link
+                href={"/" + id}
+                aria-current={current === id ? "page" : undefined}
+                title={title}
+                aria-label={title}
+              >
+                <Icon size={19} />
+                <span>{title}</span>
+              </Link>
+            </div>
+          ))}
           <div className="rail-row saved">
             <Link href="/#favorites" aria-label="我的收藏" title="我的收藏">
               <Star size={19} />

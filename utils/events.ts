@@ -15,7 +15,14 @@ export function trackingAllowed() {
 
 export function track(
   event: "page_view" | "search" | "search_no_result" | "outbound_click",
-  label: "home" | "category" | "detail" | "local" | "engine" = "local",
+  label:
+    | "home"
+    | "category"
+    | "detail"
+    | "topic"
+    | "article"
+    | "local"
+    | "engine" = "local",
 ) {
   if (trackingAllowed())
     window._hmt?.push(["_trackEvent", "navigation", event, label]);
