@@ -1,0 +1,236 @@
+/* Ad placements (components/AdSlot.tsx). Slots render nothing without an
+   active creative, so none of these rules apply to a default build. */
+.ad-slot-banner,
+.ad-slot-cards {
+  margin-top: 24px;
+}
+.ad-slot[data-ad-slot="home-mid"] {
+  margin-top: 38px;
+}
+.ad-slot[data-ad-slot="guide-end"] {
+  margin: 0 0 32px;
+}
+/* The exported HTML reserves the box; content fills it after hydration. */
+.ad-slot[data-pending] {
+  visibility: hidden;
+}
+@media (scripting: none) {
+  .ad-slot {
+    display: none;
+  }
+}
+
+.ad-label {
+  flex: none;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 17px;
+  letter-spacing: 0.06em;
+  padding: 0 5px;
+  border-radius: 5px;
+  color: var(--soft);
+  border: 1px solid color-mix(in srgb, var(--soft) 42%, transparent);
+}
+.ad-art {
+  overflow: hidden;
+  background: color-mix(in srgb, var(--tint) 45%, var(--paper));
+}
+.ad-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Banner: fixed height, so swapping in the creative never moves the page. */
+.ad-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 88px;
+  padding: 0 22px 0 20px;
+  background: linear-gradient(
+    100deg,
+    var(--paper) 48%,
+    color-mix(in srgb, var(--tint) 55%, var(--paper))
+  );
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 2px 3px #20374d06;
+  overflow: hidden;
+  transition:
+    box-shadow 0.28s var(--ease),
+    border-color 0.25s,
+    transform 0.28s var(--ease);
+}
+.ad-banner .mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  font-size: 24px;
+}
+.ad-body {
+  flex: 1;
+  min-width: 0;
+}
+.ad-body strong,
+.ad-body span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ad-body strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ad-body span {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+.ad-go {
+  color: var(--soft);
+  transition:
+    transform 0.25s,
+    color 0.25s;
+}
+.ad-network {
+  padding: 0;
+}
+.ad-network .ad-label {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+}
+.ad-network-unit {
+  width: 100%;
+  height: 100%;
+}
+
+/* Promoted cards reuse .card; the label leads the description line. */
+.ad-card .card-body .ad-label {
+  /* Top-aligned and shorter than the line, so the card keeps its height. */
+  display: inline-block;
+  vertical-align: top;
+  margin: 1px 6px 0 0;
+  font-size: 11px;
+  line-height: 14px;
+  color: var(--soft);
+}
+
+/* One-line text sponsor in the sidebar and footer. */
+.ad-slot-text {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 34px;
+}
+.ad-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.ad-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ad-text:hover .ad-title {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.sidebar .ad-slot-text {
+  flex: none;
+  margin: 6px 12px 0;
+  padding: 0 12px;
+}
+footer .ad-slot-text {
+  height: auto;
+}
+footer .ad-text {
+  font-size: inherit;
+}
+
+@media (hover: hover) {
+  .ad-banner:hover {
+    border-color: color-mix(in srgb, var(--accent) 34%, var(--line));
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .ad-banner:hover .ad-go {
+    color: var(--accent);
+    transform: translate(2px, -2px);
+  }
+}
+@media (min-width: 901px) {
+  [data-compact="yes"] .sidebar .ad-slot-text {
+    display: none;
+  }
+}
+/* Show only full rows of promoted cards where the grid has three columns. */
+@media (min-width: 761px) and (max-width: 995px) {
+  .ad-slot-cards .card:nth-child(4) {
+    display: none;
+  }
+}
+@container (max-width: 960px) {
+  .ad-slot-cards .card:nth-child(4) {
+    display: none;
+  }
+}
+@media (max-width: 560px) {
+  .ad-banner {
+    height: 76px;
+    gap: 12px;
+    padding: 0 14px;
+    border-radius: 13px;
+  }
+  .ad-banner .mark {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    font-size: 20px;
+  }
+  .ad-body strong {
+    font-size: 15px;
+  }
+  .ad-body span {
+    font-size: 12px;
+  }
+  .ad-go {
+    display: none;
+  }
+  .ad-card .card-body .ad-label {
+    margin-right: 4px;
+    padding: 0 4px;
+  }
+  /* Too narrow for one row: the footer sponsor takes its own line. */
+  footer:has(> .ad-slot) {
+    flex-wrap: wrap;
+  }
+  footer > .ad-slot-text {
+    order: 1;
+    flex-basis: 100%;
+  }
+  /* Match the stacked site cards of category pages. */
+  .ad-slot-cards .ad-card > a:first-child {
+    display: block;
+    padding: 13px;
+    min-height: 112px;
+  }
+  .ad-slot-cards .ad-card .mark {
+    margin-bottom: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ad-banner:hover,
+  .ad-banner:hover .ad-go {
+    transform: none;
+  }
+}

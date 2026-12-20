@@ -43,6 +43,10 @@ const messages: [RegExp, string][] = [
   [/forbidden|row-level security|permission denied/i, "没有管理权限"],
   [/sites_group_id_url_key/i, "这个分组里已经有该网址"],
   [/sites_url_check/i, "网址需以 http:// 或 https:// 开头"],
+  [/site_groups_category_id_slug_key/i, "这个分类里已经有该标识"],
+  [/site_groups_category_id_title_key/i, "这个分类里已经有同名分组"],
+  [/site_groups_slug_check/i, "标识只能用小写字母、数字和连字符，且以字母开头"],
+  [/site_groups_description_check/i, "简介不超过 300 字"],
   [/failed to fetch|network/i, "网络连接失败，请稍后重试"],
 ];
 

@@ -1,14 +1,24 @@
 import { origin } from "@/utils/seo";
 
 type Entry = { name: string; path: string };
+type NoEntity = { entity?: never; type?: never; extra?: never };
 type Props = {
   path: string;
   name: string;
   description: string;
   parents?: Entry[];
 } & (
-  | { entries: Entry[]; tool?: never }
-  | { tool: { url: string; source: string }; entries?: never }
+  | ({ entries: Entry[]; tool?: never } & NoEntity)
+  | ({ tool: { url: string; source: string }; entries?: never } & NoEntity)
+  | {
+      /** Custom main entity, e.g. an Article or an ItemList of outside sites. */
+      entity: Record<string, unknown>;
+      type?: "WebPage" | "CollectionPage";
+      /** Extra page-level properties such as dates or an FAQPage part. */
+      extra?: Record<string, unknown>;
+      entries?: never;
+      tool?: never;
+    }
 );
 
 // Use the same canonical identities on the main site and the Pages mirror.
@@ -19,6 +29,9 @@ export default function PageData({
   parents = [],
   entries,
   tool,
+  entity,
+  type,
+  extra,
 }: Props) {
   const url = origin + path;
   const site = {
@@ -40,7 +53,7 @@ export default function PageData({
       }
     : undefined;
   const page = {
-    "@type": tool ? "WebPage" : "CollectionPage",
+    "@type": type ?? (tool ? "WebPage" : "CollectionPage"),
     "@id": url + "#webpage",
     url,
     name,
@@ -49,22 +62,25 @@ export default function PageData({
     isPartOf: site,
     breadcrumb,
     citation: tool?.source,
-    mainEntity: tool
-      ? {
-          "@type": "WebApplication",
-          name,
-          description,
-          url: tool.url,
-        }
-      : {
-          "@type": "ItemList",
-          itemListElement: entries.map((entry, index) => ({
-            "@type": "ListItem",
-            position: index + 1,
-            name: entry.name,
-            url: origin + entry.path,
-          })),
-        },
+    mainEntity: entity
+      ? entity
+      : tool
+        ? {
+            "@type": "WebApplication",
+            name,
+            description,
+            url: tool.url,
+          }
+        : {
+            "@type": "ItemList",
+            itemListElement: entries.map((entry, index) => ({
+              "@type": "ListItem",
+              position: index + 1,
+              name: entry.name,
+              url: origin + entry.path,
+            })),
+          },
+    ...extra,
   };
   const json = JSON.stringify({
     "@context": "https://schema.org",

@@ -3,13 +3,16 @@ import { ArrowUpRight, Lightbulb } from "lucide-react";
 import PageData from "@/components/PageData";
 import SiteIcon from "@/components/SiteIcon";
 import { Card } from "@/components/navItem";
+import AdSlot from "@/components/AdSlot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guides } from "@/data/guides";
+import { articleForGuide, articleLinks, staticParams } from "@/data/content";
 import { metadataFor } from "@/utils/seo";
 
 export function generateStaticParams() {
-  return guides.map(({ slug }) => ({ slug }));
+  // Every guide's site may drop out of the catalog: see staticParams.
+  return staticParams(guides);
 }
 
 type Props = { params: Promise<{ slug: string }> };
@@ -31,6 +34,7 @@ export default async function Detail(props: Props) {
   const { site, topic, tip, slug, question, answer, source, sourceTitle } =
     await guide(props);
   const name = displayName(site.name);
+  const article = articleForGuide(slug);
   return (
     <div className="wrap detail">
       <PageData
@@ -81,14 +85,28 @@ export default async function Detail(props: Props) {
               <ArrowUpRight size={14} />
             </a>
           </p>
+          {article && (
+            <p className="guide-article">
+              网站介绍 ·{" "}
+              <Link href={"/articles/" + article.slug} prefetch={false}>
+                {article.title}
+              </Link>
+            </p>
+          )}
         </div>
       </article>
+      <AdSlot id="guide-end" />
       <h2>相关工具</h2>
       <div className="grid">
         {guides
           .filter((item) => item.topic === topic && item.slug !== slug)
           .map((item) => (
-            <Card key={item.slug} site={item.site} slug={item.slug} />
+            <Card
+              key={item.slug}
+              site={item.site}
+              slug={item.slug}
+              article={articleLinks[item.site.url]}
+            />
           ))}
       </div>
     </div>

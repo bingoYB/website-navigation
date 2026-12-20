@@ -1,22 +1,40 @@
 "use client";
-import { Star, ArrowUpRight, BookOpen, Search, X } from "lucide-react";
+import {
+  Star,
+  ArrowUpRight,
+  BookOpen,
+  FileText,
+  Search,
+  X,
+} from "lucide-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import type { Group, Site } from "@/data/schema";
 import { createSearch } from "@/utils/search";
 import SiteIcon from "./SiteIcon";
 import { useFavorites } from "./Favorites";
 import { useLiveGroups } from "@/state/catalog";
+import { groupAnchor, resolveLegacyAnchor } from "@/utils/groupAnchor";
+import styles from "./navItem.module.css";
+import "@/styles/content.css";
+import AdSlot from "./AdSlot";
 
 import { displayName, summary } from "@/utils/display";
 export function Card({
   site,
   slug,
+  article,
   home = false,
+  personal = false,
 }: {
   site: Site;
   slug?: string;
+  /** Slug of an /articles/[slug] introduction for this site. */
+  article?: string;
   home?: boolean;
+  /** Private favorite that is not in the public catalog. */
+  personal?: boolean;
 }) {
   const { items, save } = useFavorites();
   const saved = items.some((item) => item.url === site.url);
@@ -32,7 +50,7 @@ export function Card({
         rel="nofollow noopener noreferrer"
         title={site.name + " · " + site.desc}
       >
-        <SiteIcon {...site} />
+        <SiteIcon {...site} personal={personal} />
         <div className="card-body">
           <strong>{name}</strong>
           <span>{site.disabled ? "暂时失效" : desc}</span>
@@ -67,6 +85,17 @@ export function Card({
           指南
         </Link>
       )}
+      {article && (
+        <Link
+          className="guide-link article-link"
+          href={"/articles/" + article}
+          aria-label={name + " 网站介绍"}
+          prefetch={false}
+        >
+          <FileText size={13} />
+          介绍
+        </Link>
+      )}
     </article>
   );
 }
@@ -77,12 +106,17 @@ export default function NavItem({
   data: snapshot,
   title,
   links,
+  pages,
+  articles = {},
 }: {
   tab: string;
   description: string;
   data: Group[];
   title: string;
   links: Record<string, string>;
+  // Category pages in this build (old anchors may point at another one).
+  pages: string[];
+  articles?: Record<string, string>;
 }) {
   const data = useLiveGroups(tab, snapshot);
   const [query, setQuery] = useState("");
@@ -103,6 +137,51 @@ export default function NavItem({
     window.addEventListener("jump-group", jump);
     return () => window.removeEventListener("jump-group", jump);
   }, [query]);
+  // Anchors: client navigations and the live catalog (which may replace the
+  // snapshot's sections) need an explicit scroll, and old index anchors
+  // (#tools-2) from before groups had slugs are sent to their new place.
+  const router = useRouter();
+  const settled = useRef("");
+  useEffect(() => {
+    // Instant, like the browser's own jump on load: Next.js re-renders after
+    // history changes, which would cut a smooth scroll short.
+    const scrollTo = (id: string) =>
+      document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
+    const resolve = (event?: HashChangeEvent) => {
+      let hash = "";
+      try {
+        hash = decodeURIComponent(window.location.hash.slice(1));
+      } catch {}
+      if (!hash) return;
+      if (document.getElementById(hash)) {
+        // The browser scrolls by itself for in-page links.
+        if (!event && settled.current !== hash) scrollTo(hash);
+        settled.current = hash;
+        return;
+      }
+      const legacy = resolveLegacyAnchor(tab, hash, data, pages);
+      if (!legacy) return;
+      if (legacy.tab) {
+        router.replace(
+          "/nav/" + legacy.tab + (legacy.anchor ? "#" + legacy.anchor : ""),
+        );
+        return;
+      }
+      settled.current = legacy.anchor ?? "";
+      window.history.replaceState(
+        window.history.state,
+        "",
+        legacy.anchor
+          ? "#" + legacy.anchor
+          : window.location.pathname + window.location.search,
+      );
+      if (legacy.anchor) scrollTo(legacy.anchor);
+      else window.scrollTo({ top: 0, behavior: "instant" });
+    };
+    resolve();
+    window.addEventListener("hashchange", resolve);
+    return () => window.removeEventListener("hashchange", resolve);
+  }, [tab, data, router, pages]);
   const [active, setActive] = useState(0);
   useEffect(() => {
     const link = document.querySelector<HTMLElement>(".subnav a[aria-current]");
@@ -158,7 +237,12 @@ export default function NavItem({
           </h2>
           <div className="grid">
             {results.map((site) => (
-              <Card site={site} slug={links[site.url]} key={site.url} />
+              <Card
+                site={site}
+                slug={links[site.url]}
+                article={articles[site.url]}
+                key={site.url}
+              />
             ))}
           </div>
         </section>
@@ -169,28 +253,38 @@ export default function NavItem({
             {data.map((group, i) => (
               <a
                 aria-current={active === i ? "location" : undefined}
-                href={"#" + tab + "-" + i}
+                href={"#" + groupAnchor(tab, group, i)}
                 key={group.title}
               >
                 {group.title}
               </a>
             ))}
           </nav>
+          <AdSlot id="category-top" />
           {data.map((group, i) => (
             <section
               className="category-section"
-              id={tab + "-" + i}
+              id={groupAnchor(tab, group, i)}
               key={group.title}
             >
               <h2>
                 {group.title}
                 <small>{group.item.length}</small>
               </h2>
+              {group.description && (
+                <p className={styles.intro}>{group.description}</p>
+              )}
               <div className="grid">
                 {group.item.map((site, j) => (
-                  <Card site={site} slug={links[site.url]} key={j} />
+                  <Card
+                    site={site}
+                    slug={links[site.url]}
+                    article={articles[site.url]}
+                    key={j}
+                  />
                 ))}
               </div>
+              {i === 1 && <AdSlot id="category-inline" />}
             </section>
           ))}
         </>

@@ -15,7 +15,30 @@ declare global {
 }
 
 const event = "open-submit";
-export const openSubmit = () => window.dispatchEvent(new Event(event));
+type Prefill = { url: string; name?: string; desc?: string; category?: string };
+/**
+ * Opens the dialog. Pass a prefill to suggest a site (for example a custom
+ * favorite); anything else, such as a click event, opens an empty form.
+ */
+export const openSubmit = (prefill?: Prefill | unknown) =>
+  window.dispatchEvent(new CustomEvent(event, { detail: prefill }));
+
+function readPrefill(detail: unknown): (Prefill & { id: number }) | undefined {
+  if (!detail || typeof detail !== "object" || !("url" in detail)) return;
+  const { url, name, desc, category } = detail as Record<string, unknown>;
+  if (typeof url !== "string") return;
+  const text = (value: unknown, max: number) =>
+    typeof value === "string" ? value.slice(0, max) : "";
+  return {
+    id: Date.now(),
+    url: text(url, 2048),
+    name: text(name, 40),
+    desc: text(desc, 200),
+    category: (categoryOptions as readonly unknown[]).includes(category)
+      ? (category as string)
+      : "不确定",
+  };
+}
 
 let turnstileScript: Promise<void> | undefined;
 function loadTurnstile() {
@@ -47,9 +70,11 @@ export default function Submit() {
   const [config, setConfig] = useState<{ enabled: boolean; siteKey: string | null }>();
   const [token, setToken] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
+  const [prefill, setPrefill] = useState<Prefill & { id: number }>();
 
   useEffect(() => {
-    const show = () => {
+    const show = (e: Event) => {
+      setPrefill(readPrefill((e as CustomEvent).detail));
       setStatus({ kind: "idle" });
       setOpen(true);
       dialog.current?.showModal();
@@ -156,25 +181,44 @@ export default function Submit() {
             </button>
           </div>
         ) : (
-          <form className="form" onSubmit={submit}>
+          <form
+            className="form"
+            onSubmit={submit}
+            // A prefilled open starts from fresh fields; a plain open keeps what was typed.
+            key={prefill ? "prefill-" + prefill.id : "blank"}
+          >
             <p className="form-note">
               推荐内容会以 Issue 形式公开在 GitHub，请勿填写联系方式等个人信息。
             </p>
             <label>
               网址
-              <input name="url" type="url" required placeholder="https://" maxLength={2048} />
+              <input
+                name="url"
+                type="url"
+                required
+                placeholder="https://"
+                maxLength={2048}
+                defaultValue={prefill?.url}
+              />
             </label>
             <label>
               网站名称
-              <input name="name" required maxLength={40} />
+              <input name="name" required maxLength={40} defaultValue={prefill?.name} />
             </label>
             <label>
               一句话简介
-              <textarea name="desc" required minLength={6} maxLength={200} rows={3} />
+              <textarea
+                name="desc"
+                required
+                minLength={6}
+                maxLength={200}
+                rows={3}
+                defaultValue={prefill?.desc}
+              />
             </label>
             <label>
               建议分类
-              <select name="category" defaultValue="不确定">
+              <select name="category" defaultValue={prefill?.category ?? "不确定"}>
                 {categoryOptions.map((option) => (
                   <option key={option}>{option}</option>
                 ))}

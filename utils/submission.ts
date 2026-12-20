@@ -1,7 +1,17 @@
 // Shared by the submit dialog and the Cloudflare Pages Function.
 // Keep this file free of browser- or Node-only APIs.
+import { topCategories } from "../data/taxonomy";
 
-export const categoryOptions = ["学习", "生活", "影视", "工具", "不确定"] as const;
+// Same order as .github/ISSUE_TEMPLATE/site-submission.yml.
+export const categoryOptions: readonly string[] = [
+  ...topCategories.map((category) => category.title),
+  "不确定",
+];
+// Titles that pages built before the taxonomy may still send.
+const renamedCategories = new Map([
+  ["学习", "知识"],
+  ["影视", "娱乐"],
+]);
 
 export type Submission = {
   url: string;
@@ -57,8 +67,8 @@ export function parseSubmission(
     return { ok: false, error: `简介不超过 ${limits.desc} 个字` };
   if (value.note.length > limits.note)
     return { ok: false, error: `补充说明不超过 ${limits.note} 个字` };
-  if (!(categoryOptions as readonly string[]).includes(value.category))
-    value.category = "不确定";
+  value.category = renamedCategories.get(value.category) ?? value.category;
+  if (!categoryOptions.includes(value.category)) value.category = "不确定";
   return { ok: true, value };
 }
 

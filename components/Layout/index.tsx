@@ -2,6 +2,7 @@
 import { Favorites } from "../Favorites";
 import { AuthProvider, useAuth } from "../Account";
 import Submit, { openSubmit } from "../Submit";
+import AdSlot from "../AdSlot";
 import { useLiveMenu, useLoadCatalog } from "@/state/catalog";
 import type { Site } from "@/data/schema";
 import Link from "next/link";
@@ -17,10 +18,13 @@ import {
   Star,
   Settings,
   House,
-  BookOpen,
+  Lightbulb,
   Coffee,
-  Clapperboard,
+  Popcorn,
   Wrench,
+  CodeXml,
+  Palette,
+  Newspaper,
   Moon,
   Sun,
   ArrowUp,
@@ -28,18 +32,29 @@ import {
   Folder,
   Send,
   UserRound,
+  Layers,
+  FileText,
 } from "lucide-react";
 import { assetPath } from "@/utils/assetPath";
+import { railCurrent } from "@/utils/railCurrent";
 import { GithubMark } from "../SiteIcon";
 
 export type Menu = typeof import("@/data").menu;
 const icons = {
   home: House,
-  study: BookOpen,
-  life: Coffee,
-  films: Clapperboard,
   tools: Wrench,
+  dev: CodeXml,
+  design: Palette,
+  study: Lightbulb,
+  news: Newspaper,
+  life: Coffee,
+  films: Popcorn,
 };
+// Content sections live outside the catalog menu.
+const sections = [
+  { id: "topics", title: "专题", Icon: Layers },
+  { id: "articles", title: "文章", Icon: FileText },
+];
 
 function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
   const root = document.documentElement;
@@ -130,9 +145,9 @@ export default function Layout({
 }) {
   useLoadCatalog();
   const menu = useLiveMenu(snapshotMenu);
-  const { tab, slug } = useParams();
+  const { tab } = useParams();
   const pathname = usePathname();
-  const current = slug ? "tools" : tab || "home";
+  const current = railCurrent(pathname);
   const [up, setUp] = useState(false);
   useEffect(() => {
     const scroll = () => setUp(window.scrollY > 520);
@@ -242,16 +257,16 @@ export default function Layout({
                 {!!sub.length && (
                   <div className="rail-group" id={"group-" + id} inert={!open}>
                     <div>
-                      {sub.map((label, i) => (
+                      {sub.map(({ title: label, anchor }) => (
                         <Link
-                          key={i}
-                          href={href + "#" + id + "-" + i}
+                          key={anchor}
+                          href={href + "#" + anchor}
                           prefetch={false}
                           onClick={() => {
                             if (tab === id)
                               window.dispatchEvent(
                                 new CustomEvent("jump-group", {
-                                  detail: id + "-" + i,
+                                  detail: anchor,
                                 }),
                               );
                           }}
@@ -265,8 +280,26 @@ export default function Layout({
               </div>
             );
           })}
+          {sections.map(({ id, title, Icon }) => (
+            <div className="rail-row" key={id}>
+              <Link
+                href={"/" + id}
+                aria-current={current === id ? "page" : undefined}
+                title={title}
+                aria-label={title}
+              >
+                <Icon size={19} />
+                <span>{title}</span>
+              </Link>
+            </div>
+          ))}
           <div className="rail-row saved">
-            <Link href="/#favorites" aria-label="我的收藏" title="我的收藏">
+            <Link
+              href="/me"
+              aria-current={current === "me" ? "page" : undefined}
+              aria-label="我的收藏"
+              title="我的收藏"
+            >
               <Star size={19} />
               <span>我的收藏</span>
             </Link>
@@ -284,6 +317,7 @@ export default function Layout({
           </div>
           <AccountRow />
         </nav>
+        <AdSlot id="sidebar-foot" />
         <div className="actions">
           <ThemeButton />
           <button
@@ -367,6 +401,7 @@ export default function Layout({
         </Favorites>
         <footer className="wrap">
           <span>仙人指路 · 网址导航</span>
+          <AdSlot id="footer-text" />
           <a
             href="https://bingoyb.github.io/learn-blog/dist"
             target="_blank"
