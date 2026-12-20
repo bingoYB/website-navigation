@@ -161,6 +161,7 @@ content/
 | 私人收藏 | favorites 表 + RLS，仅本人可读写；数据库触发器限制条数，默认 30；`/me` 页面管理（不公开、不收录） | [components/Favorites.tsx](components/Favorites.tsx)、[components/PersonalSpace.tsx](components/PersonalSpace.tsx) |
 | 推荐网站 | Pages Function 校验 Turnstile 后创建 GitHub Issue（标签 site-submission），GitHub 发邮件通知 | [functions/api/submit.ts](functions/api/submit.ts) |
 | 失效巡检 | GitHub Actions 每天检查所有网址，连续 3 次无法访问自动标记失效，恢复后自动取消 | [scripts/check-sites.mjs](scripts/check-sites.mjs) |
+| 网站图标 | GitHub Actions 每天为新网站抓取图标，重新编码为 WebP 后随站点发布，页面不加载外部图片 | [scripts/fetch-icons.mjs](scripts/fetch-icons.mjs) |
 | 管理后台 | `/admin`（不公开、不收录）：网站搜索、多维筛选、批量删除；用户套餐、上限、封禁、删除 | [components/Admin.tsx](components/Admin.tsx) |
 
 Supabase 项目：`krrmxshtpajvvpuxddvw`（新加坡）。数据库密码保存在本机钥匙串 `supabase-website-navigation-db`，忘记可在 Supabase 控制台重置。
@@ -259,6 +260,28 @@ cmp /tmp/migrated.json /tmp/seeded.json
 #### 两级分类的迁移
 
 两个迁移：[20261219090000_site_group_slugs.sql](supabase/migrations/20261219090000_site_group_slugs.sql)（结构：分组 `slug`、`description`，`nav_tree()` 返回这两个字段）和 [20261219090100_taxonomy_v2.sql](supabase/migrations/20261219090100_taxonomy_v2.sql)（数据：新建分类与分组，按网址把网站移到新分组，删除迁空的旧分组）。数据迁移按网址匹配、不改网站 id、可重复执行；映射表里没有的网站（迁移文件生成之后在后台新增的）留在原分组，原分组排到新分组之后，上线后在后台手动归类。上线顺序和回滚见「上线与回滚」。
+
+### 网站图标
+
+网站卡片显示各网站自己的图标，图标文件全部放在本站 [public/icons](public/icons)（`<域名>.webp`，96×96），页面不会从其他网站或图标服务加载图片，访客的浏览记录不会因此外泄。没有图标的网站仍显示首字母色块，少数常用网站另有手绘标志作为后备。
+
+- [scripts/fetch-icons.mjs](scripts/fetch-icons.mjs)（`npm run icons:fetch`）读取 [data/catalog.json](data/catalog.json)，按顺序尝试：后台「图标」字段、网页声明的图标（apple-touch-icon、带尺寸的 icon、Web App Manifest）、站点根目录的 `/apple-touch-icon.png` 和 `/favicon.ico`，前面全部失败时才查询公共图标服务。取第一个短边不小于 48px 的图标，没有就取不小于 32px 的最大者，更小的记为未命中（首字母色块比放大的 16px 图标好看）。
+- 所有图标都由脚本重新编码为 WebP，不保存原文件，也不保存 SVG（同源 SVG 打开后可以执行脚本）。透明图标裁边后居中缩放到 64×64，接近白色的图标加深色底；不透明图标铺满。
+- [data/icons.json](data/icons.json) 列出有图标文件的域名，页面据此决定是否显示图片；[data/icon-sources.json](data/icon-sources.json) 记录每个域名选用的来源、尺寸、日期，或未命中的原因，页面不读取。
+- [catalog-sync.yml](.github/workflows/catalog-sync.yml) 每天同步快照后，为还没有图标的新网站抓取图标，和快照一起提交；未命中的网站 7 天后重试。图标步骤失败不影响快照提交。
+- 后台「图标」字段可选，填写后作为首选来源（太小或打不开时自动换下一个来源）；修改后次日同步时重新抓取。
+- 浏览器缓存图标文件一周（[public/_headers](public/_headers)，Cloudflare Pages 读取），重新抓取的图标最晚一周后对老访客生效。
+
+单独重新抓取某个网站（域名小写、不带 `www.`，可重复 `--host`），或全部重新抓取：
+
+~~~sh
+npm run icons:fetch -- --host github.com
+npm run icons:fetch -- --all
+~~~
+
+部分国内网站或有反爬验证的网站在海外或本机网络下可能抓取失败，记为未命中，不做绕过。
+
+图标版权归各网站所有，本站仅用于标识对应链接。
 
 ### 收藏上限（付费扩容）
 

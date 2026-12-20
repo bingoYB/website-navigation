@@ -382,6 +382,19 @@ for (const filename of files.filter((f) => /\.(?:html|txt|js)$/.test(f))) {
     assert.ok(!source.includes("ads-demo="), "Demo ads in " + relativeFile);
   }
 }
+// Site icons: SiteIcon renders an <img> for every host in data/icons.json, so
+// the list and the exported files must match one to one.
+const iconHosts = JSON.parse(
+  fs.readFileSync(new URL("../data/icons.json", import.meta.url), "utf8"),
+);
+const iconDir = path.join(root, "icons");
+const iconFiles = fs.existsSync(iconDir) ? fs.readdirSync(iconDir) : [];
+const listedIcons = new Set(iconHosts.map((host) => host + ".webp"));
+const unlisted = iconFiles.filter((name) => !listedIcons.has(name));
+const missingIcons = [...listedIcons].filter((name) => !iconFiles.includes(name));
+assert.equal(listedIcons.size, iconHosts.length, "Duplicate hosts in data/icons.json");
+assert.deepEqual(unlisted, [], "Icons not listed in data/icons.json");
+assert.deepEqual(missingIcons, [], "Icons listed in data/icons.json but not exported");
 assert.deepEqual(
   questions,
   answers,
@@ -399,9 +412,11 @@ assert.equal(errors.length, 0, errors.join("\n"));
 console.log(
   "Validated " +
     htmlFiles.length +
-    " pages and " +
+    " pages, " +
     references +
-    " local references for " +
+    " local references and " +
+    iconHosts.length +
+    " site icons for " +
     (basePath || "/") +
     ".",
 );

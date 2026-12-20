@@ -1,6 +1,7 @@
 name: Sync catalog snapshot
 
-# Daily: pull the navigation catalog from Supabase into data/catalog.json.
+# Daily: pull the navigation catalog from Supabase into data/catalog.json and
+# fetch icons for sites that have none yet (scripts/fetch-icons.mjs).
 # The request also keeps the free Supabase project from pausing for inactivity,
 # and a changed snapshot triggers a fresh Cloudflare Pages build.
 on:
@@ -27,14 +28,39 @@ jobs:
           node-version-file: .nvmrc
       - name: Pull catalog
         run: node scripts/pull-catalog.mjs
+      # The icon steps must never fail or block the catalog commit: that commit
+      # publishes content and its daily run keeps the database awake.
+      - name: Install dependencies
+        id: deps
+        continue-on-error: true
+        timeout-minutes: 10
+        run: npm ci --no-audit --no-fund
+      - name: Fetch icons
+        id: icons
+        if: steps.deps.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 20
+        run: node scripts/fetch-icons.mjs
       - name: Commit changes
+        env:
+          ICONS: ${{ steps.icons.outcome }}
         run: |
-          if git diff --quiet -- data/catalog.json; then
-            echo "Catalog unchanged."
+          git add -- data/catalog.json
+          # Icon files only when the icon step finished: the script writes them
+          # all at the end, and a failed run leaves nothing worth keeping.
+          if [ "$ICONS" = "success" ]; then
+            git add -A -- data/icons.json data/icon-sources.json public/icons ||
+              echo "::warning::Icon files were not staged."
+          fi
+          if git diff --cached --quiet; then
+            echo "Catalog and icons unchanged."
             exit 0
+          fi
+          message="chore: sync catalog snapshot from Supabase"
+          if ! git diff --cached --quiet -- data/icons.json data/icon-sources.json public/icons; then
+            message="chore: sync catalog snapshot and site icons"
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/catalog.json
-          git commit -m "chore: sync catalog snapshot from Supabase"
+          git commit -m "$message"
           git push origin HEAD:main

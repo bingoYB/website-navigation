@@ -542,6 +542,20 @@ footer a:hover {
   letter-spacing: -1px;
   font-style: italic;
 }
+/* A site's own icon (public/icons, see scripts/fetch-icons.mjs). The file
+   carries its padding and any background, so the tile only frames it. The
+   tile stays light in the dark theme too, so dark logos remain visible. */
+.mark.image {
+  background: #fff;
+  overflow: hidden;
+  outline: 1px solid #1b2a3a1f;
+  outline-offset: -1px;
+}
+.mark.image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .out,
 .pin {
   position: absolute;

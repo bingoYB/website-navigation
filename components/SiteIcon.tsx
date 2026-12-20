@@ -15,6 +15,12 @@ import {
   Paintbrush,
   Lock,
 } from "lucide-react";
+import type { ReactNode } from "react";
+import icons from "@/data/icons.json";
+import { assetPath } from "@/utils/assetPath";
+
+/** Hosts with a self-hosted icon in public/icons (scripts/fetch-icons.mjs). */
+const iconHosts = new Set<string>(icons);
 export function GithubMark() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -96,19 +102,37 @@ export default function SiteIcon({
   personal?: boolean;
 }) {
   const host = new URL(url).hostname.replace(/^www\./, "");
-  const [color, Mark] = marks[host] || [
-    colors[host.charCodeAt(0) % colors.length],
-    Array.from(name)[0].toUpperCase(),
-  ];
-  const mark = (
-    <span
-      className={"mark" + (host === "36kr.com" ? " kr" : "")}
-      style={{ background: color }}
-      aria-hidden="true"
-    >
-      {typeof Mark === "string" ? Mark : <Mark />}
-    </span>
-  );
+  let mark: ReactNode;
+  if (iconHosts.has(host)) {
+    // The file already holds the layout (padding, background) at 96×96.
+    mark = (
+      <span className="mark image" aria-hidden="true">
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export, self-hosted file */}
+        <img
+          src={assetPath("/icons/" + host + ".webp")}
+          alt=""
+          width={96}
+          height={96}
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+    );
+  } else {
+    const [color, Mark] = marks[host] || [
+      colors[host.charCodeAt(0) % colors.length],
+      Array.from(name)[0].toUpperCase(),
+    ];
+    mark = (
+      <span
+        className={"mark" + (host === "36kr.com" ? " kr" : "")}
+        style={{ background: color }}
+        aria-hidden="true"
+      >
+        {typeof Mark === "string" ? Mark : <Mark />}
+      </span>
+    );
+  }
   if (!personal) return mark;
   return (
     <span className="personal-mark">
