@@ -67,7 +67,7 @@ NEXT_PUBLIC_BASE_PATH=/website-navigation npm run verify:export
 | 路由 | 页面 | 收录 |
 | --- | --- | --- |
 | `/` | 首页 | 是 |
-| `/nav/<分类>` | 分类页。保留 `study`、`life`、`films`、`tools`，两级分类上线后新增 `ai`、`dev`、`design`、`news` | 是 |
+| `/nav/<分类>` | 分类页，固定 7 个：`tools`、`dev`、`design`、`study`、`news`、`life`、`films`。其中 `study`、`life`、`films`、`tools` 是原有地址，`dev`、`design`、`news` 在两级分类上线后新增 | 是 |
 | `/tools/[slug]` | 工具指南 | 是 |
 | `/topics`、`/topics/[slug]` | 专题（见「专题与文章」） | 是 |
 | `/articles`、`/articles/[slug]` | 文章 | 是 |
@@ -172,7 +172,7 @@ Supabase 项目：`krrmxshtpajvvpuxddvw`（新加坡）。数据库密码保存�
 - 页面先用构建时的快照 [data/catalog.json](data/catalog.json) 渲染，浏览器再从 `nav_tree()` 拉取最新数据替换，所以改完刷新即可看到。
 - `npm run build` 前会自动拉取最新快照，拉取失败时沿用仓库里的快照，构建不依赖数据库在线。
 - [catalog-sync.yml](.github/workflows/catalog-sync.yml) 每天把数据库快照提交回 main，同时保持免费项目活跃（Supabase 免费项目闲置 7 天会暂停）。
-- 新增「分类」（categories）需要重新构建才会生成对应页面；新增分组或网站不需要。
+- 顶层分类固定（见下文「两级分类」）；新增分组或网站不需要重新构建。
 - 运行 `npm run check:links` 查看重复网址，`npm run check:links -- --online` 联网检查链接。
 
 #### 两级分类
@@ -181,10 +181,55 @@ Supabase 项目：`krrmxshtpajvvpuxddvw`（新加坡）。数据库密码保存�
 
 | 层级 | 表 | 说明 |
 | --- | --- | --- |
-| 顶层分类 | `categories` | `id` 即页面地址 `/nav/<id>`，已发布的不要改；`description` 是页面简介和 meta description，写具体用途并点名代表网站 |
+| 顶层分类 | `categories` | `id` 即页面地址 `/nav/<id>`，永久不变；`description` 是页面简介和 meta description，写清收录范围，可以点名代表网站 |
 | 分组 | `site_groups` | `slug` 是页内锚点 `/nav/<id>#<slug>`，同一分类内唯一，只能用小写字母、数字和连字符；`description` 显示在分组标题下，可留空 |
 
-顶层分类依次为 AI 工具（ai）、开发（dev）、设计（design）、工具（tools）、学习（study）、资讯（news）、生活（life）、影音娱乐（films），隐藏分类 `often` 是首页默认常用。完整的分组词表、简介和每个网站的归属在 [scripts/taxonomy-v2.json](scripts/taxonomy-v2.json)，没有网站的词表分组（如 ai/image、design/fonts、life/travel）暂未创建，收录对应网站时按词表的 slug 新建。[data/taxonomy.ts](data/taxonomy.ts) 导出顶层分类与 HamHome 插件预设分类的对应表，供插件联动和书签导入使用；推荐网站的分类选项也取自这里。
+顶层分类固定为 7 个，顺序即侧栏顺序：
+
+| id | 标题 | 收录范围 |
+| --- | --- | --- |
+| `tools` | 工具 | 帮所有人把一件具体的事做完 |
+| `dev` | 开发 | 写代码、建站、运维的人用的 |
+| `design` | 设计 | 做视觉与创意的人用的 |
+| `study` | 知识 | 为了系统地学会或查明一件事 |
+| `news` | 资讯 | 为了知道正在发生什么 |
+| `life` | 生活 | 过日子要办的事 |
+| `films` | 娱乐 | 消遣放松 |
+
+`study`、`films` 沿用原有的网址，所以 id 与标题字面不一致。隐藏分类 `often` 是首页的默认常用，不在侧栏显示。
+
+约定：
+
+- 顶层只有这 7 个：不增、不减、不改名，id 永久不变。
+- 归类先看受众：给开发者用的归「开发」，给设计与创作者用的归「设计」。再看目的：为了学会归「知识」，为了了解动态归「资讯」，过日子用的归「生活」，消遣用的归「娱乐」。都不是就归「工具」。一个网站只属于一个分组。
+- 新建分组：至少有 3 个网站，并且能用一个明确的任务或对象命名；不够时先放进最接近的分组。
+- 拆分分组：超过约 30 个网站、并且有清晰的子类时再拆。
+- 分组 `slug` 发布后不改、不复用；标题可以微调。
+- 每个顶层分类最多 12 个分组。
+- 跨领域的主题（如 AI）用专题聚合，不新增顶层。目前三个分类下各有一个 slug 为 `ai` 的分组：「工具」下是对话、写作、翻译、搜索类助手，「开发」下是编程助手、模型平台与 API，「设计」下是图像、视频、音乐生成。
+
+分组词表（只创建有网站的分组）：
+
+| 分类 | 分组（`slug`） |
+| --- | --- |
+| 工具 | AI 助手 `ai`、办公协作 `office`、文档转换 `convert`、图片处理 `image`、音视频处理 `media`、文本数据 `text`、网盘传输 `files`、网络与隐私 `network`、软件插件 `software`、导航索引 `directory` |
+| 开发 | 社区 `community`、前端 `frontend`、后端与云 `backend`、AI 开发 `ai`、文档教程 `docs`、开源项目 `opensource`、算法面试 `interview`、开发工具 `devtools` |
+| 设计 | 灵感参考 `inspiration`、图标插画 `icons`、字体 `fonts`、配色 `color`、图库素材 `assets`、AI 创作 `ai`、设计工具 `design-tools` |
+| 知识 | 课程 `courses`、书籍阅读 `books`、语言 `language`、数学科学 `science`、百科科普 `knowledge`、打字练习 `typing` |
+| 资讯 | 热榜聚合 `trending`、综合新闻 `general`、科技互联网 `tech`、财经 `finance`、社区论坛 `community`、博客周刊 `blogs` |
+| 生活 | 购物优惠 `shopping`、出行 `travel`、健康 `health`、生活服务 `services` |
+| 娱乐 | 影视 `video`、动漫 `anime`、音乐 `music`、游戏 `games`、有趣 `fun` |
+
+分组简介和每个网站的归属在 [scripts/taxonomy-v2.json](scripts/taxonomy-v2.json)。
+
+- 还没有网站的分组暂不创建，收录对应网站时按词表的 slug 新建：design/fonts、design/ai、study/language、news/general、news/community、life/travel。
+- 初始词表里有几个分组不足 3 个网站，先保留；「至少 3 个」适用于以后新建的分组。
+
+[data/taxonomy.ts](data/taxonomy.ts) 有三张表：
+
+- 顶层分类，推荐网站的分类选项也取自这里。
+- 与 HamHome 插件预设分类的对应表，供插件联动和书签导入使用。通用预设里「工作与效率 › 设计资源」归设计，「生活与兴趣 › 娱乐」归娱乐。
+- 旧锚点表 `legacyAnchors`：旧的 `#<分类>-<序号>` 锚点跳到分组的新位置，包括换了分类页的分组，例如旧「生活」页的「有趣」跳到 `/nav/films#fun`。
 
 维护分组：在管理后台「网站管理」选中分类后可「新增分组」，选中分组后可「编辑分组」（标题、标识、简介、排序）。也可以执行 SQL：
 
@@ -233,7 +278,7 @@ where id = (select id from auth.users where email = 'user@example.com');
 
 - 添加网站：`/me` 和首页「常用网站」标题栏都有入口，可以收藏目录之外的任意 http/https 网址（规则同 `siteSchema`）。按规范化网址去重；网址已在公开目录（含隐藏的 often 分类）时直接采用目录数据。
 - 自定义：不落库，由「规范化网址是否在公开目录里」推导。自定义条目在卡片和全局搜索结果里带小锁角标（仅自己可见），全局搜索会一并检索本人的自定义收藏；分类页只展示公开目录。自定义条目可以一键「推荐收录」，打开推荐表单并预填。
-- 分组：`favorites.category_id` 引用公开目录的顶层分类（可空，分类删除后置空），选项是目录里全部公开的顶层分类（`listed !== false`，两级分类上线后为 8 个）；新加入的站内网站默认归入目录里第一个包含它的分类。未登录时分组随本地收藏保存。
+- 分组：`favorites.category_id` 引用公开目录的顶层分类（可空，分类删除后置空），选项是目录里全部公开的顶层分类（`listed !== false`，两级分类上线后为 7 个）；新加入的站内网站默认归入目录里第一个包含它的分类。未登录时分组随本地收藏保存。
 - 兼容：线上未执行 [favorite_categories 迁移](supabase/migrations/20261219031000_favorite_categories.sql) 时，读取会退回不带分组的查询，页面隐藏分组选项，其余功能照常（上线见「上线与回滚」）。
 - `/me` 不展示广告，统计的 page_view 标签为 `personal`。
 - 纯函数在 [utils/favorites.ts](utils/favorites.ts)，有单元测试。页面结构预留了「插件书签」标签页的位置（见 `PersonalSpace` 的 `views`）。
@@ -329,7 +374,7 @@ Pages Function 需用 `npx wrangler pages dev docs` 在构建产物上运行，�
    3. 执行 `20261219090100_taxonomy_v2.sql`。之后旧页面已经显示新分组，指向尚未生成页面的旧锚点停在当前页顶部。
 
    迁移命令见「数据库变更」。`db push` 会一次执行全部未执行的迁移，所以先把 `20261219090100_taxonomy_v2.sql` 暂时移出 `supabase/migrations` 再 push，备份后放回、再 push 一次；也可以在 SQL Editor 里按顺序分别执行三个文件的内容。
-3. 同步快照并重新构建：手动运行 [catalog-sync.yml](.github/workflows/catalog-sync.yml)（或本地 `npm run catalog:pull` 后提交），main 重新发布后才会生成 `/nav/ai` 等新页面、侧栏和站点地图。
+3. 同步快照并重新构建：手动运行 [catalog-sync.yml](.github/workflows/catalog-sync.yml)（或本地 `npm run catalog:pull` 后提交），main 重新发布后才会生成 `/nav/dev`、`/nav/design`、`/nav/news` 三个新页面、侧栏和站点地图。
 4. 在 Search Console 重新提交站点地图。
 
 执行数据迁移之后不要只回退前端：前端要按相反顺序回滚，先数据库后前端。旧版前端的指南查找只在「工具」分类里找 Carbon、Tool.lu、Supabase，遇到新分类的快照构建会失败。
