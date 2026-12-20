@@ -1,1 +1,3763 @@
-{}
+{
+  "08nm.com": {
+    "source": "http://www.08nm.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.08nm.com/favicon.ico"
+  },
+  "100font.com": {
+    "source": "https://www.100font.com/view/img/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "12306.cn": {
+    "source": "https://www.12306.cn/index/images/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "1nami.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.1nami.com/favicon.ico"
+  },
+  "2.taobao.com": {
+    "source": "https://img.alicdn.com/tfs/TB19WObTNv1gK0jSZFFXXb0sXXa-144-144.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 144,
+    "date": "2026-12-20",
+    "catalogIcon": "https://2.taobao.com/favicon.ico"
+  },
+  "21st.dev": {
+    "source": "https://21st.dev/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "24mail.chacuo.net": {
+    "source": "https://www.chacuo.net/favicon.ico?v=20261112",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "30secondsofcode.org": {
+    "source": "https://www.30secondsofcode.org/assets/icons/icon-180x180.png?v=30swp20231218115417",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "36kr.com": {
+    "source": "https://www.google.com/s2/favicons?domain=36kr.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "https://36kr.com/favicon.ico"
+  },
+  "5h.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.5h.com/favicon.ico"
+  },
+  "7-zip.org": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "ac.qq.com": {
+    "source": "https://www.google.com/s2/favicons?domain=ac.qq.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "acfun.cn": {
+    "source": "https://www.acfun.cn/sr/icon-512x512.png",
+    "kind": "manifest",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.acfun.cn/favicon.ico"
+  },
+  "aconvert.com": {
+    "source": "https://www.aconvert.com/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 144,
+    "date": "2026-12-20"
+  },
+  "ai-bot.cn": {
+    "source": "https://ai-bot.cn/wp-content/uploads/2023/04/ai-bot-baidu-logo.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "aistudio.google.com": {
+    "source": "https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-512dp/logo_ai_studio_color_1x_web_512dp.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20"
+  },
+  "algo.itcharge.cn": {
+    "source": "https://algo.itcharge.cn/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "alipan.com": {
+    "source": "https://img.alicdn.com/imgextra/i2/O1CN01DOYcs71v3B6bOemVM_!!6000000006116-2-tps-512-512.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20"
+  },
+  "allhistory.com": {
+    "source": "https://www.allhistory.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "alloyteam.com": {
+    "miss": "page fetch failed; no image (origin unreachable, service HTTP 404)",
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.alloyteam.com/favicon.ico"
+  },
+  "alternativeto.net": {
+    "source": "https://alternativeto.net/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "amap.com": {
+    "source": "https://a.amap.com/pc/static/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "ambientcg.com": {
+    "source": "https://acg-media.struffelproductions.com/file/ambientCG-Web/media/icon/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "aminer.cn": {
+    "source": "https://www.google.com/s2/favicons?domain=aminer.cn&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "animista.net": {
+    "source": "https://animista.net/images/favicons/apple-touch-icon-1024x1024.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 1024,
+    "date": "2026-12-20"
+  },
+  "ant.design": {
+    "source": "https://gw.alipayobjects.com/zos/antfincdn/UmVnt3t4T0/antd.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 1024,
+    "date": "2026-12-20"
+  },
+  "antgames.ai": {
+    "source": "https://antgames.ai/apple-touch-icon.png?v=4373b3d105",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "anyknew.com": {
+    "source": "https://www.anyknew.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.anyknew.com/favicon.ico"
+  },
+  "api.ihint.me": {
+    "miss": "no image (HTTP 404, not an image)",
+    "date": "2026-12-20",
+    "catalogIcon": "https://api.ihint.me/shuang/favicon.ico"
+  },
+  "apowersoft.cn": {
+    "source": "https://cdn.aoscdn.com/img/online-screen-recorder/logo.png?de85",
+    "kind": "catalog",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "https://cdn.aoscdn.com/img/online-screen-recorder/logo.png?de85"
+  },
+  "app.diagrams.net": {
+    "source": "https://app.diagrams.net/images/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "app.quicktype.io": {
+    "source": "https://app.quicktype.io/favicon-96.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 96,
+    "date": "2026-12-20"
+  },
+  "appflowy.com": {
+    "source": "https://appflowy.com/_next/static/media/appflowy.929cfa16.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "appinn.com": {
+    "source": "https://images3cdn.appinn.com/wp-content/uploads/Appinn-icon-152.jpg",
+    "kind": "touch-icon",
+    "format": "jpeg",
+    "size": 152,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.appinn.com/favicon.ico"
+  },
+  "archive.md": {
+    "source": "https://archive.li/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 57,
+    "date": "2026-12-20"
+  },
+  "archive.org": {
+    "source": "https://archive.org/offshoot_assets/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "arena.ai": {
+    "source": "https://arena.ai/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "artstation.com": {
+    "source": "https://www.artstation.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "arxiv.org": {
+    "source": "https://arxiv.org/static/browse/0.3.4/images/icons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "asklib.com": {
+    "source": "https://www.asklib.com/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.asklib.com/favicon.ico"
+  },
+  "astexplorer.net": {
+    "source": "https://astexplorer.net/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "awtmt.com": {
+    "source": "https://image.wscn.net/4e464b56-b8a9-497b-98a5-5043f3b10217.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 464,
+    "date": "2026-12-20",
+    "catalogIcon": "https://awtmt.com/favicon.ico"
+  },
+  "awwwards.com": {
+    "source": "https://www.google.com/s2/favicons?domain=awwwards.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "bbc.com": {
+    "source": "https://static.files.bbci.co.uk/bbcdotcom/web/20261214-134836-85fa41079a-web-3.33.0-1/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "beej.us": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "behance.net": {
+    "source": "https://www.behance.net/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 144,
+    "date": "2026-12-20"
+  },
+  "bejson.com": {
+    "source": "http://www.bejson.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "bestofjs.org": {
+    "source": "https://bestofjs.org/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "bgm.tv": {
+    "source": "https://bgm.tv/img/ico/ico_ios.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "bgmlist.com": {
+    "source": "https://bgmlist.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "bigfrontend.dev": {
+    "miss": "not square (178×73)",
+    "date": "2026-12-20"
+  },
+  "bigjpg.com": {
+    "source": "https://bigjpg.com/static/img/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "bilibili.com": {
+    "source": "https://i0.hdslb.com/bfs/static/jinkela/long/images/512.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.bilibili.com/favicon.ico"
+  },
+  "bitwarden.com": {
+    "source": "https://bitwarden.com/icons/icon-512x512.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20"
+  },
+  "bolt.new": {
+    "source": "https://bolt.new/static/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "boohee.com": {
+    "source": "https://www-cdn.boohee.com/public/images/favicon.DRpwKRg1.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 60,
+    "date": "2026-12-20"
+  },
+  "book.douban.com": {
+    "source": "https://book.douban.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "book.systemsapproach.org": {
+    "miss": "not square (246×108)",
+    "date": "2026-12-20",
+    "catalogIcon": "https://book.systemsapproach.org/gitbook/images/favicon.ico"
+  },
+  "bookstack.cn": {
+    "source": "https://www.bookstack.cn/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "bootcss.com": {
+    "source": "https://www.bootcss.com/assets/favicons/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "brew.sh": {
+    "source": "https://brew.sh/assets/img/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "bruno-simon.com": {
+    "source": "https://bruno-simon.com/favicons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "caibaojian.com": {
+    "source": "http://caibaojian.com/30-seconds-of-css/a8de561a148aec60dd3697311c540b29.png",
+    "kind": "catalog",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "http://caibaojian.com/30-seconds-of-css/a8de561a148aec60dd3697311c540b29.png"
+  },
+  "caixin.com": {
+    "source": "https://www.google.com/s2/favicons?domain=caixin.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 120,
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.caixin.com/favicon.ico"
+  },
+  "caniuse.com": {
+    "source": "https://caniuse.com/img/favicon-128.png",
+    "kind": "catalog",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20",
+    "catalogIcon": "https://caniuse.com/img/favicon-128.png"
+  },
+  "canva.cn": {
+    "source": "https://www.canva.cn/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "capcut.cn": {
+    "source": "https://lf3-s.vlabstatic.com/obj/vilab-static/ies/ulike/web/resource/fe_official/assets/imgs/lv/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "carbon.now.sh": {
+    "source": "https://carbon.now.sh/static/brand/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20",
+    "catalogIcon": "https://carbon.now.sh/static/favicon.ico"
+  },
+  "chartjs.org": {
+    "source": "https://www.chartjs.org/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "chatglm.cn": {
+    "source": "https://chatglm.cn/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "chatgpt.com": {
+    "source": "https://chatgpt.com/unauth-mweb/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "cheatsheets.zip": {
+    "source": "https://cheatsheets.zip/assets/logo/icon-192x192.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "chsi.com.cn": {
+    "source": "https://www.google.com/s2/favicons?domain=chsi.com.cn&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "claude.ai": {
+    "source": "https://claude.ai/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "claude.com": {
+    "source": "https://claude.com/icon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "clearcode.cn": {
+    "source": "https://www.google.com/s2/favicons?domain=clearcode.cn&sz=128",
+    "kind": "service",
+    "format": "jpeg",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "cloudconvert.com": {
+    "source": "https://static.cloudconvert.com/build/assets/apple-touch-icon-gaCvqugM.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "cloudflare.com": {
+    "source": "https://www.cloudflare.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "cls.cn": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.cls.cn/favicon.ico"
+  },
+  "cn.nytimes.com": {
+    "source": "https://www.google.com/s2/favicons?domain=cn.nytimes.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "cn.office-converter.com": {
+    "source": "https://cn.office-converter.com/favicon/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20",
+    "catalogIcon": "https://cn.office-converter.com/images/favicon.ico"
+  },
+  "cn.tradingview.com": {
+    "source": "https://static.tradingview.com/static/images/favicon/apple-touch-icon-180x180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "cn.vite.dev": {
+    "source": "https://cn.vite.dev/logo-without-border.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 245,
+    "date": "2026-12-20"
+  },
+  "cn.vuejs.org": {
+    "source": "https://cn.vuejs.org/logo.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "cnblogs.com": {
+    "source": "https://assets.cnblogs.com/apple-touch-icon.png?v=2",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "cninfo.com.cn": {
+    "source": "https://static.cninfo.com.cn/new/img/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "cnmeme.wiki": {
+    "source": "https://cnmeme.wiki/static/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "cnplugins.com": {
+    "source": "http://www.cnplugins.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.cnplugins.com/favicon.ico"
+  },
+  "cnu.cc": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "code.visualstudio.com": {
+    "source": "https://code.visualstudio.com/assets/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "codepen.io": {
+    "source": "https://www.google.com/s2/favicons?domain=codepen.io&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20",
+    "catalogIcon": "https://static.codepen.io/assets/favicon/logo-pin-f2d2b6d2c61838f7e76325261b7195c27224080bc099486ddd6dccb469b8e8e6.svg"
+  },
+  "codesandbox.io": {
+    "miss": "no image (HTTP 403, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "codetop.cc": {
+    "source": "https://codetop.cc/logo.jpg",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 1011,
+    "date": "2026-12-20"
+  },
+  "codewars.com": {
+    "source": "https://cdn.prod.website-files.com/62e3ee10882dc50bcae8d07a/64fdcefd8c5ca2fdb2978b80_Codewars%20256.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.codewars.com/favicon.png"
+  },
+  "color.adobe.com": {
+    "source": "https://www.google.com/s2/favicons?domain=color.adobe.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "color.uisdc.com": {
+    "source": "https://image.uisdc.com/wp-content/uploads/2018/05/uisdc-ico-apple.jpg",
+    "kind": "touch-icon",
+    "format": "jpeg",
+    "size": 114,
+    "date": "2026-12-20",
+    "catalogIcon": "http://color.uisdc.com/favicon.ico"
+  },
+  "colorhunt.co": {
+    "source": "https://colorhunt.co/img/color-hunt-icon-ios.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "colors.ichuantong.cn": {
+    "source": "https://colors.ichuantong.cn/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "consensus.app": {
+    "source": "https://consensus.app/images/icon-384.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 384,
+    "date": "2026-12-20"
+  },
+  "convertio.co": {
+    "source": "https://static.convertio.co/img/apple-touch-icon-180x180-precomposed.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "coolaf.com": {
+    "source": "http://coolaf.com/static/img/favicon3.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20",
+    "catalogIcon": "http://coolaf.com/favicon.ico"
+  },
+  "coolbackgrounds.io": {
+    "source": "https://coolbackgrounds.io/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20",
+    "catalogIcon": "https://coolbackgrounds.io/favicon.ico"
+  },
+  "coolors.co": {
+    "source": "https://coolors.co/assets/img/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "coursera.org": {
+    "source": "https://d3njjcbhbojbot.cloudfront.net/web/images/favicons/apple-touch-icon-v2-180x180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "coze.cn": {
+    "miss": "icons too small (largest 20px)",
+    "date": "2026-12-20"
+  },
+  "crazygames.com": {
+    "source": "https://imgs.crazygames.com/crazygames/favicon-2026/apple-touch-icon.png?metadata=none&quality=60&width=180&height=180&fit=crop&format=png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "crontab.guru": {
+    "source": "https://crontab.guru/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "csdiy.wiki": {
+    "source": "https://csdiy.wiki/images/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "ctext.org": {
+    "source": "https://www.google.com/s2/favicons?domain=ctext.org&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 114,
+    "date": "2026-12-20"
+  },
+  "ctrip.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "cursor.com": {
+    "source": "https://cursor.com/marketing-static/apple-touch-icon-light.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "cv.devtool.tech": {
+    "miss": "icons too small (largest 28px)",
+    "date": "2026-12-20"
+  },
+  "d.qianzhan.com": {
+    "source": "https://d.qianzhan.com/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 72,
+    "date": "2026-12-20"
+  },
+  "daisyui.com": {
+    "source": "https://img.daisyui.com/images/daisyui/daisyui-logo-180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "danjuanapp.com": {
+    "source": "https://danjuanfunds.com/images/logo_128@1.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 84,
+    "date": "2026-12-20"
+  },
+  "danjuanfunds.com": {
+    "source": "https://xqimg.imedao.com/18364d2d7732a1a93fe6aa9e.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 84,
+    "date": "2026-12-20"
+  },
+  "daqianduan.com": {
+    "miss": "no image (not an image, service HTTP 404)",
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.daqianduan.com/favicon.ico"
+  },
+  "dashengpan.com": {
+    "source": "https://res.hexiaotu.com/sousuo/dashengpan/favicon.ico",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 33,
+    "date": "2026-12-20"
+  },
+  "deepl.com": {
+    "source": "https://www.deepl.com/apple-icon?ed95cb9948e32ca1",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "deepseek.com": {
+    "source": "https://www.deepseek.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 225,
+    "date": "2026-12-20"
+  },
+  "desmos.com": {
+    "source": "https://www.desmos.com/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "dev.to": {
+    "source": "https://media2.dev.to/dynamic/image/width=180,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png",
+    "kind": "touch-icon",
+    "format": "webp",
+    "size": 179,
+    "date": "2026-12-20"
+  },
+  "devdocs.io": {
+    "source": "https://devdocs.io/images/apple-icon-160.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 160,
+    "date": "2026-12-20"
+  },
+  "developer.mozilla.org": {
+    "source": "https://developer.mozilla.org/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "devtool.tech": {
+    "source": "https://devtool.tech/logo.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 254,
+    "date": "2026-12-20"
+  },
+  "dh.woshipm.com": {
+    "source": "https://dh.woshipm.com/wp-content/uploads/2022/01/touxiang.jpg",
+    "kind": "touch-icon",
+    "format": "jpeg",
+    "size": 309,
+    "date": "2026-12-20",
+    "catalogIcon": "https://dh.woshipm.com/favicon.ico"
+  },
+  "dianping.com": {
+    "source": "https://verify.meituan.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "dict.eudic.net": {
+    "source": "https://dict.eudic.net/Images/en/apple_icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 114,
+    "date": "2026-12-20"
+  },
+  "dictionary.cambridge.org": {
+    "source": "https://dictionary.cambridge.org/zhs/external/images/apple-touch-icon-precomposed.png?version=6.0.84",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "dida365.com": {
+    "source": "https://cncdn.dida365.com/web/static/img/apple-touch-icon-180x180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "diffchecker.com": {
+    "source": "https://www.diffchecker.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "dify.ai": {
+    "source": "https://dify.ai/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "digitalocean.com": {
+    "source": "https://www.digitalocean.com/_do-www-marketing/9de6d707/_next/static/media/apple-touch-icon.9537f22a.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "dimensions.com": {
+    "source": "https://cdn.prod.website-files.com/5b37b8e3f23df3a4846e507e/6a840cf68294dc95cda1d40b_Dimensions-Webclip.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "disneyplus.com": {
+    "source": "https://static-assets.bamgrid.com/product/disneyplus/favicons/disPlus-favicon-180x180.7d56f648dc95f591721935193bc827cb.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "doc2x.noedgeai.com": {
+    "source": "https://doc2x.noedgeai.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "docs.qq.com": {
+    "source": "https://docs.idqqimg.com/tim/docs/desktop/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "docsify.js.org": {
+    "source": "https://docsify.js.org/_media/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "dotown.maeda-design-room.net": {
+    "source": "https://dotown.maeda-design-room.net/wp-content/uploads/2022/01/app_touch.jpg",
+    "kind": "touch-icon",
+    "format": "jpeg",
+    "size": 500,
+    "date": "2026-12-20"
+  },
+  "doubao.com": {
+    "source": "https://lf-flow-web-cdn.doubao.com/obj/flow-doubao/doubao/doubao_avatar_red_favicon_v2.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 76,
+    "date": "2026-12-20"
+  },
+  "dribbble.com": {
+    "source": "https://www.google.com/s2/favicons?domain=dribbble.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "duolingo.com": {
+    "source": "https://d35aaqx5ub95lt.cloudfront.net/images/duolingo-touch-icon2.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "dxy.com": {
+    "source": "https://img1.dxycdn.com/2019/0815/117/3362630565823635438-2.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 100,
+    "date": "2026-12-20"
+  },
+  "earth.google.com": {
+    "source": "https://www.gstatic.com/earth/01-favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "earthcam.com": {
+    "source": "https://www.earthcam.com/touch-icon-ipad-retina.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 152,
+    "date": "2026-12-20"
+  },
+  "earthworm.cuixueshe.com": {
+    "miss": "page UND_ERR_CONNECT_TIMEOUT; no image (origin unreachable, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "easings.net": {
+    "source": "https://easings.net/logo.e5f6fb53.svg",
+    "kind": "manifest",
+    "format": "svg",
+    "size": 230,
+    "date": "2026-12-20"
+  },
+  "eastmoney.com": {
+    "source": "https://www.google.com/s2/favicons?domain=eastmoney.com&sz=128",
+    "kind": "service",
+    "format": "jpeg",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "easyai.tech": {
+    "source": "https://easyai.tech/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "edrawmax.cn": {
+    "source": "https://www.edrawmax.cn/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "electronjs.org": {
+    "source": "https://www.electronjs.org/assets/img/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "elevenlabs.io": {
+    "source": "https://elevenlabs.io/apple-icon.png?6592732ab34b1d42",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "english-corpora.org": {
+    "source": "https://www.google.com/s2/favicons?domain=english-corpora.org&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "es6.ruanyifeng.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20",
+    "catalogIcon": "http://es6.ruanyifeng.com/favicon.ico"
+  },
+  "etcher.io": {
+    "source": "https://etcher.io/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "excalidraw.com": {
+    "source": "https://excalidraw.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "exif.tuchong.com": {
+    "source": "https://exif.tuchong.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20",
+    "catalogIcon": "https://exif.tuchong.com/favicon.ico"
+  },
+  "explainshell.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "ezgif.com": {
+    "source": "https://ezgif.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "f-droid.org": {
+    "source": "https://f-droid.org/assets/apple-touch-icon_ypJwtCrcixeH_qV6LdcMYk1anFIR9o-_ufR__1wNdJY=.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "f2ex.cn": {
+    "miss": "no image (not an image, HTTP 404)",
+    "date": "2026-12-20",
+    "catalogIcon": "http://f2ex.cn/favicon.ico"
+  },
+  "fanyi.baidu.com": {
+    "source": "https://fanyi.baidu.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "fanyi.youdao.com": {
+    "source": "https://ydlunacommon-cdn.nosdn.127.net/31cf4b56e6c0b3af668aa079de1a898c.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 96,
+    "date": "2026-12-20"
+  },
+  "feathericons.com": {
+    "source": "https://feathericons.com/favicon-32x32.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "febeacon.com": {
+    "miss": "no image (HTTP 404, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "feishu.cn": {
+    "source": "https://www.feishu.cn/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "figma.com": {
+    "source": "https://static.figma.com/app/icon/2/touch-180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "firefly.adobe.com": {
+    "source": "https://firefly.adobe.com/releases/c4451519158a7fe725043c960c91fb3090a91ad1/assets/fi_touch_icon_180-BmBtoxt-.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "flaticon.com": {
+    "source": "https://www.flaticon.com/media/img/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 227,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.flaticon.com/media/img/favicon.ico"
+  },
+  "flatuicolors.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20",
+    "catalogIcon": "https://flatuicolors.com/static/favicon.ico"
+  },
+  "flightradar24.com": {
+    "source": "https://www.google.com/s2/favicons?domain=flightradar24.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "flomoapp.com": {
+    "source": "https://flomoapp.com/images/logo.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 2100,
+    "date": "2026-12-20"
+  },
+  "folo.is": {
+    "source": "https://folo.is/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "fonts.google.com": {
+    "source": "https://www.gstatic.com/images/branding/product/2x/google_fonts_96dp.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "fosshub.com": {
+    "source": "https://www.fosshub.com/media/favicon/favicon-32x32.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.fosshub.com/favicon.ico"
+  },
+  "foxsen.github.io": {
+    "source": "https://foxsen.github.io/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "gamma.app": {
+    "source": "https://gamma.app/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "garticphone.com": {
+    "source": "https://garticphone.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "gcores.com": {
+    "source": "https://www.gcores.com/apple-touch-icon.png?v=jw7pQOOwRY",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "geekpark.net": {
+    "miss": "page HTTP 403; no image (HTTP 404, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "gemini.google.com": {
+    "source": "https://www.google.com/s2/favicons?domain=gemini.google.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "geo-fs.com": {
+    "source": "https://www.geo-fs.com/images/icons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "geogebra.org": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "git-scm.com": {
+    "source": "https://git-scm.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "gitbook.com": {
+    "source": "https://framerusercontent.com/images/RixubGcwFjRRIx4k36fKy7kV8Y.png",
+    "kind": "touch-icon",
+    "format": "avif",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "gitee.com": {
+    "source": "https://gitee.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "github.com": {
+    "source": "https://github.githubassets.com/favicons/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20",
+    "catalogIcon": "https://github.githubassets.com/favicon.ico"
+  },
+  "gjzwfw.www.gov.cn": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "go.dev": {
+    "source": "https://go.dev/images/favicon-gopher-plain.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 288,
+    "date": "2026-12-20"
+  },
+  "grammarly.com": {
+    "source": "https://www.google.com/s2/favicons?domain=grammarly.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "greasyfork.org": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20",
+    "catalogIcon": "https://greasyfork.org/assets/blacklogo16-bc64b9f7afdc9be4cbfa58bdd5fc2e5c098ad4bca3ad513a27b15602083fd5bc.png"
+  },
+  "greatfrontend.com": {
+    "source": "https://www.google.com/s2/favicons?domain=greatfrontend.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "gsap.com": {
+    "source": "https://gsap.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "guancha.cn": {
+    "source": "https://i.guancha.cn/images/favorite.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "guokr.com": {
+    "source": "https://www.guokr.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "guozhivip.com": {
+    "source": "http://guozhivip.com/images/ic.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "http://guozhivip.com/favicon.ico"
+  },
+  "gutenberg.org": {
+    "source": "https://www.gutenberg.org/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "haikei.app": {
+    "source": "https://haikei.app/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "png",
+    "size": 80,
+    "date": "2026-12-20"
+  },
+  "hailuoai.com": {
+    "source": "https://cdn.hailuoai.com/hailuo-video-web/public_assets/favicon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "handbrake.fr": {
+    "source": "https://handbrake.fr/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 144,
+    "date": "2026-12-20"
+  },
+  "hao.199it.com": {
+    "source": "http://hao.199it.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "http://hao.199it.com/favicon.ico"
+  },
+  "hao.shejidaren.com": {
+    "source": "https://hao.shejidaren.com/images/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20",
+    "catalogIcon": "http://hao.shejidaren.com/favicon.png"
+  },
+  "hao.uisdc.com": {
+    "source": "https://image.uisdc.com/wp-content/uploads/2018/05/uisdc-ico-apple.jpg",
+    "kind": "touch-icon",
+    "format": "jpeg",
+    "size": 114,
+    "date": "2026-12-20",
+    "catalogIcon": "https://hao.uisdc.com/favicon.png"
+  },
+  "haveibeenpwned.com": {
+    "source": "https://haveibeenpwned.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "webp",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "hello-algo.com": {
+    "miss": "not square (128×62)",
+    "date": "2026-12-20"
+  },
+  "hellofont.cn": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "hellogithub.com": {
+    "source": "https://hellogithub.com/favicon/apple-icon-180x180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "heroui.com": {
+    "source": "https://heroui.com/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "heygen.com": {
+    "source": "https://www.heygen.com/favicon.ico?favicon.2m321y0geyyfh.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "hi2future.com": {
+    "source": "https://orz-static.hi2future.com/me2me/static/logo_v2_144.jpg",
+    "kind": "touch-icon",
+    "format": "jpeg",
+    "size": 144,
+    "date": "2026-12-20"
+  },
+  "hipdf.cn": {
+    "source": "https://www.hipdf.cn/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.hipdf.cn/favicon.ico"
+  },
+  "hoppscotch.io": {
+    "source": "https://hoppscotch.io/icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20"
+  },
+  "huaban.com": {
+    "source": "https://www.google.com/s2/favicons?domain=huaban.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "hub.docker.com": {
+    "source": "data:image/x-icon (inline in https://hub.docker.com/)",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "hugeicons.com": {
+    "source": "https://hugeicons.com/favicon.ico?favicon.b96070e4.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "huggingface.co": {
+    "source": "https://huggingface.co/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "huxiu.com": {
+    "source": "https://www.huxiu.com/favicon.ico",
+    "kind": "catalog",
+    "format": "png",
+    "size": 100,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.huxiu.com/favicon.ico"
+  },
+  "ibm.com": {
+    "source": "https://www.ibm.com/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 57,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.ibm.com/favicon.ico"
+  },
+  "icones.js.org": {
+    "source": "https://icones.js.org/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "iconfont.cn": {
+    "source": "https://www.iconfont.cn/favicon.ico",
+    "kind": "catalog",
+    "format": "svg",
+    "size": 253,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.iconfont.cn/favicon.ico"
+  },
+  "iconpark.oceanengine.com": {
+    "source": "https://lf-iconpark-cdn-cn.bytetos.com/obj/iconpark-site/bydesign/iconparksite/logo192.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "iconscout.com": {
+    "source": "https://iconscout.com/favicon-96x96.png",
+    "kind": "catalog",
+    "format": "webp",
+    "size": 96,
+    "date": "2026-12-20",
+    "catalogIcon": "https://iconscout.com/favicon-96x96.png"
+  },
+  "iconsvg.xyz": {
+    "source": "https://iconsvg.xyz/favicon-32.png",
+    "kind": "catalog",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "https://iconsvg.xyz/favicon-32.png"
+  },
+  "icourse163.org": {
+    "source": "https://edu-image.nosdn.127.net/32a8dd2a-b9aa-4ec9-abd5-66cd8751befb.png?imageView&quality=100",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "icyfenix.cn": {
+    "source": "http://icyfenix.cn/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "ideogram.ai": {
+    "source": "https://ideogram.ai/favicon.png?v=new-brand-20261020",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "idesign.qq.com": {
+    "source": "https://www.google.com/s2/favicons?domain=idesign.qq.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "https://idesign.qq.com/favicon.png"
+  },
+  "ifanr.com": {
+    "source": "https://images.ifanr.cn/wp-content/themes/ifanr/static/images/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "ilovepdf.com": {
+    "source": "https://www.ilovepdf.com/img/app-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 114,
+    "date": "2026-12-20"
+  },
+  "ilxdh.com": {
+    "source": "http://ilxdh.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20",
+    "catalogIcon": "http://ilxdh.com/favicon.ico"
+  },
+  "imdb.com": {
+    "source": "https://www.imdb.com/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 60,
+    "date": "2026-12-20"
+  },
+  "immersivetranslate.com": {
+    "source": "https://immersivetranslate.com/webapp_public/assets/favicon-v3.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "imooc.com": {
+    "source": "https://www.google.com/s2/favicons?domain=imooc.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "index.baidu.com": {
+    "source": "https://www.baidu.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "infoq.cn": {
+    "source": "https://static001.infoq.cn/static/infoq/www/img/share-default-5tgbiuhgfefgujjhg.png",
+    "kind": "touch-icon",
+    "format": "webp",
+    "size": 512,
+    "date": "2026-12-20"
+  },
+  "infzm.com": {
+    "source": "https://www.infzm.com/favicon-192x192.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "inoreader.com": {
+    "source": "https://www.inoreader.com/apple-touch-icon.png?v=8",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "iosicongallery.com": {
+    "source": "https://www.iosicongallery.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "iqiyi.com": {
+    "source": "https://www.iqiyi.com/logo.png",
+    "kind": "manifest",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "islide.cc": {
+    "source": "https://www.islide.cc/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "itch.io": {
+    "source": "https://itch.io/static/images/itchio-square-144.png",
+    "kind": "manifest",
+    "format": "png",
+    "size": 144,
+    "date": "2026-12-20"
+  },
+  "ithome.com": {
+    "source": "https://www.ithome.com/img/t.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "jakearchibald.github.io": {
+    "source": "https://jakearchibald.github.io/svgomg/imgs/icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 600,
+    "date": "2026-12-20"
+  },
+  "javaguide.cn": {
+    "source": "https://javaguide.cn/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "jd.com": {
+    "source": "https://img10.360buyimg.com/img/jfs/t1/398559/16/12350/94005/69a94075F0174c9d4/027620020021ca3c.png",
+    "kind": "manifest",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20"
+  },
+  "jex.im": {
+    "source": "https://jex.im/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "jiemian.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.jiemian.com/favicon.ico"
+  },
+  "jimeng.jianying.com": {
+    "source": "https://lf3-lv-buz.vlabstatic.com/obj/image-lvweb-buz/common/images/dreamina-v1.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "jingxuan-fuye.pages.dev": {
+    "miss": "no image (not an image, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "jiqizhixin.com": {
+    "source": "https://www.jiqizhixin.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "jisilu.cn": {
+    "source": "https://www.jisilu.cn/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "joinquant.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "js.design": {
+    "source": "https://js.design/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "jsdelivr.com": {
+    "source": "https://www.jsdelivr.com/icons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "jsoncrack.com": {
+    "source": "https://jsoncrack.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "juejin.im": {
+    "source": "https://lf-web-assets.juejin.cn/obj/juejin-web/xitu_juejin_web/static/favicons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20",
+    "catalogIcon": "https://b-gold-cdn.xitu.io/favicons/v2/favicon.ico"
+  },
+  "justwatch.com": {
+    "source": "https://www.justwatch.com/appassets/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "jwenjian.github.io": {
+    "source": "https://jwenjian.github.io/gradex/favicon.ico",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "keybr.com": {
+    "source": "https://www.keybr.com/assets/934c99d37fc250c3.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 96,
+    "date": "2026-12-20"
+  },
+  "khanacademy.org": {
+    "source": "https://www.khanacademy.org/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "kimi.com": {
+    "source": "https://www.kimi.com/pwa-192.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "kismets.ai": {
+    "miss": "no image (HTTP 404, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "klingai.com": {
+    "source": "https://p4-kling.klingai.com/kcdn/cdn-kcdn112452/kling-homepage-aio/logo-180x180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "krita.org": {
+    "source": "https://krita.org/images/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 114,
+    "date": "2026-12-20"
+  },
+  "kuaidi100.com": {
+    "source": "https://cdn.kuaidi100.com/images/favicon.gif",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 60,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.kuaidi100.com/favicon.ico"
+  },
+  "kubernetes.io": {
+    "source": "https://kubernetes.io/icons/icon-128x128.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "labuladong.online": {
+    "source": "https://labuladong.online/icon.png?d3e1437839b51f1f",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20"
+  },
+  "laisoyixia.com": {
+    "miss": "page UNABLE_TO_GET_ISSUER_CERT_LOCALLY; no image (origin unreachable, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "lalal.ai": {
+    "source": "https://s.lalal.ai/icons/apple/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "landing.love": {
+    "source": "https://www.google.com/s2/favicons?domain=landing.love&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "latexlive.com": {
+    "source": "https://www.latexlive.com/assets/qianjian-logo-yOXpcM2_.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "lawsofux.com": {
+    "source": "https://lawsofux.com/icons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "learn.freecodecamp.org": {
+    "source": "https://www.freecodecamp.org/icons/icon-512x512.png",
+    "kind": "touch-icon",
+    "format": "webp",
+    "size": 512,
+    "date": "2026-12-20",
+    "catalogIcon": "https://learn.freecodecamp.org/assets/favicon-32x32.png"
+  },
+  "learnblockchain.cn": {
+    "source": "https://learnblockchain.cn/images/apple-touch-icon-next.png?v=20261103",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "learngitbranching.js.org": {
+    "source": "https://learngitbranching.js.org/assets/favicon-DXuu8THO.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "learnxinyminutes.com": {
+    "source": "https://learnxinyminutes.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "leetcode-cn.com": {
+    "source": "https://leetcode-cn.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20",
+    "catalogIcon": "https://leetcode-cn.com/favicon.png"
+  },
+  "lemon.qq.com": {
+    "source": "https://lemon.qq.com/images/lemon/logo.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 60,
+    "date": "2026-12-20"
+  },
+  "liaoxuefeng.com": {
+    "source": "https://liaoxuefeng.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "liblib.art": {
+    "source": "https://www.liblib.art/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "linggle.com": {
+    "source": "https://home.linggle.com/wp-content/uploads/2023/11/cropped-Linggle_icon-180x180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "lingma.aliyun.com": {
+    "source": "https://img.alicdn.com/imgextra/i1/O1CN01BN6Jtc1lCfJNviV7H_!!6000000004783-2-tps-134-133.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 133,
+    "date": "2026-12-20"
+  },
+  "linux.cn": {
+    "miss": "page ECONNRESET; no image (origin unreachable, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "linux.vbird.org": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20",
+    "catalogIcon": "http://linux.vbird.org/favicon.ico"
+  },
+  "llmbook-zh.github.io": {
+    "miss": "no image (HTTP 404, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "lmstudio.ai": {
+    "source": "https://lmstudio.ai/assets/marketing/logo-192x192.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "localsend.org": {
+    "source": "https://localsend.org/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "lottiefiles.com": {
+    "source": "https://lottiefiles.com/icons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "lucide.dev": {
+    "source": "https://lucide.dev/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "ludwig.guru": {
+    "source": "https://ludwig.guru/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "m.biancheng.net": {
+    "source": "https://m.biancheng.net/favicon.ico?v=1.7.22",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "mafengwo.cn": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "makerworld.com": {
+    "source": "https://www.google.com/s2/favicons?domain=makerworld.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "manga.bilibili.com": {
+    "source": "https://i0.hdslb.com/bfs/activity-plat/static/20250402/1e16455b3e0f77ddb2522c3ae2aba5d9/MLIQlScSGl.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "manmanbuy.com": {
+    "source": "https://www.manmanbuy.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "mastergo.com": {
+    "source": "https://mastergo.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "matrix.tencent.com": {
+    "source": "https://matrix.tencent.com/ai-detect/favicon.ico",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 202,
+    "date": "2026-12-20"
+  },
+  "mbmlbook.com": {
+    "source": "https://mbmlbook.com/images/apple-touch-icon-114x114.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 114,
+    "date": "2026-12-20",
+    "catalogIcon": "http://mbmlbook.com/images/favicon.ico"
+  },
+  "mdnice.com": {
+    "source": "https://www.mdnice.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "medium.com": {
+    "source": "https://medium.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "metaso.cn": {
+    "source": "https://metaso.cn/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 1024,
+    "date": "2026-12-20"
+  },
+  "mgtv.com": {
+    "source": "https://static.hitv.com/icons/icon_512x512.1b7ca7.png",
+    "kind": "manifest",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20"
+  },
+  "midjourney.com": {
+    "source": "https://www.google.com/s2/favicons?domain=midjourney.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "mijisou.com": {
+    "miss": "page UNABLE_TO_GET_ISSUER_CERT_LOCALLY; no image (origin unreachable, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "missevan.com": {
+    "source": "https://s1.maoercdn.com/assets/images/index/144.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 144,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.missevan.com/images/index/favicon.ico"
+  },
+  "mixkit.co": {
+    "source": "https://assets.mixkit.co/build/favicons/apple-icon-180x180-bd3d5e368063b793b955fa228a1d9311b54a29ac871f53c2e0c69e81d5fa0d48.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "mobbin.com": {
+    "source": "https://mobbin.com/mobbin-marketing-pages/images/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "modao.cc": {
+    "source": "https://images.modao.cc/images/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "modelscope.cn": {
+    "source": "https://cdn.modelscope.cn/static/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "moerouter.com": {
+    "source": "https://moerouter.com/moerouter-mark.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "monkeytype.com": {
+    "source": "https://monkeytype.com/images/favicon/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "moonvy.com": {
+    "source": "https://moonvy.com/apps/ops/icon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "movie.douban.com": {
+    "source": "https://asset.doubanio.com/cuphead/movie-static/pics/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 144,
+    "date": "2026-12-20"
+  },
+  "mp.weixin.qq.com": {
+    "source": "https://res.wx.qq.com/a/wx_fed/assets/res/OTE0YTAw.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20",
+    "catalogIcon": "https://mp.weixin.qq.com/favicon.ico"
+  },
+  "msdmanuals.cn": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "msdn.itellyou.cn": {
+    "source": "https://msdn.itellyou.cn/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "music.163.com": {
+    "source": "https://s1.music.126.net/style/favicon.ico?v20180823",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "mvyxws.com": {
+    "source": "http://www.mvyxws.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.mvyxws.com/favicon.ico"
+  },
+  "napkin.ai": {
+    "source": "https://www.napkin.ai/apple-touch-icon.png?v=2",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 1024,
+    "date": "2026-12-20"
+  },
+  "neal.fun": {
+    "source": "https://www.google.com/s2/favicons?domain=neal.fun&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "net.anagnoraxis.com": {
+    "miss": "no image (HTTP 404, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "netflix.com": {
+    "source": "https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2016.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "neumorphism.io": {
+    "source": "https://neumorphism.io/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "news.cctv.com": {
+    "source": "https://p1.img.cctvpic.com/photoAlbum/templet/common/DEPA1502157896010276/newslog200.jpg",
+    "kind": "touch-icon",
+    "format": "jpeg",
+    "size": 200,
+    "date": "2026-12-20"
+  },
+  "news.cn": {
+    "source": "https://www.google.com/s2/favicons?domain=news.cn&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "news.miracleplus.com": {
+    "miss": "page ECONNRESET; no image (origin unreachable, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "news.ycombinator.com": {
+    "source": "https://news.ycombinator.com/y18.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "nodejs.cn": {
+    "source": "https://nodejs.cn/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 227,
+    "date": "2026-12-20"
+  },
+  "nodejs.org": {
+    "source": "https://nodejs.org/static/images/favicons/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "notebooklm.google.com": {
+    "source": "https://notebook.google/assets/favicons/light_mode/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "notion.com": {
+    "source": "https://www.notion.com/front-static/logo-ios-v2.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20"
+  },
+  "notion.so": {
+    "source": "https://app.notion.com/images/logo-ios.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20",
+    "catalogIcon": "https://weekly.75team.com/favicon.ico"
+  },
+  "nowcoder.com": {
+    "source": "https://static.nowcoder.com/fe/file/images/nowpick/web/www-favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "npmjs.com": {
+    "source": "https://www.google.com/s2/favicons?domain=npmjs.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "npmtrends.com": {
+    "source": "https://www.google.com/s2/favicons?domain=npmtrends.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "ntfy.sh": {
+    "source": "https://ntfy.sh/_site/images/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "obsidian.md": {
+    "source": "https://obsidian.md/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "obsproject.com": {
+    "source": "https://obsproject.com/favicon-96x96.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 96,
+    "date": "2026-12-20"
+  },
+  "ocw.mit.edu": {
+    "source": "https://ocw.mit.edu/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "oi-wiki.org": {
+    "source": "https://oi-wiki.org/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 96,
+    "date": "2026-12-20"
+  },
+  "ollama.com": {
+    "source": "https://ollama.com/public/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "open-meteo.com": {
+    "source": "https://open-meteo.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "open.163.com": {
+    "source": "http://c.open.163.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "http://open.163.com/favicon.ico"
+  },
+  "open.spotify.com": {
+    "source": "https://open.spotifycdn.com/cdn/images/icons/Spotify_1024.31b25879.png",
+    "kind": "manifest",
+    "format": "png",
+    "size": 1024,
+    "date": "2026-12-20"
+  },
+  "openrouter.ai": {
+    "source": "https://openrouter.ai/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "openwrite.cn": {
+    "source": "https://openwrite.cn/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "os.phil-opp.com": {
+    "source": "https://os.phil-opp.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 105,
+    "date": "2026-12-20"
+  },
+  "oschina.net": {
+    "source": "https://static.oschina.net/oschina/web/v2/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "ossinsight.io": {
+    "source": "https://ossinsight.io/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "ourworldindata.org": {
+    "source": "https://ourworldindata.org/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "pairdrop.net": {
+    "source": "https://pairdrop.net/images/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "pan.baidu.com": {
+    "source": "https://nd-static.bdstatic.com/m-static/wp-brand/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "peise.net": {
+    "miss": "no image (HTTP 404, service HTTP 404)",
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.peise.net/favicon.ico"
+  },
+  "penpot.app": {
+    "source": "https://penpot.app/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 72,
+    "date": "2026-12-20"
+  },
+  "perplexity.ai": {
+    "source": "https://www.perplexity.ai/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "pexels.com": {
+    "source": "https://www.google.com/s2/favicons?domain=pexels.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.pexels.com/favicon.ico"
+  },
+  "phet.colorado.edu": {
+    "source": "https://phet.colorado.edu/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "photokit.com": {
+    "source": "https://photokit.com/images/icon512.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20"
+  },
+  "photopea.com": {
+    "source": "https://www.photopea.com/promo/thumb256.png",
+    "kind": "catalog",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.photopea.com/promo/thumb256.png"
+  },
+  "pixabay.com": {
+    "source": "https://www.google.com/s2/favicons?domain=pixabay.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "pixiv.net": {
+    "source": "https://s.pximg.net/common/images/apple-touch-icon.png?20250206",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "poki.com": {
+    "source": "https://a.poki-cdn.com/icons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "polyhaven.com": {
+    "source": "https://polyhaven.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "producthunt.com": {
+    "source": "https://www.producthunt.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 240,
+    "date": "2026-12-20"
+  },
+  "programmercarl.com": {
+    "source": "https://file1.kamacoder.com/i/web/20250421212153.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 658,
+    "date": "2026-12-20"
+  },
+  "python.org": {
+    "source": "https://www.python.org/static/apple-touch-icon-144x144-precomposed.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 144,
+    "date": "2026-12-20"
+  },
+  "qbitai.com": {
+    "source": "https://www.qbitai.com/wp-content/themes/liangziwei/imgnew/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "qianwen.com": {
+    "source": "https://img.alicdn.com/imgextra/i2/O1CN01taBbMS1CfyJoOt0lB_!!6000000000109-2-tps-80-80.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 80,
+    "date": "2026-12-20"
+  },
+  "quickdraw.withgoogle.com": {
+    "source": "https://quickdraw.withgoogle.com/static/favicon-152.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 152,
+    "date": "2026-12-20"
+  },
+  "qweather.com": {
+    "source": "https://www.qweather.com/apple-touch-icon.png?v=3.6.3",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "qwerty.kaiyi.cool": {
+    "source": "https://qwerty.kaiyi.cool/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "radar.cloudflare.com": {
+    "source": "https://www.google.com/s2/favicons?domain=radar.cloudflare.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 96,
+    "date": "2026-12-20"
+  },
+  "radio.garden": {
+    "source": "https://radio.garden/public/icons/ios/ios-appicon-180-180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "radix-ui.com": {
+    "source": "https://www.radix-ui.com/favicon-black.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "react.iamkasong.com": {
+    "source": "https://www.google.com/s2/favicons?domain=react.iamkasong.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "reactflow.dev": {
+    "source": "https://reactflow.dev/apple-icon.png?apple-icon.1eyg3io_nh5vt.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "readhub.cn": {
+    "source": "https://readhub.cn/icons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20",
+    "catalogIcon": "https://cdn.readhub.cn/static/assets/png/readhub_logo.95007f61.png"
+  },
+  "realtimecolors.com": {
+    "source": "https://www.realtimecolors.com/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 79,
+    "date": "2026-12-20"
+  },
+  "recraft.ai": {
+    "source": "https://static.recraft.ai/apps/apple-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "reddit.com": {
+    "source": "https://www.redditstatic.com/shreddit/assets/favicon/64x64.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "redis.tinycraft.cc": {
+    "source": "https://redis.tinycraft.cc/images/logo.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "refactoringguru.cn": {
+    "source": "https://refactoringguru.cn/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "regex101.com": {
+    "source": "https://regex101.com/static/assets/icons/apple-icon-180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "regexlearn.com": {
+    "source": "https://regexlearn.com/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "regexr.com": {
+    "source": "data:image/svg+xml (inline in https://regexr.com/)",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "remixicon.com": {
+    "source": "https://www.remixicon.com/img/remixicon-logo.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "remove.bg": {
+    "source": "https://www.remove.bg/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "resources.packscena.com": {
+    "source": "https://resources.packscena.com/assets/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "resume.mdedit.online": {
+    "miss": "page ECONNRESET; no image (origin unreachable, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "risingstars.js.org": {
+    "source": "https://risingstars.js.org/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "rl.fx678.com": {
+    "source": "https://rl.fx678.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "roadmap.sh": {
+    "source": "https://roadmap.sh/manifest/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "ruanyifeng.com": {
+    "source": "http://www.ruanyifeng.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.ruanyifeng.com/favicon.ico"
+  },
+  "ruby-china.org": {
+    "source": "https://www.google.com/s2/favicons?domain=ruby-china.org&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "runoob.com": {
+    "source": "https://static.char123.com/images/icon/mobile-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "runway.com": {
+    "source": "https://runway.com/icon.png?icon.35ps9bmugbe1e.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 320,
+    "date": "2026-12-20"
+  },
+  "rust-lang.org": {
+    "source": "https://rust-lang.org/static/images/apple-touch-icon.png?v=ngJW8jGAmR",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "rustdesk.com": {
+    "source": "https://rustdesk.com/zh/images/webclip.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "s.weibo.com": {
+    "source": "https://s.weibo.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "sc.macromicro.me": {
+    "source": "https://sc.macromicro.me/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "scratchapixel.com": {
+    "source": "https://www.google.com/s2/favicons?domain=scratchapixel.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "screendump.techulus.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20",
+    "catalogIcon": "https://screendump.techulus.com/favicon.ico"
+  },
+  "screentogif.com": {
+    "source": "https://nicke.tech/assets/images/n-tech/icons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "scrimba.com": {
+    "source": "https://scrimba.com/static/brand/favicon-256x256.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "search.chongbuluo.com": {
+    "source": "http://search.chongbuluo.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "segmentfault.com": {
+    "miss": "no image (not an image, HTTP 403)",
+    "date": "2026-12-20",
+    "catalogIcon": "https://segmentfault.com/favicon.ico"
+  },
+  "shenyandayi.com": {
+    "source": "https://www.shenyandayi.com/favicon.ico",
+    "kind": "manifest",
+    "format": "ico",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "shidianguji.com": {
+    "source": "https://lf3-static.bytednsdoc.com/obj/eden-cn/ipsaulpjuh_yzj_zlp/ljhwZthlaukjlkulzlp/logo/logo.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "shields.io": {
+    "source": "https://www.google.com/s2/favicons?domain=shields.io&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "shimo.im": {
+    "source": "https://as.smgv.cn/from_qbox/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "shuge.org": {
+    "source": "https://www.shuge.org/wp-content/uploads/2026/05/cropped-shugeorg2026-180x180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "shuxuele.com": {
+    "source": "https://www.shuxuele.com/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 57,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.shuxuele.com/favicon.ico"
+  },
+  "siliconflow.cn": {
+    "source": "https://www.siliconflow.cn/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "png",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "silisili.cc": {
+    "source": "https://www.silisili.cc/favicon.png",
+    "kind": "link-icon",
+    "format": "jpeg",
+    "size": 300,
+    "date": "2026-12-20"
+  },
+  "skeletonreact.com": {
+    "source": "https://pub-8e2e07db55b44d238dceadc970c97b5f.r2.dev/purnatotoicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 482,
+    "date": "2026-12-20"
+  },
+  "sketch.com": {
+    "source": "https://www.sketch.com/images/metadata/icon-180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "sketchfab.com": {
+    "source": "https://sketchfab.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "skylinewebcams.com": {
+    "source": "https://www.skylinewebcams.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "smallpdf.com": {
+    "source": "https://smallpdf.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 256,
+    "date": "2026-12-20",
+    "catalogIcon": "https://smallpdf.com/favicon.ico"
+  },
+  "smartedu.cn": {
+    "source": "https://www.smartedu.cn/favicon.ico?1",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "smzdm.com": {
+    "source": "https://www.smzdm.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.smzdm.com/favicon.ico"
+  },
+  "sobaidupan.com": {
+    "source": "http://www.sobaidupan.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.sobaidupan.com/favicon.ico"
+  },
+  "solidot.org": {
+    "source": "https://www.solidot.org/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "sp.linci.co": {
+    "miss": "no image (HTTP 404, service HTTP 404)",
+    "date": "2026-12-20",
+    "catalogIcon": "https://sp.linci.co/favicon.ico"
+  },
+  "speed.cloudflare.com": {
+    "miss": "not square (96×44)",
+    "date": "2026-12-20"
+  },
+  "speedtest.net": {
+    "source": "https://r.cdnst.net/assets/favicon-180-BbNRXvqt.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "squoosh.app": {
+    "source": "https://squoosh.app/c/icon-large-maskable-c2078ced.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 1024,
+    "date": "2026-12-20"
+  },
+  "sspai.com": {
+    "source": "https://cdn-static.sspai.com/favicon/sspai.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "stackoverflow.com": {
+    "source": "https://www.google.com/s2/favicons?domain=stackoverflow.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "stagepeek.live": {
+    "source": "https://stagepeek.live/brand/stagepeek-mark.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "standardjs.com": {
+    "source": "https://standardjs.com/apple-touch-icon-180x180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20",
+    "catalogIcon": "https://standardjs.com/favicon/favicon.ico"
+  },
+  "stateofjs.com": {
+    "miss": "no image (HTTP 404, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "stats.gov.cn": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "stellarium.com": {
+    "source": "https://stellarium.sfo2.cdn.digitaloceanspaces.com/stellarium-web/frontend/icon-180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "store.steampowered.com": {
+    "source": "https://store.steampowered.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "study.163.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "suiyongsuiqi.com": {
+    "source": "https://www.suiyongsuiqi.com/favicon.ico?favicon.9dfb790c.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 46,
+    "date": "2026-12-20"
+  },
+  "suno.com": {
+    "source": "https://cdn-o.suno.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "supabase.com": {
+    "source": "https://supabase.com/favicon/apple-icon-180x180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "svgl.app": {
+    "source": "https://svgl.app/images/svgl_svg.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "svgrepo.com": {
+    "source": "https://www.svgrepo.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "tailwindcss.com": {
+    "source": "https://tailwindcss.com/favicons/apple-touch-icon.png?v=4",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "talbica.com": {
+    "source": "https://www.talbica.com/img/favicon/web-app-manifest-512x512.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20"
+  },
+  "taobao.com": {
+    "source": "https://img.alicdn.com/tps/i3/T1OjaVFl4dXXa.JOZB-114-114.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 114,
+    "date": "2026-12-20"
+  },
+  "taptap.cn": {
+    "source": "https://www.taptap.cn/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "png",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "ted.com": {
+    "source": "https://www.ted.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "testerhome.com": {
+    "source": "https://testerhome.com/photo/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "the-algorithms.com": {
+    "source": "https://the-algorithms.com/images/favicon/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "thebyte.com.cn": {
+    "source": "https://www.thebyte.com.cn/assets/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "thenounproject.com": {
+    "source": "https://thenounproject.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20",
+    "catalogIcon": "https://static.production.thenounproject.com/img/favicons/favicon-32x32.015f779a87e7.png"
+  },
+  "thepaper.cn": {
+    "source": "https://www.thepaper.cn/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "theuselessweb.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "theverge.com": {
+    "source": "https://www.theverge.com/static-assets/icons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "threejs.org": {
+    "source": "https://threejs.org/files/favicon_white.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "tingwu.aliyun.com": {
+    "source": "https://g.alicdn.com/idst-fe/mind-meeting-assistant2/0.0.189/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "tinyjpg.com": {
+    "source": "https://tinyjpg.com/images/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 144,
+    "date": "2026-12-20",
+    "catalogIcon": "https://tinyjpg.com/favicon.ico"
+  },
+  "tiptap.dev": {
+    "source": "https://cdn.prod.website-files.com/645a9acecda2e0594fac6126/657b06d9fe0642a8d7efeabc_tiptap_webclip.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "tonzhon.com": {
+    "source": "https://tonzhon.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "tool.browser.qq.com": {
+    "source": "https://m4.publicimg.browser.qq.com/publicimg/nav/qbtool/home/qb_search.png",
+    "kind": "touch-icon",
+    "format": "jpeg",
+    "size": 200,
+    "date": "2026-12-20"
+  },
+  "tool.lu": {
+    "source": "https://tool.lu/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "https://tool.lu/favicon.ico"
+  },
+  "toolfk.com": {
+    "source": "https://www.toolfk.com/tools/images/icon.png",
+    "kind": "catalog",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.toolfk.com/tools/images/icon.png"
+  },
+  "toolify.ai": {
+    "source": "https://www.toolify.ai/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "tools.pdf24.org": {
+    "source": "https://tools.pdf24.org/static/img/appIcons/v3/icon_192.png?v=5ca75609",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "top.baidu.com": {
+    "source": "https://www.baidu.com/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "tophub.today": {
+    "source": "https://tophub.today/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "https://tophub.today/favicon.ico"
+  },
+  "toptal.com": {
+    "source": "https://www.toptal.com/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "webp",
+    "size": 57,
+    "date": "2026-12-20"
+  },
+  "tour.studygolang.com": {
+    "miss": "page timeout; no image (origin unreachable, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "tradingview.com": {
+    "source": "https://static.tradingview.com/static/images/favicon/apple-touch-icon-180x180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "trae.cn": {
+    "source": "https://lf-cdn.trae.com.cn/obj/trae-com-cn/trae_website_prod_cn/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "transform.tools": {
+    "source": "https://transform.tools/static/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 245,
+    "date": "2026-12-20"
+  },
+  "translate.google.com": {
+    "source": "https://www.gstatic.com/translate/favicon.ico",
+    "kind": "touch-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "typescriptlang.org": {
+    "source": "https://www.typescriptlang.org/icons/icon-512x512.png?v=8944a05a8b601855de116c8a56d3b3ae",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 512,
+    "date": "2026-12-20"
+  },
+  "typingclub.com": {
+    "source": "https://www.typingclub.com/m/corp2/img/favicon.png",
+    "kind": "catalog",
+    "format": "png",
+    "size": 48,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.typingclub.com/m/corp2/img/favicon.png"
+  },
+  "typlog.com": {
+    "source": "https://typlog.com/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "ublockorigin.com": {
+    "source": "https://ublockorigin.com/img/favicons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "ui.aceternity.com": {
+    "source": "https://ui.aceternity.com/apple-icon.png?2deb28af3ac52d4d",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 114,
+    "date": "2026-12-20"
+  },
+  "ui.shadcn.com": {
+    "source": "https://ui.shadcn.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "uinotes.com": {
+    "source": "https://uinotes.com/public/img/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "uisdc.com": {
+    "source": "https://image.uisdc.com/wp-content/uploads/icons/uisdc-ico-apple180-2023.jpg",
+    "kind": "touch-icon",
+    "format": "jpeg",
+    "size": 180,
+    "date": "2026-12-20",
+    "catalogIcon": "http://color.uisdc.com/favicon.ico"
+  },
+  "uiverse.io": {
+    "source": "https://uiverse.io/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "ulpb.app": {
+    "source": "https://ulpb.app/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "unbug.github.io": {
+    "source": "https://unbug.github.io/codelf/images/codelf_logo.f4ae25bd.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 228,
+    "date": "2026-12-20"
+  },
+  "undraw.co": {
+    "source": "https://undraw.co/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "unsplash.com": {
+    "source": "https://unsplash.com/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "uugai.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "v.qq.com": {
+    "source": "https://vfiles.gtimg.cn/wuji_dashboard/xy/starter/4ea79867.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "v0.app": {
+    "source": "https://v0.app/assets/apple-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "v2ex.com": {
+    "source": "https://www.v2ex.com/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "vercel.com": {
+    "source": "https://assets.vercel.com/image/upload/q_auto/front/favicon/vercel/apple-touch-icon-256x256.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "videolan.org": {
+    "source": "https://images.videolan.org/images/favicon-192.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "vimeo.com": {
+    "source": "https://f.vimeocdn.com/cms/images/apple-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "visualgo.net": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "vocalremover.org": {
+    "source": "https://vocalremover.org/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "w3school.com.cn": {
+    "source": "https://www.w3school.com.cn/i/logo/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "wall.alphacoders.com": {
+    "source": "https://wall.alphacoders.com/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "wallhere.com": {
+    "source": "https://s.wallhere.com/media/apple-touch-icon-180x180.png?v=230118",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "wallstreetcn.com": {
+    "source": "https://static.wscn.net/wscn/_static/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 200,
+    "date": "2026-12-20"
+  },
+  "wangchujiang.com": {
+    "source": "https://wangchujiang.com/reference/icons/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-20"
+  },
+  "wangdoc.com": {
+    "source": "https://wangdoc.com/javascript/assets/icons/android-icon-192x192.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20",
+    "catalogIcon": "https://wangdoc.com/favicon.ico"
+  },
+  "wantquotes.net": {
+    "source": "https://wantquotes.net/logo192.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 192,
+    "date": "2026-12-20"
+  },
+  "weather.com.cn": {
+    "source": "https://www.weather.com.cn/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 114,
+    "date": "2026-12-20"
+  },
+  "web.baimiaoapp.com": {
+    "source": "https://xlimage.uzero.cn/shinescan/res/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "web.dev": {
+    "source": "https://www.gstatic.com/devrel-devsite/prod/v44f2b410b630921124fa07b0778c464f7712d8f06e1bd27c873fa41e09eb5079/web/images/touchicon-180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "webgradients.com": {
+    "source": "https://webgradients.com/favicon.ico?favicon.0ac8330f.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20",
+    "catalogIcon": "https://webgradients.com/favicons/favicon-32x32.png"
+  },
+  "webkul.github.io": {
+    "source": "https://webkul.github.io/vivid/assets/res/vivid-favicon-57x57.png?1.0.1",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 57,
+    "date": "2026-12-20"
+  },
+  "weekly.75team.com": {
+    "miss": "page UND_ERR_CONNECT_TIMEOUT; no image (origin unreachable, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "weibo.com": {
+    "source": "https://weibo.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "https://weibo.com/favicon.ico"
+  },
+  "wenshushu.cn": {
+    "miss": "icons too small (largest 24px)",
+    "date": "2026-12-20"
+  },
+  "weread.qq.com": {
+    "source": "https://rescdn.qqmail.com/node/wr/wrpage/style/images/independent/appleTouchIcon/apple-touch-icon-152x152.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 152,
+    "date": "2026-12-20"
+  },
+  "wetransfer.com": {
+    "source": "https://wetransfer.com/apple-touch-icon-180x180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "wglh.com": {
+    "source": "https://wglh.com/static/img/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "whizi.io": {
+    "source": "https://whizi.io/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "window-swap.com": {
+    "source": "https://www.window-swap.com/assets/images/windowswaplogo.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 225,
+    "date": "2026-12-20"
+  },
+  "windows93.net": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "wolframalpha.com": {
+    "source": "https://www.wolframalpha.com/_next/static/images/favicon_b48d893b991ff67016124a4d51822e63.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 64,
+    "date": "2026-12-20"
+  },
+  "world68.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.world68.com/favicon.ico"
+  },
+  "xiachufang.com": {
+    "source": "https://s.chuimg.com/pic/mobile/114x114.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 114,
+    "date": "2026-12-20",
+    "catalogIcon": "http://www.xiachufang.com/favicon.ico"
+  },
+  "xiaobaipan.com": {
+    "source": "https://www.xiaobaipan.com/static/assets/ico/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.xiaobaipan.com/favicon.ico"
+  },
+  "xiaolincoding.com": {
+    "source": "https://cdn.xiaolincoding.com/icon.webp",
+    "kind": "link-icon",
+    "format": "webp",
+    "size": 200,
+    "date": "2026-12-20"
+  },
+  "xiaoso.net": {
+    "source": "https://www.xiaoso.net/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.xiaoso.net/favicon.ico"
+  },
+  "xiaoyuzhoufm.com": {
+    "source": "https://www.xiaoyuzhoufm.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "xiezuocat.com": {
+    "source": "https://uranus-static.oss-accelerate.aliyuncs.com/xiezuocat/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "ximalaya.com": {
+    "source": "https://www.ximalaya.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "xinqiu.gitbooks.io": {
+    "miss": "page HTTP 401; no image (HTTP 401, HTTP 404)",
+    "date": "2026-12-20",
+    "catalogIcon": "https://xinqiu.gitbooks.io/linux-insides-cn/content/gitbook/images/favicon.ico"
+  },
+  "xueqiu.com": {
+    "source": "https://xueqiu.com/favicon.ico",
+    "kind": "catalog",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20",
+    "catalogIcon": "https://xueqiu.com/favicon.ico"
+  },
+  "xuetangx.com": {
+    "source": "https://proxt-cdn.xuetangx.com/fe-proxtassets/xuetangX/0329/logo.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "y.qq.com": {
+    "source": "https://y.qq.com/favicon.ico?max_age=2592000",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 32,
+    "date": "2026-12-20"
+  },
+  "yangshipin.cn": {
+    "source": "https://sapi.yangshipin.cn/assets/2022/pcicon/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "yesicon.app": {
+    "source": "https://yesicon.app/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "yicai.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20"
+  },
+  "yingyutu.com": {
+    "miss": "no image (HTTP 404, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "you.163.com": {
+    "source": "https://www.google.com/s2/favicons?domain=you.163.com&sz=128",
+    "kind": "service",
+    "format": "png",
+    "size": 114,
+    "date": "2026-12-20",
+    "catalogIcon": "http://you.163.com/favicon.ico"
+  },
+  "yougetsignal.com": {
+    "source": "https://www.yougetsignal.com/images/icons/favicon/favicon-dark.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 1024,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.yougetsignal.com/favicon.ico"
+  },
+  "youglish.com": {
+    "source": "https://youglish.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-20"
+  },
+  "youku.com": {
+    "source": "https://img.alicdn.com/imgextra/i2/O1CN01BeAcgL1ywY0G5nSn8_!!6000000006643-2-tps-195-195.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 195,
+    "date": "2026-12-20"
+  },
+  "youtube.com": {
+    "source": "https://www.youtube.com/s/desktop/3692d572/img/favicon_144x144.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 144,
+    "date": "2026-12-20"
+  },
+  "yuanbao.tencent.com": {
+    "source": "https://yuanbao.tencent.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "yuchengkai.cn": {
+    "miss": "page ECONNRESET; no image (origin unreachable, service HTTP 404)",
+    "date": "2026-12-20"
+  },
+  "yuque.com": {
+    "source": "https://www.yuque.com/favicon.ico",
+    "kind": "catalog",
+    "format": "png",
+    "size": 96,
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.yuque.com/favicon.ico"
+  },
+  "zaobao.com": {
+    "source": "https://www.zaobao.com.sg/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "zcool.com.cn": {
+    "source": "https://public-static.zcool.com.cn/git_z/z/site/favicon.ico",
+    "kind": "link-icon",
+    "format": "ico",
+    "size": 128,
+    "date": "2026-12-20"
+  },
+  "zdic.net": {
+    "source": "https://zdic.net/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 151,
+    "date": "2026-12-20"
+  },
+  "zh-hans.react.dev": {
+    "source": "https://zh-hans.react.dev/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "zh.d2l.ai": {
+    "source": "https://zh.d2l.ai/static/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-20"
+  },
+  "zh.javascript.info": {
+    "source": "https://zh.javascript.info/img/favicon/apple-touch-icon-precomposed.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 152,
+    "date": "2026-12-20"
+  },
+  "zh.wikihow.com": {
+    "source": "https://zh.wikihow.com/favicon.ico",
+    "kind": "catalog",
+    "format": "png",
+    "size": 228,
+    "date": "2026-12-20",
+    "catalogIcon": "https://zh.wikihow.com/favicon.ico"
+  },
+  "zh.wikipedia.org": {
+    "source": "https://zh.wikipedia.org/apple-touch-icon.png",
+    "kind": "origin-touch-icon",
+    "format": "png",
+    "size": 160,
+    "date": "2026-12-20"
+  },
+  "zhangxinxu.com": {
+    "miss": "icons too small (largest 16px)",
+    "date": "2026-12-20",
+    "catalogIcon": "https://www.zhangxinxu.com/favicon.ico"
+  },
+  "zhihu.com": {
+    "source": "https://static.zhihu.com/heifetz/assets/apple-touch-icon-152.81060cab.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 152,
+    "date": "2026-12-20",
+    "catalogIcon": "https://uploads.moulem.com/id0siteimg/z204.png"
+  },
+  "zty.pe": {
+    "source": "https://zty.pe/media/favicon.png",
+    "kind": "catalog",
+    "format": "png",
+    "size": 64,
+    "date": "2026-12-20",
+    "catalogIcon": "https://zty.pe/media/favicon.png"
+  }
+}
