@@ -7,8 +7,11 @@ export const categoryOptions: readonly string[] = [
   ...topCategories.map((category) => category.title),
   "不确定",
 ];
-// Titles that older pages may still send.
-const renamedCategories = new Map([["影视", "影音娱乐"]]);
+// Titles that pages built before the taxonomy may still send.
+const renamedCategories = new Map([
+  ["学习", "知识"],
+  ["影视", "娱乐"],
+]);
 
 export type Submission = {
   url: string;

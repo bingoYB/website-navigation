@@ -28,227 +28,22 @@
   },
   "categories": [
     {
-      "id": "ai",
-      "title": "AI 工具",
-      "description": "AI 工具导航收录 AI 对话、绘图、写作翻译、编程辅助、音视频生成和搜索研究工具，以及大模型官网与 API 接入平台，按用途分为七组。翻译外文资料可用 DeepL。",
-      "groups": [
-        {
-          "slug": "chat",
-          "title": "对话助手",
-          "description": "通用 AI 对话和多模型聊天工作台，可以在同一个对话里切换或对比不同模型的回答。",
-          "sites": ["https://whizi.io/"]
-        },
-        {
-          "slug": "image",
-          "title": "图像生成",
-          "description": "根据文字描述生成、修改和放大图片的 AI 绘图工具。",
-          "sites": []
-        },
-        {
-          "slug": "writing",
-          "title": "写作办公",
-          "description": "AI 翻译、写作润色和办公文档助手。",
-          "sites": ["https://www.deepl.com/translator"]
-        },
-        {
-          "slug": "coding",
-          "title": "编程助手",
-          "description": "AI 代码补全、代码解释和编程问答工具。",
-          "sites": []
-        },
-        {
-          "slug": "media",
-          "title": "音视频",
-          "description": "用 AI 生成视频、配音、音乐和字幕的工具。",
-          "sites": []
-        },
-        {
-          "slug": "search",
-          "title": "搜索研究",
-          "description": "直接回答问题并列出来源的 AI 搜索和研究工具。",
-          "sites": []
-        },
-        {
-          "slug": "platform",
-          "title": "模型与平台",
-          "description": "大模型官网、API 接入和多模型聚合平台。",
-          "sites": ["https://moerouter.com/"]
-        }
-      ]
-    },
-    {
-      "id": "dev",
-      "title": "开发",
-      "description": "开发导航收录技术社区、前端资料、编程教程、算法题库和在线开发工具。查浏览器兼容性可用 Can I use，刷算法题可用力扣，格式化 JSON 可用程序员工具箱 Tool.lu，生成代码图片可用 Carbon。",
-      "groups": [
-        {
-          "slug": "community",
-          "title": "社区资讯",
-          "description": "开发者问答社区和技术文章平台。",
-          "sites": [
-            "https://segmentfault.com/",
-            "https://juejin.im/timeline",
-            "https://www.ibm.com/developerworks/cn/"
-          ]
-        },
-        {
-          "slug": "frontend",
-          "title": "前端",
-          "description": "前端博客、代码规范、CSS 片段、浏览器兼容性查询和前端网址导航。",
-          "sites": [
-            "https://caniuse.com/#home",
-            "https://www.zhangxinxu.com/",
-            "http://www.daqianduan.com/",
-            "https://standardjs.com/rules-zhcn.html#javascript-standard-style",
-            "https://www.30secondsofcode.org/",
-            "http://caibaojian.com/30-seconds-of-css/",
-            "http://f2ex.cn/",
-            "https://www.notion.so/0ba81e1707ae479b8c2b9ec79fe3a3ce",
-            "http://www.alloyteam.com/nav/"
-          ]
-        },
-        {
-          "slug": "backend",
-          "title": "后端与云",
-          "description": "云数据库与后端服务，以及 Linux 系统入门和内核资料。",
-          "sites": [
-            "https://supabase.com/",
-            "http://linux.vbird.org/",
-            "https://xinqiu.gitbooks.io/linux-insides-cn/content/"
-          ]
-        },
-        {
-          "slug": "docs",
-          "title": "文档教程",
-          "description": "JavaScript、ES6、C 语言等编程教程，中文文档合集和免费编程课程。",
-          "sites": [
-            "https://wangdoc.com/javascript/",
-            "http://es6.ruanyifeng.com/",
-            "http://www.febeacon.com/",
-            "https://www.yuque.com/airing/canvas/readme",
-            "https://learn.freecodecamp.org/",
-            "http://beej.us/guide/bgc/html/index-wide.html"
-          ]
-        },
-        {
-          "slug": "opensource",
-          "title": "开源代码",
-          "description": "值得收藏的 GitHub 开源仓库和最佳实践清单。",
-          "sites": [
-            "https://github.com/ryanmcdermott/clean-code-javascript",
-            "https://github.com/goldbergyoni/nodebestpractices"
-          ]
-        },
-        {
-          "slug": "interview",
-          "title": "算法面试",
-          "description": "算法题库、编程竞赛知识和面试题整理。",
-          "sites": [
-            "https://leetcode-cn.com/",
-            "https://www.codewars.com/dashboard",
-            "https://oi-wiki.org/",
-            "https://github.com/trekhleb/javascript-algorithms/blob/master/README.zh-CN.md",
-            "https://github.com/sudheerj/javascript-interview-questions#table-of-contents",
-            "https://yuchengkai.cn/"
-          ]
-        },
-        {
-          "slug": "devtools",
-          "title": "开发工具",
-          "description": "在线代码编辑、格式转换、代码截图、徽标生成和端口检测等开发工具。",
-          "sites": [
-            "https://tool.lu/",
-            "https://www.toolfk.com/",
-            "https://codepen.io/pens/",
-            "https://carbon.now.sh/",
-            "https://www.npmtrends.com/",
-            "https://shields.io/category/build",
-            "https://skeletonreact.com/",
-            "https://www.zhangxinxu.com/sp/base64.html",
-            "http://coolaf.com/tool/port",
-            "https://www.yougetsignal.com/tools/open-ports/"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "design",
-      "title": "设计",
-      "description": "设计导航收录设计网站导航、图标、配色、图库素材和在线设计工具。找图标可用 iconfont 和 Flaticon，挑中国传统色可查中国色手册，免费可商用的图片可以在 Pexels 下载。",
-      "groups": [
-        {
-          "slug": "inspiration",
-          "title": "灵感导航",
-          "description": "设计网站导航和设计师学习社区，适合找灵感、看教程。",
-          "sites": [
-            "https://hao.uisdc.com/",
-            "http://hao.shejidaren.com/",
-            "https://idesign.qq.com/#!index/feed",
-            "https://www.uisdc.com/"
-          ]
-        },
-        {
-          "slug": "icons",
-          "title": "图标插画",
-          "description": "矢量图标库、SVG 图标和 iOS 应用图标合集。",
-          "sites": [
-            "https://www.iconfont.cn/",
-            "https://www.flaticon.com/",
-            "https://thenounproject.com/",
-            "https://iconscout.com/unicons",
-            "https://iconsvg.xyz/",
-            "https://webkul.github.io/vivid/",
-            "https://www.iosicongallery.com/"
-          ]
-        },
-        {
-          "slug": "color",
-          "title": "配色",
-          "description": "配色方案、渐变色生成和中国传统色彩手册。",
-          "sites": [
-            "https://colors.ichuantong.cn/",
-            "http://color.uisdc.com/",
-            "https://flatuicolors.com/",
-            "https://webgradients.com/",
-            "https://jwenjian.github.io/gradex/",
-            "https://coolbackgrounds.io/",
-            "http://www.peise.net/"
-          ]
-        },
-        {
-          "slug": "fonts",
-          "title": "字体",
-          "description": "免费可商用字体下载和字体识别工具。",
-          "sites": []
-        },
-        {
-          "slug": "assets",
-          "title": "图库素材",
-          "description": "免费图片、高清壁纸和 Lottie 动画素材。",
-          "sites": [
-            "https://www.pexels.com/",
-            "https://lottiefiles.com/featured",
-            "https://wallhere.com/",
-            "https://wall.alphacoders.com/?lang=Chinese"
-          ]
-        },
-        {
-          "slug": "design-tools",
-          "title": "设计工具",
-          "description": "在线 Logo 制作、新拟态样式生成和物体尺寸参考。",
-          "sites": [
-            "http://www.uugai.com/",
-            "https://neumorphism.io/#55b9f3",
-            "https://www.dimensions.com/"
-          ]
-        }
-      ]
-    },
-    {
       "id": "tools",
       "title": "工具",
-      "description": "工具导航收录文档转换、图片处理、网盘传输、常用软件，以及网络检测和隐私保护工具。提取论文公式可用 Doc2X，编辑 PSD 可用 Photopea，抠图去背景可用 remove.bg，传大文件可用文叔叔。",
+      "description": "工具导航收录帮你把一件具体的事做完的在线工具：AI 助手、办公协作、文档转换、图片和音视频处理、文字识别、网盘传输、网络与隐私、常用软件和网址导航。翻译外文资料可用 DeepL，提取论文公式可用 Doc2X，编辑 PSD 可用 Photopea，传大文件可用文叔叔。",
       "groups": [
+        {
+          "slug": "ai",
+          "title": "AI 助手",
+          "description": "AI 对话、写作、翻译和搜索助手。",
+          "sites": ["https://whizi.io/", "https://www.deepl.com/translator"]
+        },
+        {
+          "slug": "office",
+          "title": "办公协作",
+          "description": "在线文档、表单、简历和团队协作工具。",
+          "sites": ["https://cv.devtool.tech/app"]
+        },
         {
           "slug": "convert",
           "title": "文档转换",
@@ -302,24 +97,6 @@
           ]
         },
         {
-          "slug": "software",
-          "title": "软件插件",
-          "description": "免费软件、浏览器扩展、用户脚本和系统镜像下载。",
-          "sites": [
-            "https://www.appinn.com/",
-            "https://greasyfork.org/zh-CN",
-            "http://www.cnplugins.com/",
-            "https://www.fosshub.com/",
-            "https://msdn.itellyou.cn/"
-          ]
-        },
-        {
-          "slug": "office",
-          "title": "效率办公",
-          "description": "在线简历、表单和日常办公效率工具。",
-          "sites": ["https://cv.devtool.tech/app"]
-        },
-        {
           "slug": "network",
           "title": "网络与隐私",
           "description": "查看网络出口 IP、检测 IPv4/IPv6 连通性和 DNS 的网络检测工具，以及临时邮箱、临时手机号接码和不追踪的搜索引擎，注册陌生网站时少留个人信息。",
@@ -330,6 +107,18 @@
             "https://www.suiyongsuiqi.com/zh/",
             "https://www.clearcode.cn/",
             "https://mijisou.com/"
+          ]
+        },
+        {
+          "slug": "software",
+          "title": "软件插件",
+          "description": "免费软件、浏览器扩展、用户脚本和系统镜像下载。",
+          "sites": [
+            "https://www.appinn.com/",
+            "https://greasyfork.org/zh-CN",
+            "http://www.cnplugins.com/",
+            "https://www.fosshub.com/",
+            "https://msdn.itellyou.cn/"
           ]
         },
         {
@@ -348,9 +137,189 @@
       ]
     },
     {
+      "id": "dev",
+      "title": "开发",
+      "description": "开发导航收录写代码、建站和运维用得到的网站：技术社区、前端、后端与云、AI 开发、文档教程、开源项目、算法面试和开发工具。查浏览器兼容性可用 Can I use，刷算法题可用力扣，格式化 JSON 可用程序员工具箱 Tool.lu，生成代码图片可用 Carbon。",
+      "groups": [
+        {
+          "slug": "community",
+          "title": "社区",
+          "description": "开发者问答社区和技术文章平台。",
+          "sites": [
+            "https://segmentfault.com/",
+            "https://juejin.im/timeline",
+            "https://www.ibm.com/developerworks/cn/"
+          ]
+        },
+        {
+          "slug": "frontend",
+          "title": "前端",
+          "description": "前端博客、代码规范、CSS 片段、浏览器兼容性查询和前端网址导航。",
+          "sites": [
+            "https://caniuse.com/#home",
+            "https://www.zhangxinxu.com/",
+            "http://www.daqianduan.com/",
+            "https://standardjs.com/rules-zhcn.html#javascript-standard-style",
+            "https://www.30secondsofcode.org/",
+            "http://caibaojian.com/30-seconds-of-css/",
+            "http://f2ex.cn/",
+            "https://www.notion.so/0ba81e1707ae479b8c2b9ec79fe3a3ce",
+            "http://www.alloyteam.com/nav/"
+          ]
+        },
+        {
+          "slug": "backend",
+          "title": "后端与云",
+          "description": "云数据库与后端服务，以及 Linux 系统入门和内核资料。",
+          "sites": [
+            "https://supabase.com/",
+            "http://linux.vbird.org/",
+            "https://xinqiu.gitbooks.io/linux-insides-cn/content/"
+          ]
+        },
+        {
+          "slug": "ai",
+          "title": "AI 开发",
+          "description": "AI 编程助手、大模型平台和 API 接入服务。",
+          "sites": ["https://moerouter.com/"]
+        },
+        {
+          "slug": "docs",
+          "title": "文档教程",
+          "description": "JavaScript、ES6、C 语言等编程教程，中文文档合集和免费编程课程。",
+          "sites": [
+            "https://wangdoc.com/javascript/",
+            "http://es6.ruanyifeng.com/",
+            "http://www.febeacon.com/",
+            "https://www.yuque.com/airing/canvas/readme",
+            "https://learn.freecodecamp.org/",
+            "http://beej.us/guide/bgc/html/index-wide.html"
+          ]
+        },
+        {
+          "slug": "opensource",
+          "title": "开源项目",
+          "description": "值得收藏的 GitHub 开源仓库和最佳实践清单。",
+          "sites": [
+            "https://github.com/ryanmcdermott/clean-code-javascript",
+            "https://github.com/goldbergyoni/nodebestpractices"
+          ]
+        },
+        {
+          "slug": "interview",
+          "title": "算法面试",
+          "description": "算法题库、编程竞赛知识和面试题整理。",
+          "sites": [
+            "https://leetcode-cn.com/",
+            "https://www.codewars.com/dashboard",
+            "https://oi-wiki.org/",
+            "https://github.com/trekhleb/javascript-algorithms/blob/master/README.zh-CN.md",
+            "https://github.com/sudheerj/javascript-interview-questions#table-of-contents",
+            "https://yuchengkai.cn/"
+          ]
+        },
+        {
+          "slug": "devtools",
+          "title": "开发工具",
+          "description": "在线代码编辑、格式转换、代码截图、徽标生成和端口检测等开发工具。",
+          "sites": [
+            "https://tool.lu/",
+            "https://www.toolfk.com/",
+            "https://codepen.io/pens/",
+            "https://carbon.now.sh/",
+            "https://www.npmtrends.com/",
+            "https://shields.io/category/build",
+            "https://skeletonreact.com/",
+            "https://www.zhangxinxu.com/sp/base64.html",
+            "http://coolaf.com/tool/port",
+            "https://www.yougetsignal.com/tools/open-ports/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "design",
+      "title": "设计",
+      "description": "设计导航收录做视觉和创意用得到的网站：灵感参考、图标插画、字体、配色、图库素材和在线设计工具。找图标可用 iconfont 和 Flaticon，挑中国传统色可查中国色手册，免费可商用的图片可以在 Pexels 下载。",
+      "groups": [
+        {
+          "slug": "inspiration",
+          "title": "灵感参考",
+          "description": "设计网站导航和设计师学习社区，适合找灵感、看教程。",
+          "sites": [
+            "https://hao.uisdc.com/",
+            "http://hao.shejidaren.com/",
+            "https://idesign.qq.com/#!index/feed",
+            "https://www.uisdc.com/"
+          ]
+        },
+        {
+          "slug": "icons",
+          "title": "图标插画",
+          "description": "矢量图标库、SVG 图标和 iOS 应用图标合集。",
+          "sites": [
+            "https://www.iconfont.cn/",
+            "https://www.flaticon.com/",
+            "https://thenounproject.com/",
+            "https://iconscout.com/unicons",
+            "https://iconsvg.xyz/",
+            "https://webkul.github.io/vivid/",
+            "https://www.iosicongallery.com/"
+          ]
+        },
+        {
+          "slug": "fonts",
+          "title": "字体",
+          "description": "免费可商用字体下载和字体识别工具。",
+          "sites": []
+        },
+        {
+          "slug": "color",
+          "title": "配色",
+          "description": "配色方案、渐变色生成和中国传统色彩手册。",
+          "sites": [
+            "https://colors.ichuantong.cn/",
+            "http://color.uisdc.com/",
+            "https://flatuicolors.com/",
+            "https://webgradients.com/",
+            "https://jwenjian.github.io/gradex/",
+            "https://coolbackgrounds.io/",
+            "http://www.peise.net/"
+          ]
+        },
+        {
+          "slug": "assets",
+          "title": "图库素材",
+          "description": "免费图片、高清壁纸和 Lottie 动画素材。",
+          "sites": [
+            "https://www.pexels.com/",
+            "https://lottiefiles.com/featured",
+            "https://wallhere.com/",
+            "https://wall.alphacoders.com/?lang=Chinese"
+          ]
+        },
+        {
+          "slug": "ai",
+          "title": "AI 创作",
+          "description": "用 AI 生成图像、视频和音乐的创作工具。",
+          "sites": []
+        },
+        {
+          "slug": "design-tools",
+          "title": "设计工具",
+          "description": "在线 Logo 制作、新拟态样式生成和物体尺寸参考。",
+          "sites": [
+            "http://www.uugai.com/",
+            "https://neumorphism.io/#55b9f3",
+            "https://www.dimensions.com/"
+          ]
+        }
+      ]
+    },
+    {
       "id": "study",
-      "title": "学习",
-      "description": "学习导航收录大学课程、电子书、数学科学、科普百科和打字练习网站。找古籍善本可用书格，直观地学数学可用数学乐，练英文打字和双拼可用 TypingClub 和双拼练习。",
+      "title": "知识",
+      "description": "知识导航收录系统地学会或查明一件事用得到的网站：大学课程、电子书和古籍、外语、数学科学、百科科普和打字练习。找古籍善本可用书格，直观地学数学可用数学乐，练英文打字和双拼可用 TypingClub 和双拼练习。",
       "groups": [
         {
           "slug": "courses",
@@ -387,7 +356,7 @@
         },
         {
           "slug": "knowledge",
-          "title": "科普百科",
+          "title": "百科科普",
           "description": "历史知识图谱、科普纪录片和人工智能入门知识库。",
           "sites": [
             "https://www.allhistory.com/",
@@ -411,7 +380,7 @@
     {
       "id": "news",
       "title": "资讯",
-      "description": "资讯导航收录热榜聚合、科技互联网和财经新闻。一页看全网热点可用今日热榜，三分钟读完科技新闻可用 Readhub，看财经快讯和股票讨论可用财联社和雪球。",
+      "description": "资讯导航收录了解正在发生什么的网站：热榜聚合、综合新闻、科技互联网、财经、社区论坛和博客周刊。一页看全网热点可用今日热榜，三分钟读完科技新闻可用 Readhub，看财经快讯和股票讨论可用财联社和雪球。",
       "groups": [
         {
           "slug": "trending",
@@ -423,6 +392,12 @@
             "https://weibo.com/u/3816118370/home?topnav=1&wvr=6",
             "https://index.baidu.com/v2/index.html#/"
           ]
+        },
+        {
+          "slug": "general",
+          "title": "综合新闻",
+          "description": "综合新闻门户和时事报道。",
+          "sites": []
         },
         {
           "slug": "tech",
@@ -449,17 +424,23 @@
           ]
         },
         {
-          "slug": "general",
-          "title": "综合新闻",
-          "description": "综合新闻门户和时事报道。",
+          "slug": "community",
+          "title": "社区论坛",
+          "description": "综合讨论社区和兴趣论坛。",
           "sites": []
+        },
+        {
+          "slug": "blogs",
+          "title": "博客周刊",
+          "description": "独立博客、播客和周刊的目录与推荐。",
+          "sites": ["https://typlog.com/podlist/"]
         }
       ]
     },
     {
       "id": "life",
       "title": "生活",
-      "description": "生活导航收录购物优惠、日常服务、健康科普和有趣的小网站。买东西前查优惠可用什么值得买，找菜谱可用下厨房，查包裹可用快递100。",
+      "description": "生活导航收录过日子要办的事用得到的网站：购物优惠、出行、健康，以及菜谱、快递查询等日常服务。买东西前查优惠可用什么值得买，找菜谱可用下厨房，查包裹可用快递100。",
       "groups": [
         {
           "slug": "shopping",
@@ -469,18 +450,6 @@
             "https://www.smzdm.com/",
             "https://2.taobao.com/",
             "http://you.163.com/"
-          ]
-        },
-        {
-          "slug": "services",
-          "title": "生活服务",
-          "description": "菜谱、快递查询、生活百科和演出选座等日常服务。",
-          "sites": [
-            "http://www.xiachufang.com/",
-            "https://www.kuaidi100.com/",
-            "https://zh.wikihow.com/",
-            "https://stagepeek.live/zh-CN/",
-            "https://jingxuan-fuye.pages.dev/tools/sidehustle-check/"
           ]
         },
         {
@@ -500,26 +469,28 @@
           ]
         },
         {
-          "slug": "fun",
-          "title": "有趣",
-          "description": "打发时间的创意小网站：AI 你画我猜、写信给未来的自己、生成诺基亚短信图。",
+          "slug": "services",
+          "title": "生活服务",
+          "description": "菜谱、快递查询、生活百科和演出选座等日常服务。",
           "sites": [
-            "https://quickdraw.withgoogle.com/#",
-            "https://www.hi2future.com/",
-            "https://zzkia.noddl.me/"
+            "http://www.xiachufang.com/",
+            "https://www.kuaidi100.com/",
+            "https://zh.wikihow.com/",
+            "https://stagepeek.live/zh-CN/",
+            "https://jingxuan-fuye.pages.dev/tools/sidehustle-check/"
           ]
         }
       ]
     },
     {
       "id": "films",
-      "title": "影音娱乐",
-      "description": "影音娱乐导航按综合视频、动漫、海外剧集、资源下载、音乐和游戏整理入口。看视频和番剧可以从 B站开始，找观影片单可查看 MVCAT，安静听歌可用铜钟音乐。",
+      "title": "娱乐",
+      "description": "娱乐导航收录消遣放松的网站：影视、动漫、音乐、网页小游戏和有趣的小网站。看视频和番剧可以从 B站开始，找观影片单可查看 MVCAT，安静听歌可用铜钟音乐。",
       "groups": [
         {
           "slug": "video",
-          "title": "综合视频",
-          "description": "综合视频平台、在线影视站和电影推荐。",
+          "title": "影视",
+          "description": "视频平台、影视资源站、海外剧集字幕组和电影推荐。",
           "sites": [
             "https://www.bilibili.com/",
             "http://www.acfun.cn/",
@@ -528,7 +499,12 @@
             "https://www.btnull.org/",
             "https://www.007ts.me/",
             "http://www.yizidy.com/index.html",
-            "http://www.administrator5.com/"
+            "http://www.administrator5.com/",
+            "https://www.icezmz.com/",
+            "http://sskzmz.com/",
+            "https://www.hanfan.cc/hanju/",
+            "https://www.dytt8.net/",
+            "https://gaoqing.fm/"
           ]
         },
         {
@@ -547,29 +523,12 @@
           ]
         },
         {
-          "slug": "overseas",
-          "title": "海外剧集",
-          "description": "英美剧、韩剧的字幕组和资源站。",
-          "sites": [
-            "https://www.icezmz.com/",
-            "http://sskzmz.com/",
-            "https://www.hanfan.cc/hanju/"
-          ]
-        },
-        {
-          "slug": "download",
-          "title": "资源下载",
-          "description": "高清电影资源和磁力下载。",
-          "sites": ["https://www.dytt8.net/", "https://gaoqing.fm/"]
-        },
-        {
           "slug": "music",
           "title": "音乐",
-          "description": "在线听歌、广播剧、播客目录和古典音乐入门。",
+          "description": "在线听歌、广播剧和古典音乐入门。",
           "sites": [
             "https://tonzhon.com/",
             "https://www.missevan.com/",
-            "https://typlog.com/podlist/",
             "https://mp.weixin.qq.com/s?__biz=MjM5NjAxOTU4MA==&mid=3009206495&idx=1&sn=baff9e3b99ac1dba95cdb5ff324e0370&chksm=9047d4cca7305dda34408955807ed666c4bcc3552d9122063e045b25d59e813c961dc64e7f56&mpshare=1&scene=21#wechat_redirect"
           ]
         },
@@ -578,6 +537,16 @@
           "title": "游戏",
           "description": "免费网页小游戏，打开浏览器就能玩。",
           "sites": ["https://antgames.ai/zh/"]
+        },
+        {
+          "slug": "fun",
+          "title": "有趣",
+          "description": "打发时间的创意小网站：AI 你画我猜、写信给未来的自己、生成诺基亚短信图。",
+          "sites": [
+            "https://quickdraw.withgoogle.com/#",
+            "https://www.hi2future.com/",
+            "https://zzkia.noddl.me/"
+          ]
         }
       ]
     }

@@ -50,7 +50,7 @@ const tree: Category[] = [
   },
   {
     id: "study",
-    title: "学习",
+    title: "知识",
     sub: [
       {
         title: "文档",
@@ -210,11 +210,11 @@ test("groups follow category order with 未分类 last", () => {
   const groups = groupFavorites(list, [
     { id: "tools", title: "工具" },
     { id: "life", title: "生活" },
-    { id: "study", title: "学习" },
+    { id: "study", title: "知识" },
   ]);
   expect(groups.map((g) => [g.id, g.title, g.items.map((f) => f.name).join("")])).toEqual([
     ["tools", "工具", "C"],
-    ["study", "学习", "AE"],
+    ["study", "知识", "AE"],
     [null, "未分类", "BD"],
   ]);
   expect(groupFavorites([], [{ id: "tools", title: "工具" }])).toEqual([]);

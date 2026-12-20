@@ -3,6 +3,7 @@ import {
   categoryToHamhome,
   hamhomeCategoryFor,
   hamhomePath,
+  hamhomeSubcategories,
   hamhomeToCategory,
   legacyAnchors,
   topCategories,
@@ -18,8 +19,8 @@ test("top-level categories match the migration source", () => {
   expect(topCategories.map(({ id, title }) => ({ id, title }))).toEqual(
     taxonomy.categories.map(({ id, title }) => ({ id, title })),
   );
-  // Published category URLs must survive the taxonomy.
-  expect(ids).toEqual(expect.arrayContaining(["study", "life", "films", "tools"]));
+  // The seven top-level categories are fixed, in sidebar order.
+  expect(ids).toEqual(["tools", "dev", "design", "study", "news", "life", "films"]);
 });
 
 test("group vocabulary has unique slugs and descriptions", () => {
@@ -60,17 +61,34 @@ test("every category exports to an existing preset name", () => {
   expect(hamhomeCategoryFor("news", "general", "finance")).toBe("资讯与阅读");
   expect(hamhomeCategoryFor("life", "keywords", "shopping")).toBe("购物消费");
   expect(hamhomeCategoryFor("life", "keywords")).toBe("健康生活");
+  expect(hamhomeCategoryFor("films", "keywords", "fun")).toBe("娱乐休闲");
+  expect(hamhomeCategoryFor("tools", "keywords", "ai")).toBe("AI 人工智能");
+});
+
+test("preset sub-categories point at categories and sit under preset names", () => {
+  for (const preset of presets)
+    for (const [parent, children] of Object.entries(hamhomeSubcategories[preset] ?? {})) {
+      expect(hamhomeToCategory[preset]).toHaveProperty([parent]);
+      for (const id of Object.values(children)) expect(ids).toContain(id);
+    }
 });
 
 test("HamHome paths resolve by name from the root", () => {
   expect(categoryForHamhome("技术开发")).toBe("dev");
-  expect(categoryForHamhome(["AI人工智能"])).toBe("ai");
-  expect(categoryForHamhome(["ＡＩ 人工智能", "绘图"])).toBe("ai");
+  expect(categoryForHamhome(["AI人工智能"])).toBe("tools");
+  expect(categoryForHamhome(["ＡＩ 人工智能", "绘图"])).toBe("tools");
   expect(categoryForHamhome(["产品与设计", "前端"])).toBe("design");
   // A custom root falls through to the preset below it.
   expect(categoryForHamhome(["我的书签", "财经金融"])).toBe("news");
+  // Two sub-categories of the 「通用」 preset go to another category.
+  expect(categoryForHamhome(["工作与效率"])).toBe("tools");
+  expect(categoryForHamhome(["工作与效率", "设计资源", "图标"])).toBe("design");
+  expect(categoryForHamhome(["生活与兴趣", "娱乐"])).toBe("films");
+  expect(categoryForHamhome(["生活与兴趣", "美食"])).toBe("life");
+  expect(categoryForHamhome(["我的书签", "生活与兴趣", "娱乐"])).toBe("films");
   // Our own titles are understood too.
-  expect(categoryForHamhome("影音娱乐")).toBe("films");
+  expect(categoryForHamhome("娱乐")).toBe("films");
+  expect(categoryForHamhome("知识")).toBe("study");
   expect(categoryForHamhome(["随便看看"])).toBeUndefined();
 
   const tree = [
@@ -92,6 +110,9 @@ test("old index anchors point at groups that exist in the new catalog", () => {
     Array.from({ length: count }, (_, i) => tab + "-" + i),
   );
   expect(Object.keys(legacyAnchors).sort()).toEqual(keys.sort());
+  // 有趣 left 生活 for 娱乐; 国外 and 下载 joined 影视.
+  expect(legacyAnchors["life-4"]).toEqual({ tab: "films", anchor: "fun" });
+  expect(legacyAnchors["films-2"]).toEqual({ tab: "films", anchor: "video" });
   for (const { tab, anchor } of Object.values(legacyAnchors)) {
     const category = taxonomy.categories.find((c) => c.id === tab);
     expect(category).toBeDefined();

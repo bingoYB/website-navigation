@@ -17,30 +17,101 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'often' and slug = 'general') g;
 
--- AI 工具
-insert into public.categories (id, title, icon, description, listed, sort) values ('ai', 'AI 工具', null, 'AI 工具导航收录 AI 对话、绘图、写作翻译、编程辅助、音视频生成和搜索研究工具，以及大模型官网与 API 接入平台，按用途分为七组。翻译外文资料可用 DeepL。', true, 1);
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('ai', 'chat', '对话助手', null, '通用 AI 对话和多模型聊天工作台，可以在同一个对话里切换或对比不同模型的回答。', 0);
+-- 工具
+insert into public.categories (id, title, icon, description, listed, sort) values ('tools', '工具', 'icon-tool', '工具导航收录帮你把一件具体的事做完的在线工具：AI 助手、办公协作、文档转换、图片和音视频处理、文字识别、网盘传输、网络与隐私、常用软件和网址导航。翻译外文资料可用 DeepL，提取论文公式可用 Doc2X，编辑 PSD 可用 Photopea，传大文件可用文叔叔。', true, 1);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'ai', 'AI 助手', null, 'AI 对话、写作、翻译和搜索助手。', 0);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('Whizi', 'https://whizi.io/', '订阅制多模型 AI 工作台，支持在同一对话中切换 GPT、Claude、Gemini 等模型，也可并排比较回复。', null, null, false, 0)
+  ('Whizi', 'https://whizi.io/', '订阅制多模型 AI 工作台，支持在同一对话中切换 GPT、Claude、Gemini 等模型，也可并排比较回复。', null, null, false, 0),
+  ('Deepl翻译器', 'https://www.deepl.com/translator', '据称比谷歌翻译更精确的翻译器', null, null, false, 1)
 ) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'ai' and slug = 'chat') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('ai', 'writing', '写作办公', null, 'AI 翻译、写作润色和办公文档助手。', 2);
+cross join (select id from public.site_groups where category_id = 'tools' and slug = 'ai') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'office', '办公协作', null, '在线文档、表单、简历和团队协作工具。', 1);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('Deepl翻译器', 'https://www.deepl.com/translator', '据称比谷歌翻译更精确的翻译器', null, null, false, 0)
+  ('一纸简历', 'https://cv.devtool.tech/app', '在线免费简历', null, null, false, 0)
 ) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'ai' and slug = 'writing') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('ai', 'platform', '模型与平台', null, '大模型官网、API 接入和多模型聚合平台。', 6);
+cross join (select id from public.site_groups where category_id = 'tools' and slug = 'office') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'convert', '文档转换', null, 'PDF 与 Office 文档互转、各类文件格式转换，以及 PDF 公式和表格识别。', 2);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('MoeRouter', 'https://moerouter.com/', '使用一个 API Key 调用 Claude、GPT、Gemini 等模型，兼容 OpenAI 和 Anthropic 接口，按用量以人民币计费。', null, null, false, 0)
+  ('Doc2X', 'https://doc2x.noedgeai.com/', 'AI文档解析与翻译，将PDF、扫描件和图片转换为Word、Markdown、LaTeX，识别数学公式与表格。需账号，提供有限免费用量和付费升级，文件在云端处理。', null, null, false, 0),
+  ('PDF文件转换', 'https://smallpdf.com/', 'A Free Solution to all your PDF Problems', 'https://smallpdf.com/favicon.ico', null, false, 1),
+  ('Hipdf', 'https://www.hipdf.cn/', '一站式在线PDF解决方案', 'https://www.hipdf.cn/favicon.ico', null, false, 2),
+  ('在线文件格式转化', 'https://cloudconvert.com/', '在线文件格式转化', null, null, false, 3),
+  ('免费在线文件转换器', 'https://cn.office-converter.com/', '免费在线转换视频,在线音频转换,在线图形转换,在线文档转换和在线压缩格式.', 'https://cn.office-converter.com/images/favicon.ico', null, false, 4)
 ) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'ai' and slug = 'platform') g;
+cross join (select id from public.site_groups where category_id = 'tools' and slug = 'convert') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'image', '图片处理', null, '在线修图、抠图去背景、图片压缩、EXIF 查看和网页截图。', 3);
+insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
+select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
+  ('在线photoshop', 'https://www.photopea.com/', 'Open and edit PSD, XCF, Sketch (Photoshop, Gimp and Sketch) or any other image files. Inspect PSD and Sketch files. Convert Sketch to PSD. Apply photo effects and filters. A perfect alternative to Photoshop or Gimp.', 'https://www.photopea.com/promo/thumb256.png', null, false, 0),
+  ('图片背景消除', 'https://www.remove.bg/zh', '图片背景消除', null, null, false, 1),
+  ('图片压缩', 'https://tinyjpg.com/', '图片压缩', 'https://tinyjpg.com/favicon.ico', null, false, 2),
+  ('图虫EXIF查看器', 'https://exif.tuchong.com/', '无需下载安装任何软件，直接上传图片即可查看EXIF', 'https://exif.tuchong.com/favicon.ico', null, false, 3),
+  ('在线网页截屏', 'https://screendump.techulus.com/', '输入url，即可截取网页图片，支持各种屏幕尺寸的截屏', 'https://screendump.techulus.com/favicon.ico', null, false, 4)
+) as v(name, url, description, icon, tag, disabled, sort)
+cross join (select id from public.site_groups where category_id = 'tools' and slug = 'image') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'media', '音视频处理', null, '在线录屏、音视频剪辑和格式转换。', 4);
+insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
+select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
+  ('Apowersoft在线录屏', 'https://www.apowersoft.cn/free-online-screen-recorder', 'Apowersoft在线录屏 - 免费高清录屏工具，无水印，无需下载', 'https://cdn.aoscdn.com/img/online-screen-recorder/logo.png?de85', null, false, 0)
+) as v(name, url, description, icon, tag, disabled, sort)
+cross join (select id from public.site_groups where category_id = 'tools' and slug = 'media') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'text', '文本数据', null, '图片文字识别（OCR）、在线图表制作等文本和数据处理工具。', 5);
+insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
+select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
+  ('白描网页版', 'https://web.baimiaoapp.com/', '白描，像猫一样灵动的扫描识别神器。简洁高效的ocr文字识别应用与文件扫描软件，拍照取字高效确度，高清晰的文件扫描，可生成PDF，包含iOS版，安卓版，小程序版，网页版。', null, null, false, 0),
+  ('在线图表编辑', 'https://d.qianzhan.com/xdata/xchart', '在线图表编辑_免费图表生成_HighCharts图表_前瞻数据库', null, null, false, 1)
+) as v(name, url, description, icon, tag, disabled, sort)
+cross join (select id from public.site_groups where category_id = 'tools' and slug = 'text') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'files', '网盘传输', null, '大文件传输和网盘资源搜索。', 6);
+insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
+select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
+  ('文叔叔 - 传文件，找文叔叔（大文件、永不限速）', 'https://www.wenshushu.cn/', '文叔叔，免费空间 40GB，一款永不限速的云存储产品。传文件、收文件、网盘，还支持历史记录等高级功能。', null, null, false, 0),
+  ('小不点搜索', 'https://www.xiaoso.net/', '专注于百度云网盘、微盘、文库、在线视频网站的资源嗅探和搜索', 'https://www.xiaoso.net/favicon.ico', null, false, 1),
+  ('来搜一下-网盘搜索', 'https://www.laisoyixia.com/', '网盘搜索引擎，资源问答平台', null, null, false, 2),
+  ('搜百度盘', 'http://www.sobaidupan.com/', '是基于百度云搜索，最大的百度云盘资源搜索中心', 'http://www.sobaidupan.com/favicon.ico', null, false, 3),
+  ('小白盘', 'https://www.xiaobaipan.com/', '小白盘百度网盘搜索', 'https://www.xiaobaipan.com/favicon.ico', null, false, 4),
+  ('大圣盘', 'https://www.dashengpan.com/', '网盘搜索，就用大圣盘 - 最好用的百度网盘搜索引擎', null, null, false, 5)
+) as v(name, url, description, icon, tag, disabled, sort)
+cross join (select id from public.site_groups where category_id = 'tools' and slug = 'files') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'network', '网络与隐私', null, '查看网络出口 IP、检测 IPv4/IPv6 连通性和 DNS 的网络检测工具，以及临时邮箱、临时手机号接码和不追踪的搜索引擎，注册陌生网站时少留个人信息。', 7);
+insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
+select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
+  ('Anagnoraxis 网络检测', 'https://net.anagnoraxis.com/', '查看网络出口，比较多次 HTTPS 采样结果，检测 IPv4 和 IPv6 连通性，也可单独查询 DNS。', null, null, false, 0),
+  ('临时邮箱', 'https://www.suiyongsuiqi.com/zh/mail/', '临时邮箱、免费临时邮箱、临时十分钟邮箱、隐私邮箱、24小时邮箱', null, null, false, 1),
+  ('临时邮箱chacuo', 'http://24mail.chacuo.net/', '临时邮箱、免费临时邮箱、临时十分钟邮箱、隐私邮箱、24小时邮箱', null, null, false, 2),
+  ('在线隐私保护工具', 'https://www.suiyongsuiqi.com/zh/', '5年经验老司机69伙伴的随用随弃，永久免费提供临时手机号接码。一次性手机短信验证码接收服务，使用虚拟号码保护个人隐私、免除信息打扰。', null, null, false, 3),
+  ('无敌云短信', 'https://www.clearcode.cn/', '一个在线接收短信验证码的网站', null, null, false, 4),
+  ('秘迹搜索', 'https://mijisou.com/', '这是一个 不追踪 你的搜索引擎', null, null, false, 5)
+) as v(name, url, description, icon, tag, disabled, sort)
+cross join (select id from public.site_groups where category_id = 'tools' and slug = 'network') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'software', '软件插件', null, '免费软件、浏览器扩展、用户脚本和系统镜像下载。', 8);
+insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
+select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
+  ('小众软件', 'https://www.appinn.com/', '分享免费、小巧、实用、有趣、绿色的软件', 'https://www.appinn.com/favicon.ico', null, false, 0),
+  ('油猴脚本', 'https://greasyfork.org/zh-CN', '这里是一个提供用户脚本的网站', 'https://greasyfork.org/assets/blacklogo16-bc64b9f7afdc9be4cbfa58bdd5fc2e5c098ad4bca3ad513a27b15602083fd5bc.png', null, false, 1),
+  ('Chrome插件', 'http://www.cnplugins.com/', '解决Chrome应用商店谷歌商店打不开的问题，无需翻墙直接下载Chrome插件', 'http://www.cnplugins.com/favicon.ico', null, false, 2),
+  ('FossHUB--Download Open Source and Free Software.', 'https://www.fosshub.com/', '下载开源与免费软件。No adware, no spyware, no bundles, no malware, fast downloads, free services and a single ad.', 'https://www.fosshub.com/favicon.ico', null, false, 3),
+  ('MSDN, 我告诉你', 'https://msdn.itellyou.cn/', 'MSDN, 我告诉你', null, null, false, 4)
+) as v(name, url, description, icon, tag, disabled, sort)
+cross join (select id from public.site_groups where category_id = 'tools' and slug = 'software') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'directory', '导航索引', null, '其他综合导航和分领域的网址大全。', 9);
+insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
+select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
+  ('果汁导航', 'http://guozhivip.com/', '果汁导航', 'http://guozhivip.com/favicon.ico', null, false, 0),
+  ('龙轩导航', 'http://ilxdh.com/', '龙轩导航提供最快捷的资源平台，让你迅速找到想要的资源，准确又方便快捷', 'http://ilxdh.com/favicon.ico', null, false, 1),
+  ('阿猫阿狗导航', 'https://dh.woshipm.com/', '产品经理导航|运营导航|设计师导航-阿猫阿狗导航', 'https://dh.woshipm.com/favicon.ico', null, false, 2),
+  ('1纳米学习网站导航', 'http://www.1nami.com/', '学习网站，学习网站导航，1纳米', 'http://www.1nami.com/favicon.ico', null, false, 3),
+  ('大数据导航', 'http://hao.199it.com/', '，以大数据产业为主，大数据工具为辅，给用户提供一个更加快速找到大数据相关的工具', 'http://hao.199it.com/favicon.ico', null, false, 4),
+  ('国外网站大全 - 世界各国网址大全,世界的,你我的!', 'http://www.world68.com/', '国外网站大全即世界各国网址大全，国外网站大全收录100多个国家知名网站，包括美国、中国(含香港台湾)、英国、法国、德国、日本、韩国、泰国、印度、俄罗斯、澳大利亚等。', 'http://www.world68.com/favicon.ico', null, false, 5)
+) as v(name, url, description, icon, tag, disabled, sort)
+cross join (select id from public.site_groups where category_id = 'tools' and slug = 'directory') g;
 
 -- 开发
-insert into public.categories (id, title, icon, description, listed, sort) values ('dev', '开发', null, '开发导航收录技术社区、前端资料、编程教程、算法题库和在线开发工具。查浏览器兼容性可用 Can I use，刷算法题可用力扣，格式化 JSON 可用程序员工具箱 Tool.lu，生成代码图片可用 Carbon。', true, 2);
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'community', '社区资讯', null, '开发者问答社区和技术文章平台。', 0);
+insert into public.categories (id, title, icon, description, listed, sort) values ('dev', '开发', null, '开发导航收录写代码、建站和运维用得到的网站：技术社区、前端、后端与云、AI 开发、文档教程、开源项目、算法面试和开发工具。查浏览器兼容性可用 Can I use，刷算法题可用力扣，格式化 JSON 可用程序员工具箱 Tool.lu，生成代码图片可用 Carbon。', true, 2);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'community', '社区', null, '开发者问答社区和技术文章平台。', 0);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('SegmentFault思否', 'https://segmentfault.com/', 'SegmentFault 思否 为开发者提供问答、学习与交流编程知识的平台，创造属于开发者的时代！', 'https://segmentfault.com/favicon.ico', null, false, 0),
@@ -70,7 +141,13 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('Linux内核揭秘', 'https://xinqiu.gitbooks.io/linux-insides-cn/content/', '一系列关于 Linux 内核和其内在机理的帖子。', 'https://xinqiu.gitbooks.io/linux-insides-cn/content/gitbook/images/favicon.ico', null, false, 2)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'dev' and slug = 'backend') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'docs', '文档教程', null, 'JavaScript、ES6、C 语言等编程教程，中文文档合集和免费编程课程。', 3);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'ai', 'AI 开发', null, 'AI 编程助手、大模型平台和 API 接入服务。', 3);
+insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
+select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
+  ('MoeRouter', 'https://moerouter.com/', '使用一个 API Key 调用 Claude、GPT、Gemini 等模型，兼容 OpenAI 和 Anthropic 接口，按用量以人民币计费。', null, null, false, 0)
+) as v(name, url, description, icon, tag, disabled, sort)
+cross join (select id from public.site_groups where category_id = 'dev' and slug = 'ai') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'docs', '文档教程', null, 'JavaScript、ES6、C 语言等编程教程，中文文档合集和免费编程课程。', 4);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('JavaScript 教程', 'https://wangdoc.com/javascript/', '本教程全面介绍 JavaScript 核心语法，从最简单的讲起，循序渐进、由浅入深，力求清晰易懂。所有章节都带有大量的代码实例，便于理解和模仿，可以用到实际项目中，即学即用。', 'https://wangdoc.com/favicon.ico', '教程', false, 0),
@@ -81,14 +158,14 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('c语言教程 英文', 'http://beej.us/guide/bgc/html/index-wide.html', 'c语言教程 英文', null, '教程', false, 5)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'dev' and slug = 'docs') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'opensource', '开源代码', null, '值得收藏的 GitHub 开源仓库和最佳实践清单。', 4);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'opensource', '开源项目', null, '值得收藏的 GitHub 开源仓库和最佳实践清单。', 5);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('干净代码', 'https://github.com/ryanmcdermott/clean-code-javascript', '干净代码clean-code-javascript。', null, '仓库', false, 0),
   ('node最佳实践', 'https://github.com/goldbergyoni/nodebestpractices', 'Node.js 最佳实践列表', null, '仓库', false, 1)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'dev' and slug = 'opensource') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'interview', '算法面试', null, '算法题库、编程竞赛知识和面试题整理。', 5);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'interview', '算法面试', null, '算法题库、编程竞赛知识和面试题整理。', 6);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('力扣 LeetCode', 'https://leetcode-cn.com/', '备战技术面试？力扣提供海量技术面试资源，帮助你高效提升编程技能，轻松拿下世界 IT 名企 Dream Offer。', 'https://leetcode-cn.com/favicon.png', '题库', false, 0),
@@ -99,7 +176,7 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('前端进阶之道', 'https://yuchengkai.cn/', '内容涵盖计算机通识，前端等知识。完善你的知识体系，让你的面试如虎添翼！', null, '面试', false, 5)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'dev' and slug = 'interview') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'devtools', '开发工具', null, '在线代码编辑、格式转换、代码截图、徽标生成和端口检测等开发工具。', 6);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('dev', 'devtools', '开发工具', null, '在线代码编辑、格式转换、代码截图、徽标生成和端口检测等开发工具。', 7);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('在线工具', 'https://tool.lu/', '程序员的工具箱', 'https://tool.lu/favicon.ico', null, false, 0),
@@ -116,8 +193,8 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
 cross join (select id from public.site_groups where category_id = 'dev' and slug = 'devtools') g;
 
 -- 设计
-insert into public.categories (id, title, icon, description, listed, sort) values ('design', '设计', null, '设计导航收录设计网站导航、图标、配色、图库素材和在线设计工具。找图标可用 iconfont 和 Flaticon，挑中国传统色可查中国色手册，免费可商用的图片可以在 Pexels 下载。', true, 3);
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('design', 'inspiration', '灵感导航', null, '设计网站导航和设计师学习社区，适合找灵感、看教程。', 0);
+insert into public.categories (id, title, icon, description, listed, sort) values ('design', '设计', null, '设计导航收录做视觉和创意用得到的网站：灵感参考、图标插画、字体、配色、图库素材和在线设计工具。找图标可用 iconfont 和 Flaticon，挑中国传统色可查中国色手册，免费可商用的图片可以在 Pexels 下载。', true, 3);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('design', 'inspiration', '灵感参考', null, '设计网站导航和设计师学习社区，适合找灵感、看教程。', 0);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('优设导航 - 学设计从这里开始！', 'https://hao.uisdc.com/', '设计导航', 'https://hao.uisdc.com/favicon.png', '导航', false, 0),
@@ -138,7 +215,7 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('IOS应用图标', 'https://www.iosicongallery.com/', 'IOS应用图标搜索查看', null, null, false, 6)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'design' and slug = 'icons') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('design', 'color', '配色', null, '配色方案、渐变色生成和中国传统色彩手册。', 2);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('design', 'color', '配色', null, '配色方案、渐变色生成和中国传统色彩手册。', 3);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('中国传统颜色手册', 'https://colors.ichuantong.cn/', '中国色，中国风，中国传统颜色，设计，Chinese color cheatsheet online', null, '配色', false, 0),
@@ -159,7 +236,7 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('Wallpaper Abyss - 高清壁纸, 桌面背景', 'https://wall.alphacoders.com/?lang=Chinese', '一家壁纸社区。浏览和下载高清桌面背景、手机壁纸，留下赞和评论。', null, null, false, 3)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'design' and slug = 'assets') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('design', 'design-tools', '设计工具', null, '在线 Logo 制作、新拟态样式生成和物体尺寸参考。', 5);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('design', 'design-tools', '设计工具', null, '在线 Logo 制作、新拟态样式生成和物体尺寸参考。', 6);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('完全免费的LOGO在线设计制作工具', 'http://www.uugai.com/', '完全免费的LOGO在线设计制作工具', null, 'logo', false, 0),
@@ -168,93 +245,8 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'design' and slug = 'design-tools') g;
 
--- 工具
-insert into public.categories (id, title, icon, description, listed, sort) values ('tools', '工具', 'icon-tool', '工具导航收录文档转换、图片处理、网盘传输、常用软件，以及网络检测和隐私保护工具。提取论文公式可用 Doc2X，编辑 PSD 可用 Photopea，抠图去背景可用 remove.bg，传大文件可用文叔叔。', true, 4);
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'convert', '文档转换', null, 'PDF 与 Office 文档互转、各类文件格式转换，以及 PDF 公式和表格识别。', 0);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('Doc2X', 'https://doc2x.noedgeai.com/', 'AI文档解析与翻译，将PDF、扫描件和图片转换为Word、Markdown、LaTeX，识别数学公式与表格。需账号，提供有限免费用量和付费升级，文件在云端处理。', null, null, false, 0),
-  ('PDF文件转换', 'https://smallpdf.com/', 'A Free Solution to all your PDF Problems', 'https://smallpdf.com/favicon.ico', null, false, 1),
-  ('Hipdf', 'https://www.hipdf.cn/', '一站式在线PDF解决方案', 'https://www.hipdf.cn/favicon.ico', null, false, 2),
-  ('在线文件格式转化', 'https://cloudconvert.com/', '在线文件格式转化', null, null, false, 3),
-  ('免费在线文件转换器', 'https://cn.office-converter.com/', '免费在线转换视频,在线音频转换,在线图形转换,在线文档转换和在线压缩格式.', 'https://cn.office-converter.com/images/favicon.ico', null, false, 4)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'tools' and slug = 'convert') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'image', '图片处理', null, '在线修图、抠图去背景、图片压缩、EXIF 查看和网页截图。', 1);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('在线photoshop', 'https://www.photopea.com/', 'Open and edit PSD, XCF, Sketch (Photoshop, Gimp and Sketch) or any other image files. Inspect PSD and Sketch files. Convert Sketch to PSD. Apply photo effects and filters. A perfect alternative to Photoshop or Gimp.', 'https://www.photopea.com/promo/thumb256.png', null, false, 0),
-  ('图片背景消除', 'https://www.remove.bg/zh', '图片背景消除', null, null, false, 1),
-  ('图片压缩', 'https://tinyjpg.com/', '图片压缩', 'https://tinyjpg.com/favicon.ico', null, false, 2),
-  ('图虫EXIF查看器', 'https://exif.tuchong.com/', '无需下载安装任何软件，直接上传图片即可查看EXIF', 'https://exif.tuchong.com/favicon.ico', null, false, 3),
-  ('在线网页截屏', 'https://screendump.techulus.com/', '输入url，即可截取网页图片，支持各种屏幕尺寸的截屏', 'https://screendump.techulus.com/favicon.ico', null, false, 4)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'tools' and slug = 'image') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'media', '音视频处理', null, '在线录屏、音视频剪辑和格式转换。', 2);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('Apowersoft在线录屏', 'https://www.apowersoft.cn/free-online-screen-recorder', 'Apowersoft在线录屏 - 免费高清录屏工具，无水印，无需下载', 'https://cdn.aoscdn.com/img/online-screen-recorder/logo.png?de85', null, false, 0)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'tools' and slug = 'media') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'text', '文本数据', null, '图片文字识别（OCR）、在线图表制作等文本和数据处理工具。', 3);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('白描网页版', 'https://web.baimiaoapp.com/', '白描，像猫一样灵动的扫描识别神器。简洁高效的ocr文字识别应用与文件扫描软件，拍照取字高效确度，高清晰的文件扫描，可生成PDF，包含iOS版，安卓版，小程序版，网页版。', null, null, false, 0),
-  ('在线图表编辑', 'https://d.qianzhan.com/xdata/xchart', '在线图表编辑_免费图表生成_HighCharts图表_前瞻数据库', null, null, false, 1)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'tools' and slug = 'text') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'files', '网盘传输', null, '大文件传输和网盘资源搜索。', 4);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('文叔叔 - 传文件，找文叔叔（大文件、永不限速）', 'https://www.wenshushu.cn/', '文叔叔，免费空间 40GB，一款永不限速的云存储产品。传文件、收文件、网盘，还支持历史记录等高级功能。', null, null, false, 0),
-  ('小不点搜索', 'https://www.xiaoso.net/', '专注于百度云网盘、微盘、文库、在线视频网站的资源嗅探和搜索', 'https://www.xiaoso.net/favicon.ico', null, false, 1),
-  ('来搜一下-网盘搜索', 'https://www.laisoyixia.com/', '网盘搜索引擎，资源问答平台', null, null, false, 2),
-  ('搜百度盘', 'http://www.sobaidupan.com/', '是基于百度云搜索，最大的百度云盘资源搜索中心', 'http://www.sobaidupan.com/favicon.ico', null, false, 3),
-  ('小白盘', 'https://www.xiaobaipan.com/', '小白盘百度网盘搜索', 'https://www.xiaobaipan.com/favicon.ico', null, false, 4),
-  ('大圣盘', 'https://www.dashengpan.com/', '网盘搜索，就用大圣盘 - 最好用的百度网盘搜索引擎', null, null, false, 5)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'tools' and slug = 'files') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'software', '软件插件', null, '免费软件、浏览器扩展、用户脚本和系统镜像下载。', 5);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('小众软件', 'https://www.appinn.com/', '分享免费、小巧、实用、有趣、绿色的软件', 'https://www.appinn.com/favicon.ico', null, false, 0),
-  ('油猴脚本', 'https://greasyfork.org/zh-CN', '这里是一个提供用户脚本的网站', 'https://greasyfork.org/assets/blacklogo16-bc64b9f7afdc9be4cbfa58bdd5fc2e5c098ad4bca3ad513a27b15602083fd5bc.png', null, false, 1),
-  ('Chrome插件', 'http://www.cnplugins.com/', '解决Chrome应用商店谷歌商店打不开的问题，无需翻墙直接下载Chrome插件', 'http://www.cnplugins.com/favicon.ico', null, false, 2),
-  ('FossHUB--Download Open Source and Free Software.', 'https://www.fosshub.com/', '下载开源与免费软件。No adware, no spyware, no bundles, no malware, fast downloads, free services and a single ad.', 'https://www.fosshub.com/favicon.ico', null, false, 3),
-  ('MSDN, 我告诉你', 'https://msdn.itellyou.cn/', 'MSDN, 我告诉你', null, null, false, 4)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'tools' and slug = 'software') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'office', '效率办公', null, '在线简历、表单和日常办公效率工具。', 6);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('一纸简历', 'https://cv.devtool.tech/app', '在线免费简历', null, null, false, 0)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'tools' and slug = 'office') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'network', '网络与隐私', null, '查看网络出口 IP、检测 IPv4/IPv6 连通性和 DNS 的网络检测工具，以及临时邮箱、临时手机号接码和不追踪的搜索引擎，注册陌生网站时少留个人信息。', 7);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('Anagnoraxis 网络检测', 'https://net.anagnoraxis.com/', '查看网络出口，比较多次 HTTPS 采样结果，检测 IPv4 和 IPv6 连通性，也可单独查询 DNS。', null, null, false, 0),
-  ('临时邮箱', 'https://www.suiyongsuiqi.com/zh/mail/', '临时邮箱、免费临时邮箱、临时十分钟邮箱、隐私邮箱、24小时邮箱', null, null, false, 1),
-  ('临时邮箱chacuo', 'http://24mail.chacuo.net/', '临时邮箱、免费临时邮箱、临时十分钟邮箱、隐私邮箱、24小时邮箱', null, null, false, 2),
-  ('在线隐私保护工具', 'https://www.suiyongsuiqi.com/zh/', '5年经验老司机69伙伴的随用随弃，永久免费提供临时手机号接码。一次性手机短信验证码接收服务，使用虚拟号码保护个人隐私、免除信息打扰。', null, null, false, 3),
-  ('无敌云短信', 'https://www.clearcode.cn/', '一个在线接收短信验证码的网站', null, null, false, 4),
-  ('秘迹搜索', 'https://mijisou.com/', '这是一个 不追踪 你的搜索引擎', null, null, false, 5)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'tools' and slug = 'network') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('tools', 'directory', '导航索引', null, '其他综合导航和分领域的网址大全。', 8);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('果汁导航', 'http://guozhivip.com/', '果汁导航', 'http://guozhivip.com/favicon.ico', null, false, 0),
-  ('龙轩导航', 'http://ilxdh.com/', '龙轩导航提供最快捷的资源平台，让你迅速找到想要的资源，准确又方便快捷', 'http://ilxdh.com/favicon.ico', null, false, 1),
-  ('阿猫阿狗导航', 'https://dh.woshipm.com/', '产品经理导航|运营导航|设计师导航-阿猫阿狗导航', 'https://dh.woshipm.com/favicon.ico', null, false, 2),
-  ('1纳米学习网站导航', 'http://www.1nami.com/', '学习网站，学习网站导航，1纳米', 'http://www.1nami.com/favicon.ico', null, false, 3),
-  ('大数据导航', 'http://hao.199it.com/', '，以大数据产业为主，大数据工具为辅，给用户提供一个更加快速找到大数据相关的工具', 'http://hao.199it.com/favicon.ico', null, false, 4),
-  ('国外网站大全 - 世界各国网址大全,世界的,你我的!', 'http://www.world68.com/', '国外网站大全即世界各国网址大全，国外网站大全收录100多个国家知名网站，包括美国、中国(含香港台湾)、英国、法国、德国、日本、韩国、泰国、印度、俄罗斯、澳大利亚等。', 'http://www.world68.com/favicon.ico', null, false, 5)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'tools' and slug = 'directory') g;
-
--- 学习
-insert into public.categories (id, title, icon, description, listed, sort) values ('study', '学习', 'icon-xuexizhongxin', '学习导航收录大学课程、电子书、数学科学、科普百科和打字练习网站。找古籍善本可用书格，直观地学数学可用数学乐，练英文打字和双拼可用 TypingClub 和双拼练习。', true, 5);
+-- 知识
+insert into public.categories (id, title, icon, description, listed, sort) values ('study', '知识', 'icon-xuexizhongxin', '知识导航收录系统地学会或查明一件事用得到的网站：大学课程、电子书和古籍、外语、数学科学、百科科普和打字练习。找古籍善本可用书格，直观地学数学可用数学乐，练英文打字和双拼可用 TypingClub 和双拼练习。', true, 4);
 insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('study', 'courses', '课程', null, '大学专业课程视频和考试题库。', 0);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
@@ -279,7 +271,7 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('无线电基础', 'https://www.yuque.com/ham/base', '无线电基础', 'https://www.yuque.com/favicon.ico', '书籍', false, 1)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'study' and slug = 'science') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('study', 'knowledge', '科普百科', null, '历史知识图谱、科普纪录片和人工智能入门知识库。', 4);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('study', 'knowledge', '百科科普', null, '历史知识图谱、科普纪录片和人工智能入门知识库。', 4);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('全历史', 'https://www.allhistory.com/', '全历史(Allhistory）以AI知识图谱为核心引擎，通过高度时空化、关联化数据的方式构造及展现数字人文内容，尤其是历史知识。让用户沉浸在纵横开阔、左图右史的（历史、人文、社科等）知识海洋中。', null, null, false, 0),
@@ -298,7 +290,7 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
 cross join (select id from public.site_groups where category_id = 'study' and slug = 'typing') g;
 
 -- 资讯
-insert into public.categories (id, title, icon, description, listed, sort) values ('news', '资讯', null, '资讯导航收录热榜聚合、科技互联网和财经新闻。一页看全网热点可用今日热榜，三分钟读完科技新闻可用 Readhub，看财经快讯和股票讨论可用财联社和雪球。', true, 6);
+insert into public.categories (id, title, icon, description, listed, sort) values ('news', '资讯', null, '资讯导航收录了解正在发生什么的网站：热榜聚合、综合新闻、科技互联网、财经、社区论坛和博客周刊。一页看全网热点可用今日热榜，三分钟读完科技新闻可用 Readhub，看财经快讯和股票讨论可用财联社和雪球。', true, 5);
 insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('news', 'trending', '热榜聚合', null, '汇总微博、知乎、百度等平台的热搜，以及关键词搜索趋势。', 0);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
@@ -308,7 +300,7 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('百度指数', 'https://index.baidu.com/v2/index.html#/', '百度指数是以百度海量网民行为数据为基础的数据分享平台。在这里，你可以研究关键词搜索趋势、洞察网民兴趣和需求、监测舆情动向、定位受众特征。', null, null, false, 3)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'news' and slug = 'trending') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('news', 'tech', '科技互联网', null, '科技商业报道和科技新闻聚合。', 1);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('news', 'tech', '科技互联网', null, '科技商业报道和科技新闻聚合。', 2);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('Readhub', 'https://readhub.cn/topics', '每天三分钟的科技新闻聚合阅读', 'https://cdn.readhub.cn/static/assets/png/readhub_logo.95007f61.png', '互联网', false, 0),
@@ -316,7 +308,7 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('全天候科技', 'https://awtmt.com/', '原创科技新媒体，致力于为用户提供专业、快速、完整的科技商业资讯，帮助投资者理解科技。', 'https://awtmt.com/favicon.ico', '科技', false, 2)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'news' and slug = 'tech') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('news', 'finance', '财经', null, '财经新闻、实时快讯、股票社区和指数估值工具。', 2);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('news', 'finance', '财经', null, '财经新闻、实时快讯、股票社区和指数估值工具。', 3);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('财联社', 'https://www.cls.cn/telegraph', '提供快速、准确、权威、专业的财经资讯', 'https://www.cls.cn/favicon.ico', '财经', false, 0),
@@ -328,9 +320,15 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('乌龟量化', 'https://wglh.com/', '乌龟量化官网，A股上市公司股票的历史市盈率PE走势图，上证指数和沪深300指数的历史市盈率PE走势图，行业估值', null, null, false, 6)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'news' and slug = 'finance') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('news', 'blogs', '博客周刊', null, '独立博客、播客和周刊的目录与推荐。', 5);
+insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
+select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
+  ('中国独立博客', 'https://typlog.com/podlist/', '发现与推荐高质量的中文独立播客', null, null, false, 0)
+) as v(name, url, description, icon, tag, disabled, sort)
+cross join (select id from public.site_groups where category_id = 'news' and slug = 'blogs') g;
 
 -- 生活
-insert into public.categories (id, title, icon, description, listed, sort) values ('life', '生活', 'icon-tubiaozhizuomobanyihuifu-', '生活导航收录购物优惠、日常服务、健康科普和有趣的小网站。买东西前查优惠可用什么值得买，找菜谱可用下厨房，查包裹可用快递100。', true, 7);
+insert into public.categories (id, title, icon, description, listed, sort) values ('life', '生活', 'icon-tubiaozhizuomobanyihuifu-', '生活导航收录过日子要办的事用得到的网站：购物优惠、出行、健康，以及菜谱、快递查询等日常服务。买东西前查优惠可用什么值得买，找菜谱可用下厨房，查包裹可用快递100。', true, 6);
 insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('life', 'shopping', '购物优惠', null, '购物优惠信息、品牌电商和二手交易平台。', 0);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
@@ -339,7 +337,15 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('严选', 'http://you.163.com/', '为中国消费者甄选天下优品', 'http://you.163.com/favicon.ico', null, false, 2)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'life' and slug = 'shopping') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('life', 'services', '生活服务', null, '菜谱、快递查询、生活百科和演出选座等日常服务。', 1);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('life', 'health', '健康', null, '医学科普、养生知识和帮助放松静心的小工具。', 2);
+insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
+select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
+  ('医学微视', 'http://www.mvyxws.com/', '医学微视-中国医学科普微视频百科全书', 'http://www.mvyxws.com/favicon.ico', null, false, 0),
+  ('5号网-养生美容亲子-为健康美丽播种', 'http://www.5h.com/', '5号网-养生美容亲子-为健康美丽播种', 'http://www.5h.com/favicon.ico', null, false, 1),
+  ('坐一会儿 · 雨亭', 'https://kismets.ai/zuo/?room=rain', '在雨声中定时静坐，也可以和朋友一起坐一会儿，无需注册。', null, null, false, 2)
+) as v(name, url, description, icon, tag, disabled, sort)
+cross join (select id from public.site_groups where category_id = 'life' and slug = 'health') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('life', 'services', '生活服务', null, '菜谱、快递查询、生活百科和演出选座等日常服务。', 3);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('下厨房', 'http://www.xiachufang.com/', '菜谱,美食,烹饪,下厨房', 'http://www.xiachufang.com/favicon.ico', null, false, 0),
@@ -349,26 +355,10 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('精选副业方向测评', 'https://jingxuan-fuye.pages.dev/tools/sidehustle-check/', '根据空闲时间、预算和技能等条件，推荐三个副业方向及第一周可尝试的任务。', null, null, false, 4)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'life' and slug = 'services') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('life', 'health', '健康', null, '医学科普、养生知识和帮助放松静心的小工具。', 3);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('医学微视', 'http://www.mvyxws.com/', '医学微视-中国医学科普微视频百科全书', 'http://www.mvyxws.com/favicon.ico', null, false, 0),
-  ('5号网-养生美容亲子-为健康美丽播种', 'http://www.5h.com/', '5号网-养生美容亲子-为健康美丽播种', 'http://www.5h.com/favicon.ico', null, false, 1),
-  ('坐一会儿 · 雨亭', 'https://kismets.ai/zuo/?room=rain', '在雨声中定时静坐，也可以和朋友一起坐一会儿，无需注册。', null, null, false, 2)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'life' and slug = 'health') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('life', 'fun', '有趣', null, '打发时间的创意小网站：AI 你画我猜、写信给未来的自己、生成诺基亚短信图。', 4);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('神经网络能学会辨识涂鸦吗？', 'https://quickdraw.withgoogle.com/#', '与电脑玩你画我猜', null, null, false, 0),
-  ('时光邮局', 'https://www.hi2future.com/', '这封信，给未来的自己，问问当初的梦想是否还在坚持；这封信，给未来的爱人，让他/她看到你十年不变的爱恋。', null, null, false, 1),
-  ('诺基亚图片生成', 'https://zzkia.noddl.me/', '诺基亚短信图片生成', null, null, false, 2)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'life' and slug = 'fun') g;
 
--- 影音娱乐
-insert into public.categories (id, title, icon, description, listed, sort) values ('films', '影音娱乐', 'icon-dianying', '影音娱乐导航按综合视频、动漫、海外剧集、资源下载、音乐和游戏整理入口。看视频和番剧可以从 B站开始，找观影片单可查看 MVCAT，安静听歌可用铜钟音乐。', true, 8);
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('films', 'video', '综合视频', null, '综合视频平台、在线影视站和电影推荐。', 0);
+-- 娱乐
+insert into public.categories (id, title, icon, description, listed, sort) values ('films', '娱乐', 'icon-dianying', '娱乐导航收录消遣放松的网站：影视、动漫、音乐、网页小游戏和有趣的小网站。看视频和番剧可以从 B站开始，找观影片单可查看 MVCAT，安静听歌可用铜钟音乐。', true, 7);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('films', 'video', '影视', null, '视频平台、影视资源站、海外剧集字幕组和电影推荐。', 0);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('B站', 'https://www.bilibili.com/', 'bilibili是国内知名的视频弹幕网站，这里有最及时的动漫新番，最棒的ACG氛围。', 'https://www.bilibili.com/favicon.ico', null, false, 0),
@@ -378,7 +368,12 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('片库网', 'https://www.btnull.org/', 'BTNull - 无名小站', null, null, false, 4),
   ('零零七影视', 'https://www.007ts.me/', '免VIP抢先观看最新好看的电影和电视剧', null, null, false, 5),
   ('椅子电影网', 'http://www.yizidy.com/index.html', '椅子电影网--好看的电影就在椅子电影', null, null, false, 6),
-  ('无名小站', 'http://www.administrator5.com/', '★【全能会员视频解析_视频云解析平台_视频解析云平台_无名小站解析网站】', 'http://www.administrator5.com/favicon.ico', null, false, 7)
+  ('无名小站', 'http://www.administrator5.com/', '★【全能会员视频解析_视频云解析平台_视频解析云平台_无名小站解析网站】', 'http://www.administrator5.com/favicon.ico', null, false, 7),
+  ('冰冰字幕组', 'https://www.icezmz.com/', '最新英剧下载 英剧字幕 英剧在线观看', 'https://www.icezmz.com/favicon.ico', null, false, 8),
+  ('SSK字幕组', 'http://sskzmz.com/', 'SSK字幕组是最好的字幕组之一', 'http://sskzmz.com/favicon.ico', null, false, 9),
+  ('韩饭网', 'https://www.hanfan.cc/hanju/', '提供最新韩剧下载，韩剧排行榜，热门韩剧资讯，剧情介绍，幕后花絮等精彩内容。', 'https://www.hanfan.cc/favicon.ico', null, false, 10),
+  ('电影天堂', 'https://www.dytt8.net/', '免费电影下载,电影下载,最新电影', null, null, false, 11),
+  ('高清电台', 'https://gaoqing.fm/', '高清电台每天关注高清电影的720p高清、1080p高清、蓝光原盘高清、高清3d高清、高清mv的磁力链接下载、在线直播、预告片及资讯，是高清电影下载的电影天堂！', null, null, false, 12)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'films' and slug = 'video') g;
 insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('films', 'anime', '动漫', null, '在线看番、动漫资源站和新番 BT 下载。', 1);
@@ -394,33 +389,25 @@ select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort fro
   ('爱恋动漫BT下载', 'http://www.kisssub.org/', '爱恋BT分享站，动画～漫画～游戏～动漫音乐～片源（RAW）～各类ACG资源聚集地', 'http://www.kisssub.org/favicon.ico', null, false, 7)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'films' and slug = 'anime') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('films', 'overseas', '海外剧集', null, '英美剧、韩剧的字幕组和资源站。', 2);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('冰冰字幕组', 'https://www.icezmz.com/', '最新英剧下载 英剧字幕 英剧在线观看', 'https://www.icezmz.com/favicon.ico', null, false, 0),
-  ('SSK字幕组', 'http://sskzmz.com/', 'SSK字幕组是最好的字幕组之一', 'http://sskzmz.com/favicon.ico', null, false, 1),
-  ('韩饭网', 'https://www.hanfan.cc/hanju/', '提供最新韩剧下载，韩剧排行榜，热门韩剧资讯，剧情介绍，幕后花絮等精彩内容。', 'https://www.hanfan.cc/favicon.ico', null, false, 2)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'films' and slug = 'overseas') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('films', 'download', '资源下载', null, '高清电影资源和磁力下载。', 3);
-insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
-select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('电影天堂', 'https://www.dytt8.net/', '免费电影下载,电影下载,最新电影', null, null, false, 0),
-  ('高清电台', 'https://gaoqing.fm/', '高清电台每天关注高清电影的720p高清、1080p高清、蓝光原盘高清、高清3d高清、高清mv的磁力链接下载、在线直播、预告片及资讯，是高清电影下载的电影天堂！', null, null, false, 1)
-) as v(name, url, description, icon, tag, disabled, sort)
-cross join (select id from public.site_groups where category_id = 'films' and slug = 'download') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('films', 'music', '音乐', null, '在线听歌、广播剧、播客目录和古典音乐入门。', 4);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('films', 'music', '音乐', null, '在线听歌、广播剧和古典音乐入门。', 2);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('铜钟音乐', 'https://tonzhon.com/', '铜钟是一个纯粹的音乐网站, 没有干扰, 可以让你方便地听歌, 专注于学习和工作.', null, null, false, 0),
   ('M站', 'https://www.missevan.com/', 'M站(猫耳FM)是第一家弹幕音图站,同时也是中国声优基地,在这里可以听电台,音乐,翻唱,小说和广播剧,用二次元声音连接三次元.', 'https://www.missevan.com/images/index/favicon.ico', null, false, 1),
-  ('中国独立博客', 'https://typlog.com/podlist/', '发现与推荐高质量的中文独立播客', null, null, false, 2),
-  ('听熟100首古典名曲，让孩子迷上音乐', 'https://mp.weixin.qq.com/s?__biz=MjM5NjAxOTU4MA==&mid=3009206495&idx=1&sn=baff9e3b99ac1dba95cdb5ff324e0370&chksm=9047d4cca7305dda34408955807ed666c4bcc3552d9122063e045b25d59e813c961dc64e7f56&mpshare=1&scene=21#wechat_redirect', '精选100首适合孩子的古典名曲，帮孩子爱上古典音乐', 'https://mp.weixin.qq.com/favicon.ico', null, false, 3)
+  ('听熟100首古典名曲，让孩子迷上音乐', 'https://mp.weixin.qq.com/s?__biz=MjM5NjAxOTU4MA==&mid=3009206495&idx=1&sn=baff9e3b99ac1dba95cdb5ff324e0370&chksm=9047d4cca7305dda34408955807ed666c4bcc3552d9122063e045b25d59e813c961dc64e7f56&mpshare=1&scene=21#wechat_redirect', '精选100首适合孩子的古典名曲，帮孩子爱上古典音乐', 'https://mp.weixin.qq.com/favicon.ico', null, false, 2)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'films' and slug = 'music') g;
-insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('films', 'games', '游戏', null, '免费网页小游戏，打开浏览器就能玩。', 5);
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('films', 'games', '游戏', null, '免费网页小游戏，打开浏览器就能玩。', 3);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('蚂蚁游戏 (Ant Games)', 'https://antgames.ai/zh/', '原创免费网页游戏合集，包含战舰工坊、桥梁压力测试等游戏，可直接在浏览器游玩。', null, null, false, 0)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'films' and slug = 'games') g;
+insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('films', 'fun', '有趣', null, '打发时间的创意小网站：AI 你画我猜、写信给未来的自己、生成诺基亚短信图。', 4);
+insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
+select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
+  ('神经网络能学会辨识涂鸦吗？', 'https://quickdraw.withgoogle.com/#', '与电脑玩你画我猜', null, null, false, 0),
+  ('时光邮局', 'https://www.hi2future.com/', '这封信，给未来的自己，问问当初的梦想是否还在坚持；这封信，给未来的爱人，让他/她看到你十年不变的爱恋。', null, null, false, 1),
+  ('诺基亚图片生成', 'https://zzkia.noddl.me/', '诺基亚短信图片生成', null, null, false, 2)
+) as v(name, url, description, icon, tag, disabled, sort)
+cross join (select id from public.site_groups where category_id = 'films' and slug = 'fun') g;
