@@ -18,11 +18,10 @@ import {
   Star,
   Settings,
   House,
-  BookOpen,
+  Lightbulb,
   Coffee,
-  Clapperboard,
+  Popcorn,
   Wrench,
-  Sparkles,
   CodeXml,
   Palette,
   Newspaper,
@@ -43,14 +42,13 @@ import { GithubMark } from "../SiteIcon";
 export type Menu = typeof import("@/data").menu;
 const icons = {
   home: House,
-  ai: Sparkles,
+  tools: Wrench,
   dev: CodeXml,
   design: Palette,
-  tools: Wrench,
-  study: BookOpen,
+  study: Lightbulb,
   news: Newspaper,
   life: Coffee,
-  films: Clapperboard,
+  films: Popcorn,
 };
 // Content sections live outside the catalog menu.
 const sections = [
