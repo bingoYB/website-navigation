@@ -1,0 +1,93 @@
+# 路由、搜索引擎与内容
+
+本文说明站点的路由与收录规则、答案引擎优化，以及专题与文章的写作和校验。
+
+## 路由与搜索引擎
+
+| 路由 | 页面 | 收录 |
+| --- | --- | --- |
+| `/` | 首页 | 是 |
+| `/nav/<分类>` | 分类页，固定 7 个：`tools`、`dev`、`design`、`study`、`news`、`life`、`films`。其中 `study`、`life`、`films`、`tools` 是原有地址，`dev`、`design`、`news` 是两级分类上线时（2026-12-20）新增的地址 | 是 |
+| `/tools/[slug]` | 工具指南 | 是 |
+| `/topics`、`/topics/[slug]` | 专题（见「[专题与文章](#专题与文章)」） | 是 |
+| `/articles`、`/articles/[slug]` | 文章 | 是 |
+| `/me` | 我的收藏（见「[我的收藏](backend.md#我的收藏)」） | 否，`noindex` |
+| `/admin` | 管理后台 | 否，`noindex` |
+
+分类页内的分组锚点是 `/nav/<分类>#<分组标识>`，旧的 `#<分类>-<序号>` 锚点会在浏览器里跳到对应分组的新位置（见「[两级分类](catalog.md#两级分类)」）。侧栏按路由高亮（[utils/railCurrent.ts](../utils/railCurrent.ts)）：指南页高亮「工具」，`/admin` 不高亮任何项。
+
+卡片仍直达官网，带「指南」的条目还可以打开 `/tools/[slug]`。在 [data/guides.ts](../data/guides.ts) 维护稳定的 slug、匹配域名、主题和使用建议。已发布的 slug 请保持不变。指南按域名在全部分类（含隐藏的 often）里找网站；网站被删除或标记失效时，构建跳过这条指南并输出 `[guides]` 警告，不会失败。全部指南都失效时，`/tools/` 下只导出一个 404 占位页 `_none`（与专题、文章的空集合做法相同），`verify:export` 照常通过。
+
+两站的 canonical、Open Graph、sitemap 和 robots 默认指向 Cloudflare 主站。换域名时在两套构建与校验环境中统一设置 `SITE_URL` 为主站源地址（不含路径）。GitHub Pages 的 `NEXT_PUBLIC_BASE_PATH` 仅用于实际访问路径。
+
+### 答案引擎优化（AEO）
+
+在 `data/guides.ts` 中为每个任务写一个具体问题（`question`），用一两句话说明工具能做什么、如何操作和预期结果（`answer`）。将容易出错的步骤放在 `tip`，用 `source` 和 `sourceTitle` 链接到能核实该功能的官方资料。功能变化时同步复核答案和来源。
+
+首页按任务链接到全部指南。分类介绍、答案和出处直接写入静态 HTML。页面正文、摘要和 JSON-LD 共用数据。构建后运行 `npm run verify:export`，离线检查首页问题与详情页的对应关系、分类锚点、官方链接和主站规范地址。检查不验证外部页面的可用性或事实准确性。
+
+发布后用 Search Console 检查主站网址的抓取与索引状态，并检查 CDN 是否误拦 Googlebot 或 OAI-SearchBot。可参考 [Google AI 搜索功能说明](https://developers.google.com/search/docs/appearance/ai-features) 和 [OpenAI 爬虫说明](https://developers.openai.com/api/docs/bots)。
+
+## 专题与文章
+
+专题（`/topics/[slug]`）围绕一个场景介绍一组网站，文章（`/articles/[slug]`）介绍单个网站，索引页分别是 `/topics` 和 `/articles`。两类页面都在构建时生成静态 HTML，内容放在仓库里：
+
+~~~text
+content/
+  topics/<slug>.md     专题
+  articles/<slug>.md   文章
+~~~
+
+文件名就是 slug，只能用小写字母、数字和连字符，发布后不要改。加载、校验和渲染集中在 [data/content.ts](../data/content.ts)，页面只依赖它的导出，以后把内容迁到私有仓库或 Supabase 时只需替换这一处。构建时用 gray-matter 解析 frontmatter、marked 渲染正文、zod 校验字段，字段写错或缺失会让构建失败并指出文件。
+
+### 专题字段
+
+| 字段 | 说明 |
+| --- | --- |
+| `title` | 标题，也是页面 h1 |
+| `description` | 80–160 字，既是 meta description，也是页面首段 |
+| `category` | 可选，顶层分类 id（如 `tools`、`study`），用于分类页的「相关专题」；id 不存在时忽略 |
+| `updated` | 更新日期，`YYYY-MM-DD` |
+| `sections` | `[{ heading, intro?, sites: [{ url, note }] }]`；`note` 用一句话写适合什么场景、有什么限制 |
+| `faq` | 可选，`[{ q, a }]` |
+| `related` | 可选，相关专题的 slug；同分类的专题会自动补充 |
+
+正文 Markdown 可选，显示在网站列表之后、常见问题之前，适合写选型建议。
+
+### 文章字段
+
+| 字段 | 说明 |
+| --- | --- |
+| `title` | 标题，也是页面 h1 |
+| `description` | 80–160 字，同上 |
+| `site` | 主站点网址 |
+| `category` | 可选，同上 |
+| `tags` | 标签列表 |
+| `published` / `updated` | 发布、更新日期 |
+| `sources` | `[{ title, url }]`，能核实文中事实的官方资料，至少 1 条，必须是 https |
+| `faq` | 可选，`[{ q, a }]` |
+| `alternatives` | 可选，同类网站的网址 |
+
+正文建议按「是什么 / 适合谁 / 核心功能 / 怎么用 / 限制与注意」组织。标题从 `##` 开始，正文出现一级标题会让构建失败；常见问题写在 `faq` 里，不要在正文重复。网站在 [data/guides.ts](../data/guides.ts) 有指南时，文章和指南页会互相链接。
+
+### 引用目录中的网站
+
+`sites[].url`、`site` 和 `alternatives` 都要指向公开目录里的网站。匹配按域名进行，忽略协议和 `www.`；同一域名有多个条目时按路径区分。网站名称和简介以目录为准。目录可以在线修改，所以引用失效不会让构建失败：
+
+- 引用的网站不在目录中或已标记失效：跳过该条，并输出警告。
+- 专题的有效网站少于 3 个，或文章的主站点不在目录中：该页不生成。
+- 文章的主站点只是被标记失效：照常生成，显示「暂时失效」，不提供出站链接。
+
+构建日志中以 `[content]` 开头的警告就是这类情况，需要修改内容或目录。
+
+### 写作规范
+
+沿用上面 [AEO 小节](#答案引擎优化aeo)的要求：答案先行，`description` 直接说明这是什么、适合谁；专题的「快速结论」由每个网站的 `note` 生成。功能、额度、价格和限制都要先到官方页面核实，拿不准的不写，也不要照搬官网宣传语；文章在 `sources` 里列出依据。免费额度和价格变化快，正文写明「以官网页面为准」，复核后更新 `updated`。
+
+正文里以 `/` 开头的站内链接和图片会自动加上路径前缀，外部链接会加上 `target="_blank" rel="nofollow noopener noreferrer"` 和出站统计标记。不要在正文里手写 HTML 链接，否则 GitHub Pages 路径构建会缺少前缀。
+
+### 站内入口与校验
+
+侧栏有「专题」「文章」入口；首页有「专题与文章」区块；分类页有同分类专题时显示「相关专题」；有文章的网站卡片显示「介绍」。sitemap 收录四类路由，专题和文章带 `lastModified`。统计的 page_view 新增 `topic`、`article` 两个固定标签（完整标签见「[统计与隐私](privacy.md#统计与隐私)」）。
+
+`npm test` 覆盖 frontmatter 校验、站点匹配与失效回退、slug 唯一性。`npm run verify:export` 额外检查新页面的 canonical 与 sitemap、唯一 h1、面包屑、JSON-LD 与正文一致（专题 `ItemList` 与网站列表、FAQ、文章日期与标签）、文章 citation 为 https 且在页面可见，以及索引页是否列出全部已导出的页面。
