@@ -13,7 +13,8 @@
     "verify:export": "node scripts/verify-export.mjs",
     "typecheck": "tsc --noEmit",
     "check:links": "node scripts/check-links.mjs",
-    "catalog:pull": "node scripts/pull-catalog.mjs"
+    "catalog:pull": "node scripts/pull-catalog.mjs",
+    "icons:fetch": "node scripts/fetch-icons.mjs"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.120.1",
@@ -32,6 +33,7 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "decode-ico": "^0.4.1",
     "eslint": "^9",
     "eslint-config-next": "16.5.2",
     "gray-matter": "^4.0.3",
@@ -40,6 +42,7 @@
     "jsdom": "20.0.3",
     "marked": "^18.4.2",
     "serve": "^14.2.8",
+    "sharp": "^0.35.6",
     "supabase": "^3.7.0",
     "ts-jest": "^29.4",
     "typescript": "^5.9"
