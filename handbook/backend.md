@@ -8,7 +8,7 @@
 | 登录 | Supabase Auth 邮箱 + 密码（已关闭邮件验证，注册即登录） | [components/Account.tsx](../components/Account.tsx) |
 | 私人收藏 | favorites 表 + RLS，仅本人可读写；数据库触发器限制条数，默认 30；`/me` 页面管理（不公开、不收录） | [components/Favorites.tsx](../components/Favorites.tsx)、[components/PersonalSpace.tsx](../components/PersonalSpace.tsx) |
 | 推荐网站 | Pages Function 校验 Turnstile 后创建 GitHub Issue（标签 site-submission），GitHub 发邮件通知 | [functions/api/submit.ts](../functions/api/submit.ts) |
-| 失效巡检 | GitHub Actions 每天检查所有网址，连续 3 次无法访问自动标记失效，恢复后自动取消 | [scripts/check-sites.mjs](../scripts/check-sites.mjs) |
+| 失效巡检 | GitHub Actions 每天检查所有网址，每次「无法访问」失败次数加 1，「需复核」不计数也不清零，只有「正常」清零；累计 3 次自动标记失效，恢复后自动取消 | [scripts/check-sites.mjs](../scripts/check-sites.mjs) |
 | 网站图标 | GitHub Actions 每天为新网站抓取图标，重新编码为 WebP 后随站点发布，页面不加载外部图片 | [scripts/fetch-icons.mjs](../scripts/fetch-icons.mjs) |
 | 管理后台 | `/admin`（不公开、不收录）：网站搜索、多维筛选、批量删除；用户套餐、上限、封禁、删除 | [components/Admin.tsx](../components/Admin.tsx) |
 

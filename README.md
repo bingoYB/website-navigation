@@ -2,7 +2,7 @@
 
 一个中文网址导航站：按分类查找实用网站，按任务选择工具，查看操作步骤和官方说明。
 
-访问：[nav.imbingo.top](https://nav.imbingo.top/)（GitHub Pages 镜像：[bingoyb.github.io/website-navigation](https://bingoyb.github.io/website-navigation/)）
+访问：[nav.imbingo.top](https://nav.imbingo.top/)。另有一个 GitHub Pages 旧镜像 [bingoyb.github.io/website-navigation](https://bingoyb.github.io/website-navigation/)，只在 `master` 分支更新时发布，版本落后于主站。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/home-dark.webp">
@@ -81,7 +81,7 @@ flowchart LR
 | `content/` | 专题和文章的 Markdown 源文件 |
 | `data/` | 目录快照、两级分类表、工具指南、内容加载、广告配置、图标清单 |
 | `functions/` | Cloudflare Pages Functions：推荐网站接口 `/api/submit` |
-| `handbook/` | 维护文档，见下文「文档」 |
+| `handbook/` | 维护文档，见下文「[文档](#文档)」 |
 | `public/` | 静态资源，包括自托管的网站图标 `public/icons` |
 | `scripts/` | 快照拉取、图标抓取、失效巡检、导出校验、分类迁移生成和初始化脚本 |
 | `service/` | 搜索联想请求 |
