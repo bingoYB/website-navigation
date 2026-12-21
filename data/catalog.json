@@ -1723,7 +1723,8 @@
             "url": "https://idesign.qq.com/#!index/feed",
             "desc": "腾讯设计导航云集高质量设计网站的内容，云集大量设计素材，随时随地访问收藏为设计灵感保驾护航。每天定时更新，网罗全网高逼格的设计站点，是最优秀的设计资讯网站。",
             "icon": "https://idesign.qq.com/favicon.png",
-            "name": "设计订阅 - 腾讯设计导航"
+            "name": "设计订阅 - 腾讯设计导航",
+            "disabled": true
           },
           {
             "tag": "平台",
