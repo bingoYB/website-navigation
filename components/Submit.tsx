@@ -3,6 +3,16 @@ import { useEffect, useRef, useState } from "react";
 import { X, ArrowUpRight } from "lucide-react";
 import { apiBase, repoUrl } from "@/utils/config";
 import { categoryOptions, parseSubmission } from "@/utils/submission";
+import { topCategories } from "@/data/taxonomy";
+import { Field, Form } from "./form";
+import Select from "./Select";
+import type { SubmitRequest } from "./SubmitHost";
+
+const categorySelect = categoryOptions.map((title) => ({
+  value: title,
+  label: title,
+  cat: topCategories.find((category) => category.title === title)?.id,
+}));
 
 declare global {
   interface Window {
@@ -12,32 +22,6 @@ declare global {
       remove: (id?: string) => void;
     };
   }
-}
-
-const event = "open-submit";
-type Prefill = { url: string; name?: string; desc?: string; category?: string };
-/**
- * Opens the dialog. Pass a prefill to suggest a site (for example a custom
- * favorite); anything else, such as a click event, opens an empty form.
- */
-export const openSubmit = (prefill?: Prefill | unknown) =>
-  window.dispatchEvent(new CustomEvent(event, { detail: prefill }));
-
-function readPrefill(detail: unknown): (Prefill & { id: number }) | undefined {
-  if (!detail || typeof detail !== "object" || !("url" in detail)) return;
-  const { url, name, desc, category } = detail as Record<string, unknown>;
-  if (typeof url !== "string") return;
-  const text = (value: unknown, max: number) =>
-    typeof value === "string" ? value.slice(0, max) : "";
-  return {
-    id: Date.now(),
-    url: text(url, 2048),
-    name: text(name, 40),
-    desc: text(desc, 200),
-    category: (categoryOptions as readonly unknown[]).includes(category)
-      ? (category as string)
-      : "不确定",
-  };
 }
 
 let turnstileScript: Promise<void> | undefined;
@@ -62,7 +46,8 @@ type Status =
   | { kind: "error"; message: string; issue?: string }
   | { kind: "done"; issue: string };
 
-export default function Submit() {
+/** The dialog itself; components/SubmitHost.tsx loads it on first use. */
+export default function Submit({ request }: { request: SubmitRequest }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const widget = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string | undefined>(undefined);
@@ -70,18 +55,19 @@ export default function Submit() {
   const [config, setConfig] = useState<{ enabled: boolean; siteKey: string | null }>();
   const [token, setToken] = useState("");
   const [status, setStatus] = useState<Status>({ kind: "idle" });
-  const [prefill, setPrefill] = useState<Prefill & { id: number }>();
+  const { prefill } = request;
 
+  // Every request opens the dialog, also a second one without a prefill: the
+  // text of an unfinished recommendation is kept.
+  const [seen, setSeen] = useState<SubmitRequest>();
+  if (seen !== request) {
+    setSeen(request);
+    setStatus({ kind: "idle" });
+    setOpen(true);
+  }
   useEffect(() => {
-    const show = (e: Event) => {
-      setPrefill(readPrefill((e as CustomEvent).detail));
-      setStatus({ kind: "idle" });
-      setOpen(true);
-      dialog.current?.showModal();
-    };
-    window.addEventListener(event, show);
-    return () => window.removeEventListener(event, show);
-  }, []);
+    if (!dialog.current?.open) dialog.current?.showModal();
+  }, [request]);
 
   useEffect(() => {
     if (!open || config) return;
@@ -181,8 +167,7 @@ export default function Submit() {
             </button>
           </div>
         ) : (
-          <form
-            className="form"
+          <Form
             onSubmit={submit}
             // A prefilled open starts from fresh fields; a plain open keeps what was typed.
             key={prefill ? "prefill-" + prefill.id : "blank"}
@@ -190,8 +175,7 @@ export default function Submit() {
             <p className="form-note">
               推荐内容会以 Issue 形式公开在 GitHub，请勿填写联系方式等个人信息。
             </p>
-            <label>
-              网址
+            <Field label="网址">
               <input
                 name="url"
                 type="url"
@@ -200,34 +184,30 @@ export default function Submit() {
                 maxLength={2048}
                 defaultValue={prefill?.url}
               />
-            </label>
-            <label>
-              网站名称
+            </Field>
+            <Field label="网站名称">
               <input name="name" required maxLength={40} defaultValue={prefill?.name} />
-            </label>
-            <label>
-              一句话简介
+            </Field>
+            <Field label="一句话简介" count>
               <textarea
                 name="desc"
                 required
                 minLength={6}
                 maxLength={200}
-                rows={3}
+                rows={2}
                 defaultValue={prefill?.desc}
               />
-            </label>
-            <label>
-              建议分类
-              <select name="category" defaultValue={prefill?.category ?? "不确定"}>
-                {categoryOptions.map((option) => (
-                  <option key={option}>{option}</option>
-                ))}
-              </select>
-            </label>
-            <label>
-              补充说明（可选）
+            </Field>
+            <Field label="建议分类">
+              <Select
+                name="category"
+                defaultValue={prefill?.category ?? "不确定"}
+                options={categorySelect}
+              />
+            </Field>
+            <Field label="补充说明" optional count>
               <textarea name="note" maxLength={500} rows={2} placeholder="是否免费、需不需要注册等" />
-            </label>
+            </Field>
             <label className="trap" aria-hidden="true">
               网站
               <input name="website" tabIndex={-1} autoComplete="off" />
@@ -259,7 +239,7 @@ export default function Submit() {
                 或者在 GitHub 提交
               </a>
             </div>
-          </form>
+          </Form>
         )}
       </div>
     </dialog>

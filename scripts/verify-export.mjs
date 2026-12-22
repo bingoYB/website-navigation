@@ -182,6 +182,11 @@ function verifyContent(doc, page, canonical, route) {
   assert.equal(entity.headline, page.name, route);
   assert.equal(entity.description, page.description, route);
   assert.equal(entity.mainEntityOfPage["@id"], page["@id"], route);
+  assert.equal(
+    entity.image,
+    doc.querySelector('meta[property="og:image"]').content,
+    route,
+  );
   assert.equal(entity.publisher.url, canonicalOrigin + "/", route);
   assert.ok(textOf(doc.querySelector("main")).includes(entity.publisher.name));
   verifyDates(doc, entity, ["datePublished", "dateModified"], route);
@@ -231,12 +236,29 @@ function verifyPage(source, canonical, route) {
     verifyContent(doc, page, canonical, route);
     return;
   }
+  if (route === "about") {
+    verifyCrumbs(doc, page, route);
+    assert.equal(page["@type"], "AboutPage");
+    // The footer of every page and the table of contents link to sections.
+    const anchors = doc.querySelectorAll(
+      'footer a[href*="/about#"], .toc a[href^="#"]',
+    );
+    assert.ok(anchors.length, "No section links on /about");
+    for (const link of anchors) {
+      const id = link.getAttribute("href").split("#")[1];
+      assert.ok(doc.getElementById(id), "Missing /about#" + id);
+    }
+    return;
+  }
   const entity = page.mainEntity;
   if (route.startsWith("tools/")) {
     assert.equal(entity["@type"], "WebApplication");
     assert.equal(entity.url, doc.querySelector(".guide > a").href);
     assert.equal(entity.description, page.description);
+    assert.ok(textOf(doc.querySelector(".identity")).endsWith(entity.name));
     assert.equal(doc.querySelector("#answer").textContent, page.description);
+    verifyCrumbs(doc, page, route);
+    verifyDates(doc, page, ["dateModified"], route);
     assert.equal(page.citation, doc.querySelector(".source a").href);
     assert.match(page.citation, /^https:\/\//);
     answers.set(canonical, doc.querySelector("#question").textContent);
@@ -280,8 +302,20 @@ function verifyPage(source, canonical, route) {
       route + ": group anchors",
     );
     category.sub.forEach((group, i) => {
-      if (!group.description) return;
       const section = doc.getElementById(groupAnchor(category, group, i));
+      // The structured data names the same sites, in the same order.
+      const { item } = entity.itemListElement[i];
+      const cards = section.querySelectorAll("a[data-outbound][href]");
+      assert.equal(item.numberOfItems, cards.length, route + group.title);
+      assert.deepEqual(
+        item.itemListElement.map(({ name, url }) => [name, url]),
+        Array.from(cards, (card) => [
+          card.dataset.outbound,
+          card.getAttribute("href"),
+        ]),
+        route + ": sites of " + group.title,
+      );
+      if (!group.description) return;
       assert.ok(
         Array.from(section.querySelectorAll("p")).some(
           (p) => p.textContent === group.description,
@@ -301,6 +335,7 @@ for (const route of [
   ...listed.map((category) => "nav/" + category.id),
   "topics",
   "articles",
+  "about",
 ]) {
   assert.ok(
     fs.existsSync(path.join(root, route + ".html")),
@@ -342,7 +377,10 @@ for (const filename of htmlFiles) {
       "Expected one heading " + route,
     );
   }
-  for (const [, reference] of source.matchAll(
+  // Next.js adds <link rel="preconnect" href="/"> to pages with self-hosted
+  // fonts. It names an origin, not a file, so the base path does not apply.
+  const markup = source.replace(/<link rel="preconnect"[^>]*>/g, "");
+  for (const [, reference] of markup.matchAll(
     /\b(?:src|href)=["']([^"']+)["']/g,
   )) {
     verifyReference(reference, filename);
@@ -391,10 +429,20 @@ const iconDir = path.join(root, "icons");
 const iconFiles = fs.existsSync(iconDir) ? fs.readdirSync(iconDir) : [];
 const listedIcons = new Set(iconHosts.map((host) => host + ".webp"));
 const unlisted = iconFiles.filter((name) => !listedIcons.has(name));
-const missingIcons = [...listedIcons].filter((name) => !iconFiles.includes(name));
-assert.equal(listedIcons.size, iconHosts.length, "Duplicate hosts in data/icons.json");
+const missingIcons = [...listedIcons].filter(
+  (name) => !iconFiles.includes(name),
+);
+assert.equal(
+  listedIcons.size,
+  iconHosts.length,
+  "Duplicate hosts in data/icons.json",
+);
 assert.deepEqual(unlisted, [], "Icons not listed in data/icons.json");
-assert.deepEqual(missingIcons, [], "Icons listed in data/icons.json but not exported");
+assert.deepEqual(
+  missingIcons,
+  [],
+  "Icons listed in data/icons.json but not exported",
+);
 assert.deepEqual(
   questions,
   answers,

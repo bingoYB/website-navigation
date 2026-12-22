@@ -4,6 +4,7 @@ import { guides } from "@/data/guides";
 import Search from "@/components/Search";
 import Scene from "@/components/Scene";
 import Dashboard from "@/components/Dashboard";
+import Directory from "@/components/Directory";
 import { HomeContent } from "@/components/content/lists";
 import AdSlot from "@/components/AdSlot";
 
@@ -12,7 +13,7 @@ import PageData from "@/components/PageData";
 import { displayName } from "@/utils/display";
 
 const description =
-  "仙人指路是一个中文网址导航站，收录学习、生活、影视和在线工具网站。你可以按分类查找网站，也可以按任务选择工具，查看操作步骤和官方说明。";
+  "仙人指路是一个中文网址导航，收录工具、开发、设计、知识、资讯、生活和娱乐七类实用网站。你可以按分类查找，也可以按任务选工具，查看操作步骤和官方说明。";
 export const metadata = metadataFor(
   "仙人指路 · 实用网址导航",
   description,
@@ -23,15 +24,24 @@ export default function Home() {
   const catalog = [...sites, ...often.flatMap((g) => g.item)];
   return (
     <>
-      <section className="hero">
-        <h1 className="sr-only">仙人指路 · 实用网址导航</h1>
-        <Scene />
-        <Search sites={catalog} />
-      </section>
-      <Dashboard
-        catalog={catalog}
-        categories={categories.map(({ id, title }) => ({ id, title }))}
-        guides={guides.map(({ slug, site, topic }) => ({ slug, site, topic }))}
+      <div className="stage">
+        <section className="hero">
+          <h1 className="sr-only">仙人指路 · 实用网址导航</h1>
+          <Scene />
+          <Search sites={catalog} />
+        </section>
+        <Dashboard
+          catalog={catalog}
+          categories={categories.map(({ id, title }) => ({ id, title }))}
+        />
+      </div>
+      <Directory
+        categories={categories.map(({ id, title, sub }) => ({
+          id,
+          title,
+          sub,
+        }))}
+        links={Object.fromEntries(guides.map((g) => [g.site.url, g.slug]))}
       />
       <AdSlot id="home-mid" />
       <section className="wrap tasks" aria-labelledby="task-heading">

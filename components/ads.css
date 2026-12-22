@@ -210,14 +210,6 @@ footer .ad-text {
     margin-right: 4px;
     padding: 0 4px;
   }
-  /* Too narrow for one row: the footer sponsor takes its own line. */
-  footer:has(> .ad-slot) {
-    flex-wrap: wrap;
-  }
-  footer > .ad-slot-text {
-    order: 1;
-    flex-basis: 100%;
-  }
   /* Match the stacked site cards of category pages. */
   .ad-slot-cards .ad-card > a:first-child {
     display: block;

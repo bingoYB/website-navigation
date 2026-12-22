@@ -15,7 +15,7 @@
 | `category-inline` | 分类页 | 第 2 个分组之后 | 横幅 | banner、network | 同 `home-mid` |
 | `guide-end` | 工具指南页 | “相关工具”之前 | 横幅 | banner、network | 同 `home-mid` |
 | `sidebar-foot` | 全站 | 侧栏底部操作区之前，侧栏收起时隐藏 | 一行文字 | text | 高 34px；标题 ≤12 字 |
-| `footer-text` | 全站 | 页脚，≤560px 时单独一行 | 文字链接 | text | 标题 ≤14 字 |
+| `footer-text` | 全站 | 页脚最后一行；≤760px 时单独一行 | 文字链接 | text | 标题 ≤14 字 |
 | `topic-end` | 专题页 | 网站列表和正文之后、常见问题之前 | 推广卡片，最多 4 张 | card | 同 `category-top` |
 | `article-end` | 文章页 | 正文之后、常见问题之前 | 横幅 | banner、network | 同 `home-mid` |
 | `topic-inline`、`article-inline` | 专题页、文章页 | 正文中部，只登记、尚未插入页面 | 横幅 | banner、network | 同 `home-mid` |

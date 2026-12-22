@@ -1,31 +1,38 @@
 "use client";
 import {
-  Star,
   ArrowUpRight,
   BookOpen,
   FileText,
   Search,
+  Send,
   X,
 } from "lucide-react";
+import * as m from "motion/react-m";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Group, Site } from "@/data/schema";
 import { createSearch } from "@/utils/search";
 import SiteIcon from "./SiteIcon";
-import { useFavorites } from "./Favorites";
 import { useLiveGroups } from "@/state/catalog";
 import { groupAnchor, resolveLegacyAnchor } from "@/utils/groupAnchor";
 import styles from "./navItem.module.css";
 import "@/styles/content.css";
 import AdSlot from "./AdSlot";
-
+import { openPalette } from "./PaletteHost";
+import { SearchField } from "./form";
+import Pin from "./Pin";
+import { openSubmit } from "./SubmitHost";
 import { displayName, summary } from "@/utils/display";
+import { lendIcon } from "@/utils/lendIcon";
+import { numeral } from "@/utils/numeral";
+
 export function Card({
   site,
   slug,
   article,
   home = false,
+  compact = false,
   personal = false,
 }: {
   site: Site;
@@ -33,19 +40,22 @@ export function Card({
   /** Slug of an /articles/[slug] introduction for this site. */
   article?: string;
   home?: boolean;
+  /** Borderless one-line tile for the dense directory on the home page. */
+  compact?: boolean;
   /** Private favorite that is not in the public catalog. */
   personal?: boolean;
 }) {
-  const { items, save } = useFavorites();
-  const saved = items.some((item) => item.url === site.url);
   const name = displayName(site.name);
   const desc = summary(site.name, site.desc);
   return (
-    <article className="card">
+    <article
+      className={compact ? "card tile" : "card"}
+      onPointerEnter={lendIcon}
+    >
       <a
         href={site.disabled ? undefined : site.url}
         aria-disabled={site.disabled}
-        data-outbound=""
+        data-outbound={name}
         target="_blank"
         rel="nofollow noopener noreferrer"
         title={site.name + " · " + site.desc}
@@ -57,23 +67,7 @@ export function Card({
         </div>
         {home && <ArrowUpRight className="out" size={16} />}
       </a>
-      {!home && !site.disabled && (
-        <button
-          aria-pressed={saved}
-          aria-label={(saved ? "移出常用 · " : "加入常用 · ") + name}
-          title={saved ? "移出常用" : "加入常用"}
-          className="pin"
-          onClick={() =>
-            save(
-              saved
-                ? items.filter((s) => s.url !== site.url)
-                : [...items, site],
-            )
-          }
-        >
-          <Star size={16} fill={saved ? "currentColor" : "none"} />
-        </button>
-      )}
+      {!home && !site.disabled && <Pin site={site} />}
       {slug && (
         <Link
           className="guide-link"
@@ -125,6 +119,7 @@ export default function NavItem({
     [data],
   );
   const results = search(query);
+  const volume = numeral(pages.indexOf(tab) + 1);
   // Filtering replaces the anchored sections. Restore them before jumping.
   useEffect(() => {
     const jump = (event: CustomEvent<string>) => {
@@ -211,24 +206,36 @@ export default function NavItem({
     return () => window.removeEventListener("scroll", update);
   }, [query]);
   return (
-    <div className="wrap categories">
-      <div className="category-banner">
-        <h1>{title}导航</h1>
-        <label className="filter">
-          <Search size={17} />
-          <input
-            aria-label="筛选当前分类"
+    <div className="wrap categories" data-cat={tab}>
+      <header className="masthead">
+        <div className="masthead-title">
+          <h1>{title}导航</h1>
+          {volume && (
+            <b className="seal" aria-hidden="true">
+              卷{volume}
+            </b>
+          )}
+        </div>
+        <p className="category-intro">{description}</p>
+        <div className="masthead-tools">
+          <SearchField
+            label="筛选当前分类"
             placeholder={"搜索" + title + "网站"}
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={setQuery}
+            slash
           />
-          {query && (
-            <button aria-label="清空筛选" onClick={() => setQuery("")}>
-              <X size={16} />
-            </button>
-          )}
-        </label>
-      </div>
+          <p className="facts">
+            <span>
+              <b>{data.reduce((sum, { item }) => sum + item.length, 0)}</b>{" "}
+              个网站
+            </span>
+            <span>
+              <b>{data.length}</b> 个分组
+            </span>
+          </p>
+        </div>
+      </header>
       {query.trim() ? (
         <section className="category-section">
           <h2 role="status">
@@ -245,21 +252,36 @@ export default function NavItem({
               />
             ))}
           </div>
+          {!results.length && (
+            <div className="nothing">
+              <p>这一卷里没有「{query.trim()}」，换个词，或者：</p>
+              <button className="outline" onClick={openPalette}>
+                <Search size={16} />
+                在全站查找
+              </button>
+              <button className="outline" onClick={() => openSubmit()}>
+                <Send size={16} />
+                推荐收录
+              </button>
+            </div>
+          )}
         </section>
       ) : (
         <>
-          <p className="category-intro">{description}</p>
-          <nav className="subnav" aria-label="细分分类">
+          <m.nav layoutScroll className="subnav" aria-label="细分分类">
             {data.map((group, i) => (
               <a
                 aria-current={active === i ? "location" : undefined}
                 href={"#" + groupAnchor(tab, group, i)}
                 key={group.title}
               >
-                {group.title}
+                {active === i && (
+                  <m.i className="thumb" layoutId="subnav" aria-hidden="true" />
+                )}
+                <span>{group.title}</span>
               </a>
             ))}
-          </nav>
+          </m.nav>
           <AdSlot id="category-top" />
           {data.map((group, i) => (
             <section

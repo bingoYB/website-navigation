@@ -7,12 +7,12 @@
 
 ## 发布分支
 
-主站从 main 自动发布到 Cloudflare Pages。GitHub Pages 保留原有 master 分支发布权限，两个站点的版本可能不同。
+两个站点都从 main 发布：Cloudflare Pages 是主站，GitHub Pages 是内容相同的镜像。镜像的 canonical 指向主站，搜索引擎只收录主站。
 
 | 平台 | 构建路径 | 发布方式 |
 | --- | --- | --- |
 | Cloudflare Pages | 网站根目录 | Git 集成，生产分支为 main |
-| GitHub Pages | /website-navigation | 仅 master 通过 GitHub Actions 发布 |
+| GitHub Pages | /website-navigation | main 更新后由 GitHub Actions 发布 |
 
 路径差异由 NEXT_PUBLIC_BASE_PATH 构建参数控制。页面中的静态资源统一通过 assetPath 生成路径，CSS 图片由 Next.js 打包。
 
@@ -27,12 +27,14 @@ Cloudflare Pages：
 - 构建输出目录：docs
 - NEXT_PUBLIC_BASE_PATH 留空
 - [functions](../functions) 目录自动部署为 Pages Functions（`/api/submit`）
+- 响应头：[public/_headers](../public/_headers)。`/_next/static/` 下的文件名带内容哈希，浏览器长期缓存；图标缓存 7 天；站内跳转用的 `.txt` 数据加 `X-Robots-Tag: noindex`，避免和网页重复收录。GitHub Pages 不读取这个文件
 - 变量：SUPABASE_URL、SUPABASE_PUBLISHABLE_KEY、TURNSTILE_SITE_KEY（明文），GITHUB_TOKEN、TURNSTILE_SECRET_KEY（密钥），由 `node scripts/setup-secrets.mjs` 写入
 
 GitHub Pages：
 
 - 静态镜像没有 Functions，推荐网站请求发往主站 `https://nav.imbingo.top/api/submit`
 - Settings → Pages → Source：GitHub Actions
+- Settings → Environments → github-pages → Deployment branches：允许 `main`。这里原先只允许 `master`，不改的话发布任务会失败（构建和校验不受影响）
 - 工作流：[deploy-pages.yml](../.github/workflows/deploy-pages.yml)
 - 工作流读取 Pages 配置提供的路径前缀，无需手动提交构建产物或同步发布分支
 

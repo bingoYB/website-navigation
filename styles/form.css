@@ -1,0 +1,453 @@
+/* Form controls shared by dialogs, filters and the admin console
+   (components/form.tsx, components/Select.tsx, components/Confirm.tsx). */
+:root {
+  --field: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  --field-line: color-mix(in srgb, var(--ink) 11%, transparent);
+  --danger: #c9384f;
+}
+[data-theme="dark"] {
+  --danger: #ff8095;
+}
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  /* Room for the focus rings inside the scroll area. */
+  margin: 10px -4px 0;
+  padding: 4px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.form > .primary {
+  height: 46px;
+  flex: none;
+  border-radius: 13px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.field > label {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 550;
+}
+.field small {
+  font-size: 12px;
+}
+.field-count {
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.field-hint {
+  font-size: 12.5px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.field-error {
+  font-size: 13px;
+  color: var(--danger);
+  animation: appear 0.2s var(--ease);
+}
+
+/* Text boxes and the closed dropdown look alike. */
+.field :is(input, textarea),
+.stepper,
+.select {
+  width: 100%;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: 13px;
+  outline: none;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+.field :is(input, textarea) {
+  padding: 10px 14px;
+}
+.field textarea {
+  resize: none;
+  /* Grows with the text where supported. */
+  field-sizing: content;
+  min-height: 4.4em;
+  max-height: 12em;
+  line-height: 1.6;
+}
+.field :is(input, textarea):hover:not(:disabled),
+.select:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ink) 26%, transparent);
+}
+.field :is(input, textarea):focus,
+.stepper:focus-within,
+.select:focus-visible,
+.select[data-state="open"] {
+  background: var(--paper);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 17%, transparent);
+}
+.field [aria-invalid="true"] {
+  border-color: var(--danger);
+}
+.field [aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 17%, transparent);
+}
+.field :is(input, textarea):disabled,
+.select:disabled {
+  color: var(--muted);
+  opacity: 0.8;
+  cursor: not-allowed;
+}
+.input-group {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-group .icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  color: var(--muted);
+}
+.input-group:not(.stepper) .icon {
+  position: absolute;
+  right: 6px;
+}
+.input-group:not(.stepper) input {
+  padding-right: 48px;
+}
+.stepper {
+  padding: 3px 4px;
+}
+.stepper input {
+  flex: 1;
+  padding: 5px 2px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  background: none;
+  border: 0;
+  outline: none;
+  box-shadow: none !important;
+  appearance: textfield;
+}
+.stepper input::-webkit-inner-spin-button {
+  appearance: none;
+}
+.stepper .icon svg {
+  width: 15px;
+}
+
+/* Dropdown */
+.select {
+  display: flex;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 10px 12px 10px 14px;
+  text-align: left;
+}
+.select:active:not(:disabled) {
+  transform: none;
+}
+.select > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select > svg {
+  color: var(--soft);
+  transition: rotate 0.25s var(--ease);
+}
+.select[data-state="open"] > svg {
+  rotate: 180deg;
+}
+.option-mark {
+  color: var(--pigment);
+}
+/* In the top layer: above an open <dialog>, clipped by nothing. */
+.layer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  color: inherit;
+  background: none;
+  border: 0;
+  z-index: 30;
+}
+.select-panel {
+  display: flex;
+  flex-direction: column;
+  min-width: max(var(--radix-popover-trigger-width), 148px);
+  max-width: min(340px, 100vw - 20px);
+  padding: 6px;
+  font-size: 14.5px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 17px;
+  box-shadow: 0 20px 54px #1c314833;
+  transform-origin: var(--radix-popover-content-transform-origin);
+  animation: unroll 0.2s var(--ease);
+}
+.select-panel > div {
+  display: flex;
+  flex-direction: column;
+  max-height: min(
+    336px,
+    var(--radix-popover-content-available-height, 336px) - 14px
+  );
+}
+/* The list comes down like a scroll. */
+@keyframes unroll {
+  from {
+    opacity: 0;
+    transform: translateY(-5px) scaleY(0.93);
+  }
+}
+.select-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 6px;
+  padding: 9px 11px;
+  color: var(--muted);
+  background: var(--field);
+  border-radius: 11px;
+}
+/* Also inside a .field, whose text boxes have a frame of their own. */
+.select-search input,
+.field .select-search input {
+  flex: 1;
+  width: 100%;
+  padding: 0;
+  color: var(--ink);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  box-shadow: none;
+}
+.select-list {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  scrollbar-width: thin;
+}
+.select-group {
+  padding: 9px 10px 4px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.select-list [role="option"] {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 38px;
+  padding: 7px 10px;
+  border-radius: 11px;
+  cursor: pointer;
+}
+.select-list [role="option"] > span {
+  flex: 1;
+  min-width: 0;
+}
+.select-list [data-active] {
+  background: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+.select-list [aria-selected="true"] {
+  font-weight: 600;
+}
+.select-list [aria-selected="true"] > svg:last-child {
+  color: var(--accent);
+}
+.select-none {
+  padding: 14px 10px;
+  color: var(--muted);
+}
+/* Compact in toolbars; a filter that is on stands out. */
+:is(.admin-toolbar, .admin-batch) .select {
+  width: auto;
+  height: 40px;
+  max-width: 190px;
+  padding: 0 11px 0 14px;
+  font-size: 14px;
+  background: var(--paper);
+  border-radius: 12px;
+}
+:is(.admin-toolbar, .admin-batch) .stepper {
+  height: 40px;
+  border-radius: 12px;
+  background: var(--paper);
+}
+:is(.admin-toolbar, .admin-batch) .stepper input {
+  width: 100%;
+  font-size: 14px;
+}
+.admin-toolbar .select[data-on] {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+  background: var(--tint);
+}
+
+/* Checkbox and switch keep the native input, only its look changes. */
+.checkbox {
+  position: relative;
+  flex: none;
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  appearance: none;
+  vertical-align: -4px;
+  background: var(--paper);
+  border: 1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    background 0.16s,
+    border-color 0.16s;
+}
+/* A larger target than the box. */
+.checkbox::before {
+  content: "";
+  position: absolute;
+  inset: -10px;
+}
+.checkbox:hover {
+  border-color: var(--accent);
+}
+.checkbox:is(:checked, :indeterminate) {
+  background: var(--action);
+  border-color: var(--action);
+}
+.checkbox::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--on-action);
+  clip-path: polygon(17% 52%, 27% 41%, 42% 56%, 73% 22%, 84% 32%, 43% 78%);
+  scale: 0;
+  transition: scale 0.22s var(--spring);
+}
+.checkbox:indeterminate::after {
+  clip-path: inset(43% 22% round 2px);
+}
+.checkbox:is(:checked, :indeterminate)::after {
+  scale: 1;
+}
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+}
+.switch-row small {
+  display: block;
+  margin-top: 1px;
+}
+.switch {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  appearance: none;
+  border-radius: 26px;
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
+  cursor: pointer;
+  transition: background 0.22s;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px #0003;
+  transition: translate 0.28s var(--spring);
+}
+.switch:checked {
+  background: var(--action);
+}
+.switch:checked::after {
+  translate: 18px 0;
+}
+@media (forced-colors: active) {
+  .checkbox,
+  .switch {
+    appearance: auto;
+  }
+}
+
+/* Asking before something cannot be undone. */
+.confirm {
+  gap: 12px;
+}
+.confirm h2 svg {
+  color: var(--danger);
+}
+.confirm > p {
+  line-height: 1.75;
+  color: var(--muted);
+}
+.confirm > ul {
+  min-height: 0;
+  max-height: 190px;
+  margin: 0;
+  padding: 8px 14px;
+  overflow-y: auto;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.95;
+  background: var(--field);
+  border-radius: 13px;
+  overflow-wrap: anywhere;
+}
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 6px;
+}
+.confirm-actions > button {
+  min-width: 92px;
+  padding: 10px 18px;
+  border-radius: 12px;
+}
+.danger-fill {
+  color: #fff;
+  font-weight: 600;
+  background: #c9384f;
+}
+.danger-fill:hover {
+  background: #b22d43;
+}
+/* iOS zooms into any text box set smaller than this. */
+@media (pointer: coarse) {
+  .field :is(input, textarea),
+  .stepper input,
+  .select-search input,
+  .filter input {
+    font-size: 16px;
+  }
+}

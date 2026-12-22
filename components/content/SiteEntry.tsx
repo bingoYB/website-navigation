@@ -1,10 +1,11 @@
 "use client";
 import Link from "next/link";
-import { ArrowUpRight, BookOpen, FileText, Star } from "lucide-react";
+import { ArrowUpRight, BookOpen, FileText } from "lucide-react";
 import type { Site } from "@/data/schema";
 import SiteIcon from "@/components/SiteIcon";
-import { useFavorites } from "@/components/Favorites";
+import Pin from "@/components/Pin";
 import { displayName, summary } from "@/utils/display";
+import { lendIcon } from "@/utils/lendIcon";
 import "@/styles/content.css";
 
 /** One site in a topic: catalog name and summary, the topic's note, a pin. */
@@ -21,17 +22,15 @@ export default function SiteEntry({
   article?: string;
   guide?: string;
 }) {
-  const { items, save } = useFavorites();
-  const saved = items.some((item) => item.url === site.url);
   const name = displayName(site.name);
   return (
-    <li className="topic-site" id={id}>
+    <li className="topic-site" id={id} onPointerEnter={lendIcon}>
       <SiteIcon {...site} />
       <div>
         <h3>
           <a
             href={site.url}
-            data-outbound=""
+            data-outbound={name}
             target="_blank"
             rel="nofollow noopener noreferrer"
           >
@@ -58,19 +57,7 @@ export default function SiteEntry({
           </p>
         )}
       </div>
-      <button
-        aria-pressed={saved}
-        aria-label={(saved ? "移出常用 · " : "加入常用 · ") + name}
-        title={saved ? "移出常用" : "加入常用"}
-        className="pin"
-        onClick={() =>
-          save(
-            saved ? items.filter((s) => s.url !== site.url) : [...items, site],
-          )
-        }
-      >
-        <Star size={16} fill={saved ? "currentColor" : "none"} />
-      </button>
+      <Pin site={site} />
     </li>
   );
 }

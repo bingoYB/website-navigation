@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { categories, often, sites } from "@/data";
 import PersonalSpace from "@/components/PersonalSpace";
+import Vista from "@/components/Vista";
 
 // Personal page: the shell is static and favorites load in the browser, from
 // localStorage or the signed-in account. Not for search engines or the sitemap.
@@ -13,7 +14,12 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="wrap me">
-      <h1>我的收藏</h1>
+      <Vista />
+      <header className="masthead">
+        <div className="masthead-title">
+          <h1>我的收藏</h1>
+        </div>
+      </header>
       <PersonalSpace
         catalog={[...sites, ...often.flatMap((group) => group.item)]}
         categories={categories.map(({ id, title }) => ({ id, title }))}

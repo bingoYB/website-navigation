@@ -1,6 +1,8 @@
 import { often, sites } from "./index";
 import type { Site } from "./schema";
 
+// `updated` is the day the text was last written or revised. Change it
+// together with the text: it is shown on the page and sent to search engines.
 export const guideEntries = [
   {
     slug: "doc2x",
@@ -13,6 +15,7 @@ export const guideEntries = [
     source:
       "https://doc2x.noedgeai.com/help/zh-cn/introduction/doc2x-parse-features.html",
     sourceTitle: "Doc2X 解析功能介绍",
+    updated: "2026-12-18",
   },
   {
     slug: "smallpdf",
@@ -24,6 +27,7 @@ export const guideEntries = [
       "Smallpdf 可以把多份 PDF 按指定顺序合并。选择要合并的文件，拖动缩略图调整顺序，确认后下载合并的 PDF。",
     source: "https://smallpdf.com/merge-pdf",
     sourceTitle: "Smallpdf 合并 PDF",
+    updated: "2026-12-18",
   },
   {
     slug: "cloudconvert",
@@ -35,6 +39,7 @@ export const guideEntries = [
       "CloudConvert 可以把 MP4 视频转换成 MP3 音频。选择带有音轨的视频，把输出格式设为 MP3，转换后下载并试听。",
     source: "https://cloudconvert.com/mp4-to-mp3",
     sourceTitle: "CloudConvert 的 MP4 转 MP3 工具",
+    updated: "2026-12-18",
   },
   {
     slug: "baimiao",
@@ -46,6 +51,7 @@ export const guideEntries = [
       "白描网页版可以用 OCR 将照片上的文字识别为可复制的文本。上传图片，核对识别结果后，把需要的段落复制到文档中。",
     source: "https://web.baimiaoapp.com/",
     sourceTitle: "白描网页版文字识别",
+    updated: "2026-12-18",
   },
   {
     slug: "photopea",
@@ -57,6 +63,7 @@ export const guideEntries = [
       "Photopea 可以在浏览器里打开和编辑 PSD。修改后用“保存为 PSD”保留图层，需要发给别人预览时再单独导出 PNG 或 JPG。",
     source: "https://www.photopea.com/learn/opening-saving",
     sourceTitle: "Photopea 打开与保存文件指南",
+    updated: "2026-12-18",
   },
   {
     slug: "remove-bg",
@@ -68,6 +75,7 @@ export const guideEntries = [
       "remove.bg 可以自动把主体从背景中分离。上传照片后下载透明背景的 PNG，再把它放进海报或演示文稿中。",
     source: "https://www.remove.bg/zh",
     sourceTitle: "remove.bg 背景移除工具",
+    updated: "2026-12-18",
   },
   {
     slug: "tinyjpg",
@@ -79,6 +87,7 @@ export const guideEntries = [
       "TinyJPG 可以压缩 JPG 图片。上传原图后下载压缩版，比较前后文件大小。如果上传平台限制的是像素尺寸，还需要另外调整宽高。",
     source: "https://tinyjpg.com/",
     sourceTitle: "TinyJPG 图片压缩说明",
+    updated: "2026-12-18",
   },
   {
     slug: "carbon",
@@ -90,6 +99,7 @@ export const guideEntries = [
       "Carbon 可以把代码片段排成带语法高亮的图片。粘贴代码，选择语言和配色，调整画面宽度，再导出 PNG 或 SVG。",
     source: "https://github.com/carbon-app/carbon",
     sourceTitle: "Carbon 官方项目说明",
+    updated: "2026-12-18",
   },
   {
     slug: "supabase",
@@ -101,6 +111,7 @@ export const guideEntries = [
       "Supabase 在同一个项目中提供 PostgreSQL 数据库和 Auth 身份验证。可以先建一张业务表，再接入登录，让记录关联到对应用户。",
     source: "https://supabase.com/docs",
     sourceTitle: "Supabase 开发文档",
+    updated: "2026-12-18",
   },
   {
     slug: "tool-lu",
@@ -112,6 +123,7 @@ export const guideEntries = [
       "Tool.lu 的 JSON 编辑器可以根据样例生成 Go 结构体。粘贴有代表性的 JSON，选择生成 Go 结构体，再检查可空字段和数组元素的类型。",
     source: "https://tool.lu/json/",
     sourceTitle: "Tool.lu JSON 编辑器",
+    updated: "2026-12-18",
   },
 ] as const;
 

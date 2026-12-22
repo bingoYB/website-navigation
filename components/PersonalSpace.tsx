@@ -4,14 +4,17 @@ import {
   ArrowDown,
   ArrowUp,
   Check,
+  Folder,
   ListOrdered,
   Pencil,
   Plus,
   Search,
   Send,
+  Star,
   Trash2,
   X,
 } from "lucide-react";
+import Link from "next/link";
 import type { Site } from "@/data/schema";
 import { useLiveSites } from "@/state/catalog";
 import { displayName, summary } from "@/utils/display";
@@ -27,6 +30,7 @@ import {
   type Favorite,
   type FavoriteFilter,
 } from "@/utils/favorites";
+import { clearRecent, useRecent } from "@/utils/recent";
 import { createSearch } from "@/utils/search";
 import { useAuth } from "./Account";
 import FavoriteDialog, {
@@ -36,7 +40,10 @@ import FavoriteDialog, {
   type FavoriteTarget,
 } from "./FavoriteDialog";
 import { SyncNote, useFavorites } from "./Favorites";
+import { categoryIcons } from "./categoryIcons";
 import { Card } from "./navItem";
+import Segmented from "./Segmented";
+import { SearchField } from "./form";
 import SiteIcon from "./SiteIcon";
 
 type Props = { catalog: Site[]; categories: CategoryOption[] };
@@ -83,6 +90,40 @@ const filters: { id: FavoriteFilter; title: string }[] = [
   { id: "catalog", title: "站内收录" },
   { id: "custom", title: "自定义" },
 ];
+
+function GroupIcon({ id }: { id: string | null }) {
+  const Icon = (id && categoryIcons[id]) || Folder;
+  return <Icon aria-hidden="true" />;
+}
+
+/** The last sites opened from here, kept in this browser only. */
+function RecentRow() {
+  const visits = useRecent((state) => state.visits);
+  if (!visits.length) return null;
+  return (
+    <section className="me-recent" aria-labelledby="recent-heading">
+      <h2 id="recent-heading">最近访问</h2>
+      <ul>
+        {visits.map((visit) => (
+          <li key={visit.url}>
+            <a
+              href={visit.url}
+              data-outbound={visit.name}
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+            >
+              <SiteIcon {...visit} />
+              <span>{visit.name}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <button className="edit" onClick={clearRecent}>
+        清空
+      </button>
+    </section>
+  );
+}
 
 function SiteFavorites({ catalog: snapshot, categories: fallback }: Props) {
   const sites = useLiveSites(snapshot);
@@ -138,32 +179,26 @@ function SiteFavorites({ catalog: snapshot, categories: fallback }: Props) {
     <>
       <SyncNote />
       <div className="me-toolbar">
-        <label className="filter">
-          <Search size={17} />
-          <input
-            aria-label="搜索我的收藏"
-            placeholder="搜索我的收藏"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-          {query && (
-            <button aria-label="清空搜索" onClick={() => setQuery("")}>
-              <X size={16} />
-            </button>
-          )}
-        </label>
-        <div className="filters" role="group" aria-label="按来源筛选">
-          {filters.map((f) => (
-            <button
-              key={f.id}
-              aria-pressed={filter === f.id}
-              onClick={() => setFilter(f.id)}
-            >
-              {f.title}
-              <small>{counts[f.id]}</small>
-            </button>
-          ))}
-        </div>
+        <SearchField
+          label="搜索我的收藏"
+          value={query}
+          onChange={setQuery}
+          slash
+        />
+        <Segmented<FavoriteFilter>
+          label="按来源筛选"
+          value={filter}
+          onChange={setFilter}
+          options={filters.map((f) => ({
+            value: f.id,
+            label: (
+              <>
+                {f.title}
+                <small>{counts[f.id]}</small>
+              </>
+            ),
+          }))}
+        />
         <div className="me-actions">
           <button
             className="edit"
@@ -185,23 +220,31 @@ function SiteFavorites({ catalog: snapshot, categories: fallback }: Props) {
         </div>
       </div>
       {!items.length && !syncing && (
-        <p className="me-empty">
-          还没有收藏。点击「添加网站」收藏任意网址，或在分类页点亮星标。
-        </p>
+        <div className="me-blank">
+          <Star size={30} aria-hidden="true" />
+          <strong>还没有收藏</strong>
+          <p>添加任意网址，或者在分类页点亮网站右上角的星标。</p>
+          <Link className="outline" href="/nav/tools" prefetch={false}>
+            去逛逛工具
+          </Link>
+        </div>
       )}
       {!!items.length && !groups.length && (
         <p className="me-empty" role="status">
           没有匹配的收藏
         </p>
       )}
+      {!searching && !arranging && <RecentRow />}
       {groups.map((group) => (
         <section
           className="me-group"
           key={group.id ?? "none"}
+          data-cat={group.id ?? undefined}
           aria-label={headings ? undefined : "收藏列表"}
         >
           {headings && (
             <h2>
+              <GroupIcon id={group.id} />
               {group.title}
               <small>{group.items.length}</small>
             </h2>
@@ -221,7 +264,7 @@ function SiteFavorites({ catalog: snapshot, categories: fallback }: Props) {
                         href={item.url}
                         target="_blank"
                         rel="nofollow noopener noreferrer"
-                        data-outbound=""
+                        data-outbound={name}
                       >
                         {name}
                       </a>

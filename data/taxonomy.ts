@@ -16,6 +16,18 @@ export const topCategories = [
 ] as const;
 export type CategoryId = (typeof topCategories)[number]["id"];
 
+/** What a category page is about, in the words people search for: it follows
+    the category name in the page title. */
+export const categoryKeywords: Record<CategoryId, string> = {
+  tools: "AI 助手、文档转换与图片处理",
+  dev: "前端、后端、AI 开发与文档教程",
+  design: "图标插画、配色与图库素材",
+  study: "课程、书籍阅读与语言学习",
+  news: "热榜、新闻、科技与财经",
+  life: "购物优惠、出行与健康",
+  films: "影视、动漫、音乐与游戏",
+};
+
 /** HamHome presets: 关键词预设, 「通用」方案, 「专业」方案. */
 export type HamhomePreset = "keywords" | "general" | "professional";
 

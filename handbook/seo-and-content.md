@@ -11,22 +11,39 @@
 | `/tools/[slug]` | 工具指南 | 是 |
 | `/topics`、`/topics/[slug]` | 专题（见「[专题与文章](#专题与文章)」） | 是 |
 | `/articles`、`/articles/[slug]` | 文章 | 是 |
+| `/about` | 关于本站：收录方式、巡检、广告、隐私说明、友情链接、反馈。页脚链接到它的 `#listing` 和 `#privacy` 两节，改动这两个锚点时同步修改 [components/Footer.tsx](../components/Footer.tsx) | 是 |
 | `/me` | 我的收藏（见「[我的收藏](backend.md#我的收藏)」） | 否，`noindex` |
 | `/admin` | 管理后台 | 否，`noindex` |
 
-分类页内的分组锚点是 `/nav/<分类>#<分组标识>`，旧的 `#<分类>-<序号>` 锚点会在浏览器里跳到对应分组的新位置（见「[两级分类](catalog.md#两级分类)」）。侧栏按路由高亮（[utils/railCurrent.ts](../utils/railCurrent.ts)）：指南页高亮「工具」，`/admin` 不高亮任何项。
+分类页内的分组锚点是 `/nav/<分类>#<分组标识>`，旧的 `#<分类>-<序号>` 锚点会在浏览器里跳到对应分组的新位置（见「[两级分类](catalog.md#两级分类)」）。侧栏按路由高亮（[utils/railCurrent.ts](../utils/railCurrent.ts)）：指南页高亮「工具」，`/about` 和 `/admin` 不高亮任何项。
 
 卡片仍直达官网，带「指南」的条目还可以打开 `/tools/[slug]`。在 [data/guides.ts](../data/guides.ts) 维护稳定的 slug、匹配域名、主题和使用建议。已发布的 slug 请保持不变。指南按域名在全部分类（含隐藏的 often）里找网站；网站被删除或标记失效时，构建跳过这条指南并输出 `[guides]` 警告，不会失败。全部指南都失效时，`/tools/` 下只导出一个 404 占位页 `_none`（与专题、文章的空集合做法相同），`verify:export` 照常通过。
 
+每页的页脚列出分类、站内页面、关于和友情链接。友情链接在 [data/links.ts](../data/links.ts) 维护，页脚和 `/about` 共用同一份数据。
+
 两站的 canonical、Open Graph、sitemap 和 robots 默认指向 Cloudflare 主站。换域名时在两套构建与校验环境中统一设置 `SITE_URL` 为主站源地址（不含路径）。GitHub Pages 的 `NEXT_PUBLIC_BASE_PATH` 仅用于实际访问路径。
+
+### 标题与分享图
+
+- 分类页的标题是「分类名 + 导航：关键词」，关键词在 [data/taxonomy.ts](../data/taxonomy.ts) 的 `categoryKeywords` 维护。分组有较大变化时同步修改，只写分类里确实有的内容。
+- 专题和文章各有一张 1200×630 的分享图，由 [scripts/make-share.mjs](../scripts/make-share.mjs) 生成到 `public/brand/share/`，图上的标题记录在 [data/share.json](../data/share.json)。新增内容或改标题后重新运行脚本（用法见文件开头，需要字体包）；没有运行时，页面自动改用品牌图，不会显示旧标题。
+- 其他页面使用 `public/brand/share.png`。
+
+### 首屏加载
+
+- 山水图是多数页面最大的元素，只在样式里引用，浏览器发现得晚。[app/layout.tsx](../app/layout.tsx) 提前加载它，900px 以下的屏幕使用小图 `shanshui-small.webp`。替换图片时两张一起换，断点和 [styles/scene.css](../styles/scene.css) 的 `--painting` 保持一致。
+- 站内链接用 [components/IntentLink.tsx](../components/IntentLink.tsx)，鼠标移入或键盘聚焦时才预取目标页；直接用 `next/link` 时加上 `prefetch={false}`。
+- 弹窗和浮层（推荐网站、编辑收藏、天色、快速查找）在第一次打开时才加载。
 
 ### 答案引擎优化（AEO）
 
-在 `data/guides.ts` 中为每个任务写一个具体问题（`question`），用一两句话说明工具能做什么、如何操作和预期结果（`answer`）。将容易出错的步骤放在 `tip`，用 `source` 和 `sourceTitle` 链接到能核实该功能的官方资料。功能变化时同步复核答案和来源。
+在 `data/guides.ts` 中为每个任务写一个具体问题（`question`），用一两句话说明工具能做什么、如何操作和预期结果（`answer`）。将容易出错的步骤放在 `tip`，用 `source` 和 `sourceTitle` 链接到能核实该功能的官方资料。功能变化时同步复核答案和来源，并把 `updated` 改成当天；这个日期会显示在页面上，也会写入 JSON-LD 和 sitemap，没有改内容就不要改日期。
 
-首页按任务链接到全部指南。分类介绍、答案和出处直接写入静态 HTML。页面正文、摘要和 JSON-LD 共用数据。构建后运行 `npm run verify:export`，离线检查首页问题与详情页的对应关系、分类锚点、官方链接和主站规范地址。检查不验证外部页面的可用性或事实准确性。
+指南页的 h1 是问题本身，网站名在它上面。
 
-发布后用 Search Console 检查主站网址的抓取与索引状态，并检查 CDN 是否误拦 Googlebot 或 OAI-SearchBot。可参考 [Google AI 搜索功能说明](https://developers.google.com/search/docs/appearance/ai-features) 和 [OpenAI 爬虫说明](https://developers.openai.com/api/docs/bots)。
+首页按任务链接到全部指南。分类介绍、答案和出处直接写入静态 HTML。页面正文、摘要和 JSON-LD 共用数据。构建后运行 `npm run verify:export`，离线检查首页问题与详情页的对应关系、分类锚点、分类 JSON-LD 与页面上的网站是否一致、官方链接和主站规范地址。检查不验证外部页面的可用性或事实准确性。
+
+发布后用 Search Console 检查主站网址的抓取与索引状态，并检查 CDN 是否误拦 Googlebot 或 OAI-SearchBot。可参考 [Google 生成式 AI 搜索优化指南](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) 和 [OpenAI 爬虫说明](https://developers.openai.com/api/docs/bots)。
 
 ## 专题与文章
 
@@ -88,6 +105,6 @@ content/
 
 ### 站内入口与校验
 
-侧栏有「专题」「文章」入口；首页有「专题与文章」区块；分类页有同分类专题时显示「相关专题」；有文章的网站卡片显示「介绍」。sitemap 收录四类路由，专题和文章带 `lastModified`。统计的 page_view 新增 `topic`、`article` 两个固定标签（完整标签见「[统计与隐私](privacy.md#统计与隐私)」）。
+侧栏有「专题」「文章」入口；首页有「专题与文章」区块；分类页有同分类专题时显示「相关专题」；有文章的网站卡片显示「介绍」。sitemap 收录四类路由，专题、文章和指南带 `lastModified`。统计的 page_view 新增 `topic`、`article` 两个固定标签（完整标签见「[统计与隐私](privacy.md#统计与隐私)」）。
 
 `npm test` 覆盖 frontmatter 校验、站点匹配与失效回退、slug 唯一性。`npm run verify:export` 额外检查新页面的 canonical 与 sitemap、唯一 h1、面包屑、JSON-LD 与正文一致（专题 `ItemList` 与网站列表、FAQ、文章日期与标签）、文章 citation 为 https 且在页面可见，以及索引页是否列出全部已导出的页面。

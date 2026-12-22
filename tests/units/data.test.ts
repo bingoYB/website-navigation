@@ -1,3 +1,6 @@
+import fs from "node:fs";
+import path from "node:path";
+import drawn from "../../data/share.json";
 import { siteSchema } from "../../data/schema";
 import { createSearch } from "../../utils/search";
 import { guideEntries, guides, resolveGuides } from "../../data/guides";
@@ -77,4 +80,25 @@ test("guide questions are unique and answers cite HTTPS sources", () => {
     expect(new URL(guide.source).protocol).toBe("https:");
     expect(guide.sourceTitle.trim()).toBeTruthy();
   }
+});
+
+test("guides carry the day of their last revision", () => {
+  for (const { slug, updated } of guideEntries) {
+    expect([slug, updated]).toEqual([
+      slug,
+      expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/),
+    ]);
+    expect(new Date(updated).toISOString().slice(0, 10)).toBe(updated);
+  }
+});
+
+test("every recorded share picture exists", () => {
+  const folder = path.join(__dirname, "../../public/brand/share");
+  expect(
+    Object.keys(drawn).map((page) => page.replace("/", "-") + ".jpg"),
+  ).toEqual(expect.arrayContaining(fs.readdirSync(folder)));
+  for (const page of Object.keys(drawn))
+    expect(
+      fs.existsSync(path.join(folder, page.replace("/", "-") + ".jpg")),
+    ).toBe(true);
 });
