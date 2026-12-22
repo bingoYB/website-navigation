@@ -28,6 +28,12 @@ const banner = {
   title: "示例",
   url: "https://example.org/",
 } satisfies CreativeInput;
+const tile = {
+  ...banner,
+  slot: "home-hero",
+  kind: "tile",
+  image: "/sponsors/tile.png",
+} satisfies CreativeInput;
 const at = (value: string) => Date.parse(value);
 const parse = (list: CreativeInput[]) => parseAds(list);
 const sequence = (...values: number[]) => () => values.shift() ?? 0;
@@ -37,9 +43,10 @@ test("shipped config is empty and normal builds carry no demo creatives", () => 
   expect(creatives).toEqual([]);
 });
 
-test("placements register the eight live slots and the reserved ones", () => {
+test("placements register the nine live slots and the reserved ones", () => {
   const live = placementIds.filter((id) => placements[id].live);
   expect(live).toEqual([
+    "home-hero",
     "home-mid",
     "category-top",
     "category-inline",
@@ -81,8 +88,9 @@ test("schema accepts each kind and rejects unsafe or misplaced creatives", () =>
         client: "pub-1",
         unit: "42",
       },
+      { ...tile, id: "e" },
     ]),
-  ).toHaveLength(4);
+  ).toHaveLength(5);
   for (const invalid of [
     { url: "http://example.org/" },
     { url: "javascript:alert(1)" },
@@ -102,6 +110,14 @@ test("schema accepts each kind and rejects unsafe or misplaced creatives", () =>
     expect(adsSchema.safeParse([{ ...banner, ...invalid }]).success).toBe(false);
   }
   expect(adsSchema.safeParse([banner, banner]).success).toBe(false);
+  // A tile is its picture, and only the home stage has a frame for it.
+  for (const invalid of [
+    { image: undefined },
+    { slot: "home-mid" },
+    { title: "一二三四五六七八九十一二三四" },
+  ]) {
+    expect(adsSchema.safeParse([{ ...tile, ...invalid }]).success).toBe(false);
+  }
   expect(() => parse([{ ...banner, slot: "sidebar-foot" }])).toThrow(
     /sidebar-foot 不接受 banner/,
   );

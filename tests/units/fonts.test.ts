@@ -21,7 +21,7 @@ test("the subset fonts cover every couplet, seal and page title", () => {
     expect(missing(lines.join("") + author + title)).toBe("");
   expect(missing(solarTerms.join(""))).toBe("");
   expect(missing(topCategories.map(({ title }) => title).join(""))).toBe("");
-  expect(missing("常用网站按任务找专题与文章导航0123456789:")).toBe("");
+  expect(missing("常用网站今日指路按任务找专题与文章导航0123456789:")).toBe("");
   // Inner pages: index titles, volume numbers, seals and the 404 couplet.
   expect(missing("网站专题网站介绍我的收藏管理后台")).toBe("");
   expect(missing("上一卷下一卷一二三四五六七八九十问答锦囊")).toBe("");

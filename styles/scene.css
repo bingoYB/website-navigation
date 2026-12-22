@@ -36,7 +36,8 @@ main {
   top: 0;
   left: calc(-1 * var(--rail));
   right: 0;
-  height: 684px;
+  /* The strip under the dock takes 80px; see .dock-row for the wide layout. */
+  height: 764px;
   overflow: hidden;
   pointer-events: none;
   background: var(--sky);
@@ -534,20 +535,31 @@ main {
   white-space: nowrap;
 }
 
-/* Dock of favorites, floating on the water. */
-.dock {
-  position: relative;
-  z-index: 1;
+/* Dock of favorites floating on the water, with one glass tile next to it: the
+   home-hero ad, or 今日指路. Where the workspace is too narrow for both, the
+   tile becomes a strip under the dock. */
+.dock-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
   width: min(940px, 100% - 64px);
   margin: 58px auto 0;
-  border-radius: 28px;
+}
+.dock,
+.hero-tile {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
   background: color-mix(in srgb, var(--paper) 62%, transparent);
   backdrop-filter: blur(20px) saturate(1.5);
   border: 1px solid color-mix(in srgb, var(--paper) 70%, transparent);
   box-shadow: 0 26px 60px #2443601f;
   animation: appear 0.75s var(--ease);
 }
-[data-theme="dark"] .dock {
+.dock {
+  border-radius: 28px;
+}
+[data-theme="dark"] :is(.dock, .hero-tile) {
   border-color: #ffffff14;
 }
 .dock-tray {
@@ -624,6 +636,132 @@ main {
   font-size: 12.5px;
 }
 
+.hero-tile {
+  --corner: 22px;
+  height: 68px;
+  border-radius: var(--corner);
+  overflow: hidden;
+}
+/* Focus ring of the link that covers the tile, inside its clipped corners. */
+.hero-tile > a:focus-visible {
+  outline: none;
+}
+.hero-tile > a:focus-visible::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: calc(var(--corner) - 1px);
+  box-shadow: inset 0 0 0 3px var(--action);
+}
+/* The recommended site is only known in the browser. */
+@media (scripting: none) {
+  .hero-tile {
+    display: none;
+  }
+}
+.daily {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 20px;
+}
+/* A corner of the brand painting behind the text. */
+.daily::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--painting) 30% 100% / max(900px, 100%) auto no-repeat;
+  opacity: 0.2;
+  mask-image: linear-gradient(transparent, #000 60%);
+}
+[data-theme="dark"] .daily::before {
+  filter: brightness(0.42) saturate(1.5);
+}
+.daily h2 {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 600 15px/20px var(--song);
+  letter-spacing: 0.12em;
+}
+.daily h2::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 2px 1px;
+  rotate: 45deg;
+  background: var(--seal);
+}
+.daily-site {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  animation: appear 0.4s var(--ease);
+}
+/* The whole tile opens the site; only the button stays above the link. */
+.daily-site::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.daily-site .mark {
+  width: 42px;
+  height: 42px;
+}
+.daily-site:hover .mark {
+  transform: scale(1.06);
+}
+.daily-body {
+  min-width: 0;
+}
+.daily-body strong {
+  display: block;
+  overflow: hidden;
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.daily-body span {
+  --lines: 1;
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--lines);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.daily-next {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 4px;
+  margin: 0 -8px 0 auto;
+  padding: 5px 8px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.daily-next:hover {
+  color: var(--accent);
+  background: color-mix(in srgb, var(--paper) 60%, transparent);
+}
+.daily-next svg {
+  transition: rotate 0.4s var(--ease);
+}
+.daily-next:active svg {
+  rotate: 120deg;
+}
+
 @keyframes settle {
   from {
     opacity: 0;
@@ -663,6 +801,66 @@ main {
   }
 }
 
+/* Room for the tile beside the dock. It takes the dock's height, so its
+   content follows its own size: two rows of favorites make it a tall tile. */
+@container workspace (min-width: 990px) {
+  .scene {
+    height: 684px;
+  }
+  .dock-row {
+    grid-template-columns: minmax(0, 1fr) 256px;
+    gap: 14px;
+    width: min(1000px, 100% - 64px);
+  }
+  .dock-tray {
+    grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+  }
+  .hero-tile {
+    container: hero-tile / size;
+    --corner: 28px;
+    height: auto;
+    min-height: 160px;
+  }
+  .daily {
+    flex-flow: row wrap;
+    align-content: space-between;
+    gap: 0;
+    padding: 12px 18px 16px;
+  }
+  .daily::before {
+    opacity: 0.36;
+  }
+  .daily-next {
+    order: 1;
+  }
+  .daily-site {
+    flex: 0 0 100%;
+    order: 2;
+  }
+  .daily-site .mark {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+  }
+  .daily-body span {
+    --lines: 2;
+  }
+}
+@container hero-tile (min-height: 220px) {
+  .daily-site {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .daily-site .mark {
+    width: 60px;
+    height: 60px;
+    border-radius: 18px;
+  }
+  .daily-body span {
+    --lines: 4;
+  }
+}
+
 /* No room beside the clock: the seal joins the date instead. */
 @media (max-width: 1240px) {
   .colophon {
@@ -677,7 +875,7 @@ main {
     --rail: 0px;
     --land: 1240px;
     left: 0;
-    height: 660px;
+    height: 740px;
   }
   .hero {
     padding-top: 84px;
@@ -694,7 +892,7 @@ main {
   /* The pagoda shows between the dock and the directory. */
   .scene {
     --land: 1080px;
-    height: 716px;
+    height: 802px;
   }
   .stage {
     padding-bottom: 62px;
@@ -756,10 +954,48 @@ main {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .dock {
+  .dock-row {
+    gap: 10px;
     width: calc(100% - 32px);
     margin-top: 34px;
+  }
+  .dock {
     border-radius: 24px;
+  }
+  .hero-tile {
+    --corner: 20px;
+    height: 76px;
+  }
+  /* Tall enough to tap. */
+  .daily-next {
+    padding-block: 12px;
+  }
+  /* Three lines beside the icon: heading, name, description. */
+  .daily {
+    gap: 8px;
+    padding: 0 14px;
+  }
+  .daily h2 {
+    position: absolute;
+    top: 9px;
+    left: 68px;
+    gap: 6px;
+    font-size: 11.5px;
+    line-height: 16px;
+  }
+  .daily-site {
+    gap: 12px;
+  }
+  .daily-body {
+    padding-top: 15px;
+  }
+  .daily-body strong {
+    font-size: 14.5px;
+    line-height: 20px;
+  }
+  .daily-body span {
+    font-size: 12px;
+    line-height: 17px;
   }
   .dock-tray {
     grid-template-columns: repeat(4, minmax(0, 1fr));

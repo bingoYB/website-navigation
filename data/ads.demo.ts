@@ -7,6 +7,16 @@ const demo = (slot: string) => "https://example.com/?ads-demo=" + slot;
 
 export const demoAds: CreativeInput[] = [
   {
+    id: "demo-home-hero",
+    slot: "home-hero",
+    kind: "tile",
+    label: "广告",
+    title: "示例画框：品牌或活动",
+    desc: "图片铺满，文字在下方",
+    url: demo("home-hero"),
+    image: "/brand/share.png",
+  },
+  {
     id: "demo-home-mid",
     slot: "home-mid",
     kind: "banner",
