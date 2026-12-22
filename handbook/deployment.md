@@ -6,7 +6,7 @@
 
 网站 [nav.imbingo.top](https://nav.imbingo.top/) 部署在 Cloudflare Pages，通过 Git 集成从 main 自动发布。
 
-GitHub Actions 在 PR 和 main 更新时运行检查、测试和完整构建（[validate.yml](../.github/workflows/validate.yml)），不负责发布。docs 是导出目录，已加入忽略规则；生成文件无需提交。master、cloud-page、nextjs-version 分支只保留历史，不再用于发布。
+GitHub Actions 在 PR 和 main 更新时运行检查、测试和完整构建（[validate.yml](../.github/workflows/validate.yml)），不负责发布。docs 是导出目录，已加入忽略规则；生成文件无需提交。仓库只长期保留 main 分支；原来的 master、cloud-page 等旧分支已于 2026-12-22 删除，提交都在 main 的历史里。
 
 原来的 GitHub Pages 镜像（`bingoyb.github.io/website-navigation`）已于 2026-12-22 下线。
 
