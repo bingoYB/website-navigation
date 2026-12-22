@@ -32,7 +32,6 @@ const perHour = 5;
 const allowedOrigins = [
   /^https:\/\/nav\.imbingo\.top$/,
   /^https:\/\/([a-z0-9-]+\.)?website-navigation-e4h\.pages\.dev$/,
-  /^https:\/\/bingoyb\.github\.io$/,
   /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
 ];
 

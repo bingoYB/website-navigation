@@ -1,4 +1,4 @@
-# Cloudflare Pages response headers (the GitHub Pages mirror ignores them).
+# Cloudflare Pages response headers.
 /icons/*
   Cache-Control: public, max-age=604800
 

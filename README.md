@@ -2,7 +2,7 @@
 
 一个中文网址导航站：按分类查找实用网站，按任务选择工具，查看操作步骤和官方说明。
 
-访问：[nav.imbingo.top](https://nav.imbingo.top/)。另有一个 GitHub Pages 镜像 [bingoyb.github.io/website-navigation](https://bingoyb.github.io/website-navigation/)，和主站一起从 `main` 分支发布。
+访问：[nav.imbingo.top](https://nav.imbingo.top/)。
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset=".github/readme/home-dark.webp">
@@ -94,7 +94,7 @@ flowchart LR
 | `supabase/` | 数据库迁移、种子数据和本地栈配置 |
 | `tests/` | Jest 单元测试 |
 | `utils/` | 公共函数：配置、搜索、收藏、统计事件、SEO、广告校验等 |
-| `.github/` | GitHub Actions 工作流（快照同步、失效巡检、GitHub Pages 发布）、Issue 表单、README 截图 |
+| `.github/` | GitHub Actions 工作流（快照同步、失效巡检、构建校验）、Issue 表单、README 截图 |
 
 `docs/` 是构建输出目录，已加入忽略规则，不提交。
 
@@ -102,7 +102,7 @@ flowchart LR
 
 | 文档 | 内容 |
 | --- | --- |
-| [发布与构建](handbook/deployment.md) | 发布分支，Cloudflare Pages 与 GitHub Pages 的设置，两种路径的构建与校验 |
+| [发布与构建](handbook/deployment.md) | 发布分支，Cloudflare Pages 的设置，本地构建与校验 |
 | [导航目录](handbook/catalog.md) | 导航数据与快照，两级分类的结构和约定，网站图标，失效巡检 |
 | [后端](handbook/backend.md) | Supabase 与 Pages Functions 总览，收藏上限，我的收藏，推荐网站，管理后台，数据库变更 |
 | [路由、搜索引擎与内容](handbook/seo-and-content.md) | 路由与收录，答案引擎优化，专题与文章的字段、写作规范和校验 |

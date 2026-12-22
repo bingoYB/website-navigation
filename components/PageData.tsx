@@ -24,7 +24,7 @@ type Props = {
     }
 );
 
-// Use the same canonical identities on the main site and the Pages mirror.
+// Identities always use the canonical origin, also in preview deployments.
 export default function PageData({
   path,
   name,

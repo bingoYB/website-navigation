@@ -21,7 +21,7 @@
 
 每页的页脚列出分类、站内页面、关于和友情链接。友情链接在 [data/links.ts](../data/links.ts) 维护，页脚和 `/about` 共用同一份数据。
 
-两站的 canonical、Open Graph、sitemap 和 robots 默认指向 Cloudflare 主站。换域名时在两套构建与校验环境中统一设置 `SITE_URL` 为主站源地址（不含路径）。GitHub Pages 的 `NEXT_PUBLIC_BASE_PATH` 仅用于实际访问路径。
+canonical、Open Graph、sitemap 和 robots 默认使用 `https://nav.imbingo.top`。换域名时在构建与校验环境中设置 `SITE_URL` 为新的源地址（不含路径）。
 
 ### 标题与分享图
 
@@ -101,7 +101,7 @@ content/
 
 沿用上面 [AEO 小节](#答案引擎优化aeo)的要求：答案先行，`description` 直接说明这是什么、适合谁；专题的「快速结论」由每个网站的 `note` 生成。功能、额度、价格和限制都要先到官方页面核实，拿不准的不写，也不要照搬官网宣传语；文章在 `sources` 里列出依据。免费额度和价格变化快，正文写明「以官网页面为准」，复核后更新 `updated`。
 
-正文里以 `/` 开头的站内链接和图片会自动加上路径前缀，外部链接会加上 `target="_blank" rel="nofollow noopener noreferrer"` 和出站统计标记。不要在正文里手写 HTML 链接，否则 GitHub Pages 路径构建会缺少前缀。
+正文里以 `/` 开头的站内链接和图片会自动加上路径前缀，外部链接会加上 `target="_blank" rel="nofollow noopener noreferrer"` 和出站统计标记。不要在正文里手写 HTML 链接，否则会缺少这些处理。
 
 ### 站内入口与校验
 
