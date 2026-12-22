@@ -494,7 +494,7 @@
     gap: 2px;
   }
   .workspace {
-    container-type: inline-size;
+    container: workspace / inline-size;
   }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {

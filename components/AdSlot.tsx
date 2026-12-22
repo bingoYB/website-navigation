@@ -9,6 +9,13 @@ const AdPlacement = dynamic(() => import("./AdPlacement"));
 const filled = new Set(creatives.map((creative) => creative.slot));
 
 /** Ad or paid-promotion placement, registered in data/placements.ts. */
-export default function AdSlot({ id }: { id: PlacementId }) {
-  return filled.has(id) ? <AdPlacement id={id} /> : null;
+export default function AdSlot({
+  id,
+  fallback = null,
+}: {
+  id: PlacementId;
+  /** Shown in place of the ad whenever there is none to show. */
+  fallback?: React.ReactNode;
+}) {
+  return filled.has(id) ? <AdPlacement id={id} fallback={fallback} /> : fallback;
 }

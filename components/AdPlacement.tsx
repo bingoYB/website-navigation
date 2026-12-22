@@ -36,24 +36,36 @@ const readVisit = () => (current ??= { now: Date.now(), seed: Math.random() });
 const serverVisit = (): Visit | null => null;
 const subscribe = () => () => {};
 
-type Format = "banner" | "cards" | "text";
+type Format = "banner" | "cards" | "tile" | "text";
 
 /**
  * Renderer behind components/AdSlot.tsx, loaded only for slots that have
- * creatives. Renders nothing without an active creative, on ad-free routes
- * and for pro users.
+ * creatives. Without an active creative, on ad-free routes and for pro users
+ * it renders the fallback, or nothing.
  */
-export default function AdPlacement({ id }: { id: PlacementId }) {
+export default function AdPlacement({
+  id,
+  fallback = null,
+}: {
+  id: PlacementId;
+  fallback?: React.ReactNode;
+}) {
   const pathname = usePathname();
   const { ready, user, profile } = useAuth();
   const visit = useSyncExternalStore(subscribe, readVisit, serverVisit);
   const pool = creatives.filter((c) => c.slot === id && supported(c));
-  if (!pool.length || adFree(pathname) || profile?.plan === "pro") return null;
+  if (!pool.length || adFree(pathname) || profile?.plan === "pro")
+    return fallback;
   const { format } = placements[id];
   // Hold the reserved box until the plan of a signed-in user is known, so
-  // pro users never see an ad flash by.
+  // pro users never see an ad flash by. A slot with a fallback always ends up
+  // filled, so its box is held even when no creative was active at build time.
   if (!visit || !ready || (user && !profile)) {
     const count = reservedCount(pool, id, builtAt);
+    if (format === "tile")
+      return count || fallback ? (
+        <Frame id={id} format={format} label="" pending />
+      ) : null;
     return count ? (
       <Frame id={id} format={format} label="" pending>
         {Array.from({ length: count }, (_, i) =>
@@ -79,7 +91,7 @@ export default function AdPlacement({ id }: { id: PlacementId }) {
     now: visit.now,
     random: seededRandom(visit.seed * 4294967296 ^ hashSeed(id)),
   });
-  if (!picked.length) return null;
+  if (!picked.length) return fallback;
   return (
     <Frame id={id} format={format} label={picked[0].label}>
       {picked.map((creative) =>
@@ -104,7 +116,7 @@ function Frame({
   format: Format;
   label: string;
   pending?: boolean;
-  children: React.ReactNode;
+  children?: React.ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
   // ad_view fires once per mount, when half of the slot is on screen.
@@ -124,7 +136,10 @@ function Frame({
   }, [id, pending]);
   const props = {
     className:
-      "ad-slot ad-slot-" + format + (placements[id].wrap ? " wrap" : ""),
+      "ad-slot ad-slot-" +
+      format +
+      (format === "tile" ? " hero-tile" : "") +
+      (placements[id].wrap ? " wrap" : ""),
     "data-ad-slot": id,
     "data-pending": pending ? "" : undefined,
     "aria-hidden": pending || undefined,
@@ -142,19 +157,19 @@ function Frame({
   );
 }
 
+const imageSrc = (image: string) =>
+  image.startsWith("/") ? assetPath(image) : image;
+
 function Art({
   creative,
 }: {
   creative: Extract<Creative, { kind: "card" | "banner" }>;
 }) {
   if (!creative.image) return <SiteIcon url={creative.url} name={creative.title} />;
-  const src = creative.image.startsWith("/")
-    ? assetPath(creative.image)
-    : creative.image;
   return (
     <span className="mark ad-art" aria-hidden="true">
       <Image
-        src={src}
+        src={imageSrc(creative.image)}
         alt=""
         width={44}
         height={44}
@@ -185,6 +200,26 @@ function CreativeLink({
       <a className="ad-text" {...link}>
         {label}
         <span className="ad-title">{creative.title}</span>
+      </a>
+    );
+  if (creative.kind === "tile")
+    return (
+      <a className="ad-tile" {...link}>
+        <Image
+          className="ad-cover"
+          src={imageSrc(creative.image)}
+          alt=""
+          width={256}
+          height={163}
+          loading="eager"
+          unoptimized
+          referrerPolicy="no-referrer"
+        />
+        <span className="ad-body">
+          <strong>{creative.title}</strong>
+          {creative.desc && <span>{creative.desc}</span>}
+        </span>
+        {label}
       </a>
     );
   if (creative.kind === "card")

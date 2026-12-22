@@ -44,6 +44,14 @@ export const creativeSchema = z.discriminatedUnion("kind", [
     desc: text.optional(),
     image: image.optional(),
   }),
+  // The picture is the ad, so it is required.
+  z.strictObject({
+    ...base,
+    ...link,
+    kind: z.literal("tile"),
+    desc: text.optional(),
+    image,
+  }),
   z.strictObject({ ...base, ...link, kind: z.literal("text") }),
   // Reserved for third-party ad networks; see utils/adNetworks.ts.
   z.strictObject({

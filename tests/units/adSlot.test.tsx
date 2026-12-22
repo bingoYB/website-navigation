@@ -135,6 +135,45 @@ test("promoted cards fill up to the placement maximum", () => {
     .forEach((a) => expect(a.textContent).toContain("推广"));
 });
 
+describe("a slot with a fallback is never left empty", () => {
+  const tile = {
+    ...banner,
+    slot: "home-hero",
+    kind: "tile",
+    image: "/sponsors/tile.png",
+  } satisfies CreativeInput;
+  const slot = <AdPlacement id="home-hero" fallback={<p>今日指路</p>} />;
+
+  test("shows the labeled ad while one is active", () => {
+    use(tile);
+    const { container } = render(slot);
+    const link = container.querySelector("a.ad-tile");
+    expect(link?.textContent).toBe("示例横幅广告");
+    expect(link?.getAttribute("rel")).toContain("sponsored");
+    expect(container.querySelector("p")).toBeNull();
+  });
+
+  test("holds a blank tile until the plan is known, even for a later ad", () => {
+    use({ ...tile, start: "2999-01-01" });
+    mockAuth = { ready: true, user: { id: "u" }, profile: null };
+    const { container } = render(slot);
+    const frame = container.querySelector("[data-pending]");
+    expect(frame?.className).toContain("hero-tile");
+    expect(container.textContent).toBe("");
+  });
+
+  test("falls back for pro users, expired ads and empty slots", () => {
+    use(tile);
+    mockAuth = { ready: true, user: { id: "u" }, profile: { plan: "pro" } };
+    expect(render(slot).container.innerHTML).toBe("<p>今日指路</p>");
+    mockAuth = { ready: true, user: null, profile: null };
+    use({ ...tile, end: "2020-01-01" });
+    expect(render(slot).container.innerHTML).toBe("<p>今日指路</p>");
+    use();
+    expect(render(slot).container.innerHTML).toBe("<p>今日指路</p>");
+  });
+});
+
 test("ad_view fires once when half the slot is on screen", () => {
   let notify: (entries: { isIntersecting: boolean }[]) => void;
   const disconnect = jest.fn();
@@ -154,6 +193,9 @@ test("the slot gate renders nothing for slots without creatives", () => {
   // Loaded here, after beforeEach, because it reads the creatives on load.
   const { default: AdSlot } = jest.requireActual("../../components/AdSlot");
   expect(render(<AdSlot id="guide-end" />).container.innerHTML).toBe("");
+  expect(
+    render(<AdSlot id="home-hero" fallback={<p>占位</p>} />).container.innerHTML,
+  ).toBe("<p>占位</p>");
   expect(
     render(<AdSlot id="home-mid" />).container.querySelector("a"),
   ).not.toBeNull();

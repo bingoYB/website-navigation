@@ -3,6 +3,7 @@
 // nothing until it has a valid, currently active creative.
 
 export const placementIds = [
+  "home-hero",
   "home-mid",
   "category-top",
   "category-inline",
@@ -16,7 +17,7 @@ export const placementIds = [
 ] as const;
 export type PlacementId = (typeof placementIds)[number];
 
-export const adKinds = ["card", "banner", "text", "network"] as const;
+export const adKinds = ["card", "banner", "tile", "text", "network"] as const;
 export type AdKind = (typeof adKinds)[number];
 
 export type Placement = {
@@ -24,8 +25,11 @@ export type Placement = {
   page: string;
   /** Where on the page it sits, in page-reading order. */
   position: string;
-  /** Visual form. "cards" is a native promoted-card row. */
-  format: "banner" | "cards" | "text";
+  /**
+   * Visual form. "cards" is a native promoted-card row, "tile" a picture in a
+   * glass frame of the home stage (.hero-tile in styles/scene.css).
+   */
+  format: "banner" | "cards" | "tile" | "text";
   /** Creative kinds this placement accepts. */
   kinds: readonly AdKind[];
   /** Maximum creatives shown at once. */
@@ -54,6 +58,13 @@ const cards = {
   size: "推广卡片：与网站卡片同尺寸（最小高 94/85/76px，随断点变化），最多 4 张；image 为 1:1 图标，建议 96×96",
   limits: { title: 16, desc: 30 },
 } as const;
+const tile = {
+  format: "tile",
+  kinds: ["tile"],
+  max: 1,
+  size: "画框：宽 256px，高 163px，常用网站排成两行时约 263px；窄屏为高 68px 的横条，左侧 86×48 缩略图。image 必填，建议 1024×1024，主体放在中间",
+  limits: { title: 13, desc: 16 },
+} as const;
 const text = {
   format: "text",
   kinds: ["text"],
@@ -63,6 +74,12 @@ const text = {
 } as const;
 
 export const placements: Record<PlacementId, Placement> = {
+  "home-hero": {
+    ...tile,
+    page: "/",
+    position: "首页第一屏，常用网站（Dashboard）右侧；窄屏在其下方。没有广告时显示“今日指路”（DailySite）",
+    live: true,
+  },
   "home-mid": {
     ...banner,
     page: "/",

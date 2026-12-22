@@ -7,6 +7,7 @@ import Dashboard from "@/components/Dashboard";
 import Directory from "@/components/Directory";
 import { HomeContent } from "@/components/content/lists";
 import AdSlot from "@/components/AdSlot";
+import DailySite from "@/components/DailySite";
 
 import Link from "next/link";
 import PageData from "@/components/PageData";
@@ -30,10 +31,13 @@ export default function Home() {
           <Scene />
           <Search sites={catalog} />
         </section>
-        <Dashboard
-          catalog={catalog}
-          categories={categories.map(({ id, title }) => ({ id, title }))}
-        />
+        <div className="dock-row">
+          <Dashboard
+            catalog={catalog}
+            categories={categories.map(({ id, title }) => ({ id, title }))}
+          />
+          <AdSlot id="home-hero" fallback={<DailySite sites={sites} />} />
+        </div>
       </div>
       <Directory
         categories={categories.map(({ id, title, sub }) => ({
