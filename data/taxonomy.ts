@@ -2,7 +2,7 @@
 // categories of the HamHome browser extension (bookmark import and sync).
 // The seven top-level categories are fixed: none are added, removed or
 // renamed, and their ids are public URLs (/nav/<id>) that never change.
-// Groups below them grow with the content (see README, 两级分类).
+// Groups below them grow with the content (see handbook/catalog.md, 两级分类).
 // Keep in sync with scripts/taxonomy-v2.json (checked by tests/units/taxonomy.test.ts).
 
 export const topCategories = [
