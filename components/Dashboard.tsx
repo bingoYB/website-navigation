@@ -1,8 +1,6 @@
 "use client";
 import {
-  Star,
   SlidersHorizontal,
-  Compass,
   ChevronRight,
   ArrowUp,
   ArrowDown,
@@ -11,23 +9,28 @@ import {
   Check,
   Search,
 } from "lucide-react";
+import {
+  useMotionValue,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from "motion/react";
+import * as m from "motion/react-m";
 import { useRef, useState, useMemo } from "react";
 import Link from "next/link";
-import { Card } from "./navItem";
 import { SyncNote, useFavorites } from "./Favorites";
 import FavoriteDialog, {
   useCategoryOptions,
   type CategoryOption,
   type FavoriteTarget,
 } from "./FavoriteDialog";
-import { displayName } from "@/utils/display";
+import { displayName, summary } from "@/utils/display";
 import SiteIcon from "./SiteIcon";
 import type { Site } from "@/data/schema";
 import { createSearch } from "@/utils/search";
 import {
   catalogIndex,
   isCustom,
-  withSummary,
   type CatalogIndex,
   type Favorite,
 } from "@/utils/favorites";
@@ -128,7 +131,9 @@ function Editor({ catalog, index }: { catalog: Site[]; index: CatalogIndex }) {
                     className="icon"
                     aria-label={(saved ? "移除" : "添加") + s.name}
                     disabled={!saved && full}
-                    title={!saved && full ? `最多收藏 ${limit} 个网站` : undefined}
+                    title={
+                      !saved && full ? `最多收藏 ${limit} 个网站` : undefined
+                    }
                     onClick={() =>
                       setDraft(
                         saved
@@ -172,99 +177,128 @@ function Editor({ catalog, index }: { catalog: Site[]; index: CatalogIndex }) {
   );
 }
 
+/** Reach of the dock's magnification around the pointer, in pixels. */
+const reach = 150;
+
+type Pointer = { x: MotionValue<number>; y: MotionValue<number> };
+
+/** Icons swell with their distance to the pointer, like a dock. */
+function DockIcon({
+  pointer,
+  children,
+}: {
+  pointer: Pointer;
+  children: React.ReactNode;
+}) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const near = useTransform(() => {
+    const x = pointer.x.get();
+    const y = pointer.y.get();
+    const box = ref.current?.getBoundingClientRect();
+    if (!box || !Number.isFinite(x)) return 0;
+    const distance = Math.hypot(
+      x - box.left - box.width / 2,
+      y - box.top - box.height / 2,
+    );
+    // Cosine falloff: flat at the icon, smooth at the edge.
+    return distance < reach
+      ? (1 + Math.cos((Math.PI * distance) / reach)) / 2
+      : 0;
+  });
+  const spring = useSpring(near, { stiffness: 380, damping: 24, mass: 0.5 });
+  const scale = useTransform(spring, [0, 1], [1, 1.32]);
+  const y = useTransform(spring, [0, 1], [0, -9]);
+  return (
+    // The outer box stays put so measuring it is not affected by the scale.
+    <span ref={ref} className="dock-icon">
+      <m.span style={{ scale, y }}>{children}</m.span>
+    </span>
+  );
+}
+
 export default function Dashboard({
   catalog: snapshot,
   categories: fallback = [],
-  guides,
 }: {
   catalog: Site[];
   /** Top-level catalog categories offered as favorite groups. */
   categories?: CategoryOption[];
-  guides: { slug: string; site: Site; topic: string }[];
 }) {
   const catalog = useLiveSites(snapshot);
   const index = useMemo(() => catalogIndex(catalog), [catalog]);
   const categories = useCategoryOptions(fallback);
-  const { items, syncing } = useFavorites();
+  const { items } = useFavorites();
   const [adding, setAdding] = useState<FavoriteTarget>(null);
-  const [topic, setTopic] = useState("精选");
-  const list =
-    topic === "精选"
-      ? ["doc2x", "photopea", "tinyjpg", "carbon"]
-          .map((id) => guides.find((g) => g.slug === id))
-          .filter(Boolean)
-      : guides.filter((g) => g.topic === topic);
+  const x = useMotionValue(Infinity);
+  const y = useMotionValue(Infinity);
+  const pointer = useMemo(() => ({ x, y }), [x, y]);
+  const rest = () => {
+    x.set(Infinity);
+    y.set(Infinity);
+  };
   return (
-    <div className="wrap dashboard">
-      <section id="favorites">
-        <div className="section-head">
-          <h2>
-            <Star />
-            常用网站
-          </h2>
-          <div className="fav-actions">
-            <button className="edit" onClick={() => setAdding({})}>
-              <Plus size={15} />
-              添加网站
-            </button>
-            <Editor catalog={catalog} index={index} />
-          </div>
-        </div>
-        <div className="grid">
-          {items.slice(0, shortcuts).map((site) => (
-            <Card
-              site={withSummary(site)}
-              home
-              personal={isCustom(site, index)}
-              key={site.url}
-            />
-          ))}
-        </div>
-        {!items.length && !syncing && (
-          <p>点击「添加网站」收藏任意网址，或在分类页点亮星标。</p>
-        )}
-        {items.length > shortcuts && (
-          <Link className="more fav-all" href="/me">
-            查看全部 {items.length} 个
-            <ChevronRight size={16} />
-          </Link>
-        )}
+    <section
+      id="favorites"
+      className="dock"
+      aria-labelledby="favorites-heading"
+    >
+      <h2 id="favorites-heading" className="sr-only">
+        常用网站
+      </h2>
+      <div
+        className="dock-tray"
+        onPointerMove={(event) => {
+          if (event.pointerType !== "mouse") return;
+          x.set(event.clientX);
+          y.set(event.clientY);
+        }}
+        onPointerLeave={rest}
+      >
+        {items.slice(0, shortcuts).map((site) => (
+          <a
+            key={site.url}
+            className="dock-item"
+            href={site.url}
+            data-outbound={displayName(site.name)}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            title={
+              displayName(site.name) + " · " + summary(site.name, site.desc)
+            }
+          >
+            <DockIcon pointer={pointer}>
+              <SiteIcon {...site} personal={isCustom(site, index)} />
+            </DockIcon>
+            <span className="dock-label">{displayName(site.name)}</span>
+          </a>
+        ))}
+        <button className="dock-item" onClick={() => setAdding({})}>
+          <DockIcon pointer={pointer}>
+            <span className="mark dock-add">
+              <Plus />
+            </span>
+          </DockIcon>
+          <span className="dock-label">添加网站</span>
+        </button>
+      </div>
+      <div className="dock-foot">
         <SyncNote />
-        <FavoriteDialog
-          target={adding}
-          close={() => setAdding(null)}
-          index={index}
-          categories={categories}
-        />
-      </section>
-      <section>
-        <div className="section-head">
-          <h2>
-            <Compass />
-            工具发现
-          </h2>
-          <div className="filters">
-            {["精选", ...new Set(guides.map((g) => g.topic))].map((t) => (
-              <button
-                aria-pressed={t === topic}
-                key={t}
-                onClick={() => setTopic(t)}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-          <Link className="more" href="/nav/tools">
-            全部工具
-            <ChevronRight size={16} />
-          </Link>
+        <div className="fav-actions">
+          {items.length > shortcuts && (
+            <Link className="edit" href="/me" prefetch={false}>
+              全部 {items.length} 个
+              <ChevronRight size={15} />
+            </Link>
+          )}
+          <Editor catalog={catalog} index={index} />
         </div>
-        <div className="grid" key={topic}>
-          {list.map((g) => (
-            <Card key={g.slug} site={g.site} slug={g.slug} />
-          ))}
-        </div>
-      </section>
-    </div>
+      </div>
+      <FavoriteDialog
+        target={adding}
+        close={() => setAdding(null)}
+        index={index}
+        categories={categories}
+      />
+    </section>
   );
 }

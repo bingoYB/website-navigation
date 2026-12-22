@@ -11,6 +11,7 @@ import {
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { Shield, X } from "lucide-react";
+import { Field, Form, PasswordInput } from "./form";
 import { friendlyError, getSupabase, mayHaveSession } from "@/utils/supabase";
 import { assetPath } from "@/utils/assetPath";
 
@@ -258,10 +259,9 @@ function AccountPanel({
           </div>
         </>
       ) : (
-        <form className="form" onSubmit={submit} key={mode}>
+        <Form onSubmit={submit} key={mode}>
           {mode !== "recover" && (
-            <label>
-              邮箱
+            <Field label="邮箱">
               <input
                 name="email"
                 type="email"
@@ -269,21 +269,19 @@ function AccountPanel({
                 required
                 maxLength={254}
               />
-            </label>
+            </Field>
           )}
           {mode !== "forgot" && (
-            <label>
-              {mode === "recover" ? "新密码" : "密码"}
-              <input
+            <Field label={mode === "recover" ? "新密码" : "密码"}>
+              <PasswordInput
                 name="password"
-                type="password"
                 autoComplete={mode === "signin" ? "current-password" : "new-password"}
                 required
                 minLength={mode === "signin" ? 1 : 8}
                 maxLength={72}
                 placeholder={mode === "signin" ? "" : "至少 8 位"}
               />
-            </label>
+            </Field>
           )}
           {error && (
             <p className="form-error" role="alert">
@@ -315,7 +313,7 @@ function AccountPanel({
               </button>
             )}
           </div>
-        </form>
+        </Form>
       )}
     </div>
   );

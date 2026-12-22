@@ -17,8 +17,11 @@
     "icons:fetch": "node scripts/fetch-icons.mjs"
   },
   "dependencies": {
+    "@radix-ui/react-popover": "^1.4.1",
     "@supabase/supabase-js": "^2.120.1",
+    "cmdk": "^1.1.1",
     "lucide-react": "^1.92.0",
+    "motion": "^15.0.3",
     "next": "16.5.2",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",

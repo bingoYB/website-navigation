@@ -3,6 +3,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ExternalLink, FolderPen, FolderPlus, Pencil, Plus, RefreshCw, X } from "lucide-react";
 import { useAuth } from "./Account";
+import { useConfirm } from "./Confirm";
+import { Checkbox, Field, Form, NumberInput, SearchField, Switch } from "./form";
+import Segmented from "./Segmented";
+import Select from "./Select";
 import { friendlyError } from "@/utils/supabase";
 import { refreshCatalog } from "@/state/catalog";
 
@@ -128,14 +132,16 @@ export default function Admin() {
 
   return (
     <>
-      <div className="admin-tabs" role="tablist">
-        <button role="tab" aria-selected={tab === "sites"} onClick={() => setTab("sites")}>
-          网站管理
-        </button>
-        <button role="tab" aria-selected={tab === "users"} onClick={() => setTab("users")}>
-          用户管理
-        </button>
-      </div>
+      <Segmented<"sites" | "users">
+        className="admin-tabs"
+        label="管理内容"
+        value={tab}
+        onChange={setTab}
+        options={[
+          { value: "sites", label: "网站管理" },
+          { value: "users", label: "用户管理" },
+        ]}
+      />
       {tab === "sites" ? (
         <SitesPanel client={client} />
       ) : (
@@ -143,6 +149,41 @@ export default function Admin() {
       )}
     </>
   );
+}
+
+/** Figure that doubles as a filter; pressing it again lifts the filter. */
+function Stat({
+  label,
+  count,
+  on,
+  toggle,
+}: {
+  label: string;
+  count: number;
+  on: boolean;
+  toggle: (on: boolean) => void;
+}) {
+  return (
+    <button aria-pressed={on} onClick={() => toggle(!on)}>
+      <b>{count}</b>
+      {label}
+    </button>
+  );
+}
+
+/** Groups as options, under their category unless only one is shown. */
+function groupChoices(catalog: Catalog | undefined, category = "") {
+  return (catalog?.categories ?? [])
+    .filter((item) => !category || item.id === category)
+    .flatMap((item) =>
+      (catalog?.groups ?? [])
+        .filter((group) => group.category_id === item.id)
+        .map((group) => ({
+          value: String(group.id),
+          label: group.title,
+          group: category ? undefined : item.title,
+        })),
+    );
 }
 
 function useSelection<T>(visible: T[]) {
@@ -253,6 +294,7 @@ function SitesPanel({ client }: { client: SupabaseClient }) {
 
   const selection = useSelection(rows.map((site) => site.id));
   const chosen = selection.chosen;
+  const { ask, dialog: confirmation } = useConfirm();
 
   async function apply(label: string, action: () => PromiseLike<{ error: unknown }>) {
     setBusy(true);
@@ -267,103 +309,125 @@ function SitesPanel({ client }: { client: SupabaseClient }) {
     refreshCatalog();
   }
 
-  function remove() {
+  async function remove() {
     const names = rows.filter((site) => chosen.includes(site.id)).map((site) => site.name);
-    const preview = names.slice(0, 12).join("\n") + (names.length > 12 ? "\n…" : "");
-    if (!confirm(`确定删除这 ${names.length} 个网站？删除后无法恢复。\n\n${preview}`)) return;
+    const yes = await ask({
+      title: `删除 ${names.length} 个网站？`,
+      text: "网站会从目录里移除，无法恢复。只是打不开的网站，可以改用「标记失效」。",
+      items: names,
+      action: "删除",
+    });
+    if (!yes) return;
     apply(`已删除 ${names.length} 个网站`, () =>
       client.from("sites").delete().in("id", chosen),
     );
   }
 
-  const groupOptions = (catalog?.groups ?? []).filter(
-    (item) => !category || item.category_id === category,
-  );
 
   return (
     <section aria-label="网站管理">
+      {confirmation}
       <div className="admin-stats">
-        <span>共 {counts.all} 个网站</span>
-        <button onClick={() => (setStatus("disabled"), setHealth(""))}>
-          已失效 {counts.disabled}
-        </button>
-        <button onClick={() => (setStatus("auto"), setHealth(""))}>
-          自动标记 {counts.auto}
-        </button>
-        <button onClick={() => (setHealth("down"), setStatus(""))}>无法访问 {counts.down}</button>
-        <button onClick={() => (setHealth("warn"), setStatus(""))}>需复核 {counts.warn}</button>
+        <p>
+          <b>{counts.all}</b>全部网站
+        </p>
+        <Stat
+          label="已失效"
+          count={counts.disabled}
+          on={status === "disabled" && !health}
+          toggle={(on) => (setStatus(on ? "disabled" : ""), setHealth(""))}
+        />
+        <Stat
+          label="自动标记"
+          count={counts.auto}
+          on={status === "auto" && !health}
+          toggle={(on) => (setStatus(on ? "auto" : ""), setHealth(""))}
+        />
+        <Stat
+          label="无法访问"
+          count={counts.down}
+          on={health === "down" && !status}
+          toggle={(on) => (setHealth(on ? "down" : ""), setStatus(""))}
+        />
+        <Stat
+          label="需复核"
+          count={counts.warn}
+          on={health === "warn" && !status}
+          toggle={(on) => (setHealth(on ? "warn" : ""), setStatus(""))}
+        />
       </div>
       <div className="admin-toolbar">
-        <input
-          type="search"
+        <SearchField
+          label="搜索网站"
           placeholder="搜索名称、网址、简介、标签"
-          aria-label="搜索网站"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={setQuery}
+          slash
         />
-        <select
+        <Select
           aria-label="分类"
           value={category}
-          onChange={(e) => {
-            setCategory(e.target.value);
+          onChange={(value) => {
+            setCategory(value);
             setGroup("");
           }}
-        >
-          <option value="">全部分类</option>
-          {catalog?.categories.map((item) => (
-            <option key={item.id} value={item.id}>
-              {item.title}
-            </option>
-          ))}
-        </select>
-        <select aria-label="分组" value={group} onChange={(e) => setGroup(e.target.value)}>
-          <option value="">全部分组</option>
-          {groupOptions.map((item) => (
-            <option key={item.id} value={item.id}>
-              {category ? "" : categories.get(item.category_id)?.title + " / "}
-              {item.title}
-            </option>
-          ))}
-        </select>
-        <select aria-label="状态" value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option value="">全部状态</option>
-          <option value="active">正常展示</option>
-          <option value="disabled">已失效（全部）</option>
-          <option value="auto">巡检自动标记</option>
-          <option value="manual">手动标记</option>
-        </select>
-        <select aria-label="巡检结果" value={health} onChange={(e) => setHealth(e.target.value)}>
-          <option value="">全部巡检结果</option>
-          <option value="ok">正常</option>
-          <option value="warn">需复核</option>
-          <option value="down">无法访问</option>
-          <option value="unchecked">未检查</option>
-        </select>
-        <select aria-label="排序" value={sort} onChange={(e) => setSort(e.target.value)}>
-          <option value="default">按添加顺序</option>
-          <option value="updated">最近更新</option>
-          <option value="fails">连续失败次数</option>
-          <option value="name">名称</option>
-        </select>
+          options={[
+            { value: "", label: "全部分类" },
+            ...(catalog?.categories ?? []).map((item) => ({
+              value: item.id,
+              label: item.title,
+              cat: item.id,
+            })),
+          ]}
+        />
+        <Select
+          aria-label="分组"
+          value={group}
+          onChange={setGroup}
+          options={[
+            { value: "", label: "全部分组" },
+            ...groupChoices(catalog, category),
+          ]}
+        />
+        <Select
+          aria-label="状态"
+          value={status}
+          onChange={setStatus}
+          options={[
+            { value: "", label: "全部状态" },
+            { value: "active", label: "正常展示" },
+            { value: "disabled", label: "已失效（全部）" },
+            { value: "auto", label: "巡检自动标记" },
+            { value: "manual", label: "手动标记" },
+          ]}
+        />
+        <Select
+          aria-label="巡检结果"
+          value={health}
+          onChange={setHealth}
+          options={[
+            { value: "", label: "全部巡检结果" },
+            { value: "ok", label: "正常" },
+            { value: "warn", label: "需复核" },
+            { value: "down", label: "无法访问" },
+            { value: "unchecked", label: "未检查" },
+          ]}
+        />
+        <Select
+          aria-label="排序"
+          value={sort}
+          onChange={setSort}
+          options={[
+            { value: "default", label: "按添加顺序" },
+            { value: "updated", label: "最近更新" },
+            { value: "fails", label: "连续失败次数" },
+            { value: "name", label: "名称" },
+          ]}
+        />
         <button className="plain" onClick={() => setVersion((value) => value + 1)}>
           <RefreshCw size={15} aria-hidden="true" />
           刷新
         </button>
-        {catalog?.groupMeta && group && (
-          <button
-            className="plain"
-            onClick={() => setEditingGroup(groups.get(Number(group)) ?? null)}
-          >
-            <FolderPen size={15} aria-hidden="true" />
-            编辑分组
-          </button>
-        )}
-        {catalog?.groupMeta && category && !group && (
-          <button className="plain" onClick={() => setEditingGroup("new")}>
-            <FolderPlus size={15} aria-hidden="true" />
-            新增分组
-          </button>
-        )}
         <button className="primary" onClick={() => setEditing("new")}>
           <Plus size={15} aria-hidden="true" />
           新增网站
@@ -374,6 +438,21 @@ function SitesPanel({ client }: { client: SupabaseClient }) {
         <span>
           显示 {rows.length} 个{chosen.length > 0 && `，已选 ${chosen.length} 个`}
         </span>
+        {catalog?.groupMeta && group && (
+          <button
+            className="admin-group"
+            onClick={() => setEditingGroup(groups.get(Number(group)) ?? null)}
+          >
+            <FolderPen size={15} aria-hidden="true" />
+            编辑分组
+          </button>
+        )}
+        {catalog?.groupMeta && category && !group && (
+          <button className="admin-group" onClick={() => setEditingGroup("new")}>
+            <FolderPlus size={15} aria-hidden="true" />
+            新增分组
+          </button>
+        )}
         {chosen.length > 0 && (
           <>
             <button
@@ -418,10 +497,10 @@ function SitesPanel({ client }: { client: SupabaseClient }) {
             <thead>
               <tr>
                 <th>
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     aria-label="全选当前结果"
                     checked={selection.all}
+                    indeterminate={!selection.all && chosen.length > 0}
                     onChange={selection.toggleAll}
                   />
                 </th>
@@ -440,8 +519,7 @@ function SitesPanel({ client }: { client: SupabaseClient }) {
                 return (
                   <tr key={site.id} className={selection.has(site.id) ? "selected" : undefined}>
                     <td>
-                      <input
-                        type="checkbox"
+                      <Checkbox
                         aria-label={"选择 " + site.name}
                         checked={selection.has(site.id)}
                         onChange={() => selection.toggle(site.id)}
@@ -609,13 +687,11 @@ function SiteEditor({
             <X size={18} aria-hidden="true" />
           </button>
         </div>
-        <form className="form" onSubmit={submit}>
-          <label>
-            名称
+        <Form onSubmit={submit}>
+          <Field label="名称">
             <input name="name" required maxLength={60} defaultValue={current?.name} />
-          </label>
-          <label>
-            网址
+          </Field>
+          <Field label="网址">
             <input
               name="url"
               type="url"
@@ -623,9 +699,8 @@ function SiteEditor({
               placeholder="https://"
               defaultValue={current?.url}
             />
-          </label>
-          <label>
-            简介
+          </Field>
+          <Field label="简介" count>
             <textarea
               name="description"
               rows={2}
@@ -633,41 +708,28 @@ function SiteEditor({
               maxLength={200}
               defaultValue={current?.description ?? ""}
             />
-          </label>
-          <label>
-            分组
-            <select
+          </Field>
+          <Field label="分组">
+            <Select
               name="group_id"
-              required
-              defaultValue={current?.group_id ?? (defaultGroup || undefined)}
-            >
-              {catalog.categories.map((category) => (
-                <optgroup key={category.id} label={category.title}>
-                  {catalog.groups
-                    .filter((item) => item.category_id === category.id)
-                    .map((item) => (
-                      <option key={item.id} value={item.id}>
-                        {item.title}
-                      </option>
-                    ))}
-                </optgroup>
-              ))}
-            </select>
-          </label>
+              defaultValue={String(current?.group_id ?? defaultGroup) || undefined}
+              options={groupChoices(catalog)}
+            />
+          </Field>
           <div className="admin-pair">
-            <label>
-              标签（可选）
+            <Field label="标签" optional>
               <input name="tag" maxLength={20} defaultValue={current?.tag ?? ""} />
-            </label>
-            <label>
-              图标（可选）
+            </Field>
+            <Field label="图标" optional>
               <input name="icon" defaultValue={current?.icon ?? ""} />
-            </label>
+            </Field>
           </div>
-          <label className="admin-check">
-            <input name="disabled" type="checkbox" defaultChecked={current?.disabled} />
-            标记为失效（页面显示「暂时失效」，不可点击）
-          </label>
+          <Switch
+            name="disabled"
+            label="标记为失效"
+            hint="页面显示「暂时失效」，不可点击"
+            defaultChecked={current?.disabled}
+          />
           {current?.check_status && (
             <p className="form-note">
               最近巡检：{healthLabels[current.check_status]} · {current.check_detail} ·{" "}
@@ -678,7 +740,7 @@ function SiteEditor({
           <button className="primary" disabled={busy}>
             {busy ? "正在保存…" : "保存"}
           </button>
-        </form>
+        </Form>
       </div>
     </dialog>
   );
@@ -755,55 +817,55 @@ function GroupEditor({
             <X size={18} aria-hidden="true" />
           </button>
         </div>
-        <form className="form" onSubmit={submit}>
+        <Form onSubmit={submit}>
           <div className="admin-pair">
-            <label>
-              标题
+            <Field label="标题">
               <input name="title" required maxLength={20} defaultValue={current?.title} />
-            </label>
-            <label>
-              排序
-              <input
+            </Field>
+            <Field label="排序">
+              <NumberInput
                 name="sort"
-                type="number"
                 step={1}
                 required
                 defaultValue={
                   current?.sort ?? Math.max(-1, ...siblings.map((item) => item.sort)) + 1
                 }
               />
-            </label>
+            </Field>
           </div>
-          <label>
-            标识（页面锚点）
+          <Field
+            label="标识"
+            hint={
+              <>
+                链接为 /nav/{categoryId}#{slug || "标识"}
+                {current?.slug && "。修改后旧链接不再定位到这个分组。"}
+              </>
+            }
+          >
             <input
               name="slug"
               required
               maxLength={40}
               pattern={"[a-z][a-z0-9\\-]*"}
+              data-invalid="只能用小写字母、数字和连字符，且以字母开头"
               placeholder="例如 devtools"
               value={slug}
               onChange={(e) => setSlug(e.target.value.trim().toLowerCase())}
             />
-          </label>
-          <p className="form-note">
-            链接为 /nav/{categoryId}#{slug || "标识"}
-            {current?.slug && "。修改后旧链接不再定位到这个分组。"}
-          </p>
-          <label>
-            简介（可选，显示在分组标题下）
+          </Field>
+          <Field label="简介" optional count hint="显示在分组标题下">
             <textarea
               name="description"
               rows={2}
               maxLength={300}
               defaultValue={current?.description ?? ""}
             />
-          </label>
+          </Field>
           {error && <p className="form-error">{error}</p>}
           <button className="primary" disabled={busy}>
             {busy ? "正在保存…" : "保存"}
           </button>
-        </form>
+        </Form>
       </div>
     </dialog>
   );
@@ -851,6 +913,7 @@ function UsersPanel({ client, me }: { client: SupabaseClient; me: string }) {
 
   const selection = useSelection(rows.map((user) => user.id));
   const chosen = selection.chosen;
+  const { ask, dialog: confirmation } = useConfirm();
 
   async function apply(label: string, params: Record<string, unknown>, rpc = "admin_update_users") {
     setBusy(true);
@@ -875,15 +938,15 @@ function UsersPanel({ client, me }: { client: SupabaseClient; me: string }) {
     });
   }
 
-  function remove() {
+  async function remove() {
     const emails = rows.filter((user) => chosen.includes(user.id)).map((user) => user.email);
-    const preview = emails.slice(0, 12).join("\n") + (emails.length > 12 ? "\n…" : "");
-    if (
-      !confirm(
-        `确定删除这 ${emails.length} 个用户？账号和收藏会一并删除，无法恢复。\n\n${preview}`,
-      )
-    )
-      return;
+    const yes = await ask({
+      title: `删除 ${emails.length} 个用户？`,
+      text: "账号和收藏会一并删除，无法恢复。",
+      items: emails,
+      action: "删除",
+    });
+    if (!yes) return;
     apply(`已删除 ${emails.length} 个用户`, {}, "admin_delete_users");
   }
 
@@ -893,35 +956,63 @@ function UsersPanel({ client, me }: { client: SupabaseClient; me: string }) {
 
   return (
     <section aria-label="用户管理">
+      {confirmation}
       <div className="admin-stats">
-        <span>共 {total} 个用户</span>
-        <button onClick={() => (setPlan("pro"), setState(""))}>高级版 {pro}</button>
-        <button onClick={() => (setState("banned"), setPlan(""))}>已封禁 {banned}</button>
+        <p>
+          <b>{total}</b>全部用户
+        </p>
+        <Stat
+          label="高级版"
+          count={pro}
+          on={plan === "pro" && !state}
+          toggle={(on) => (setPlan(on ? "pro" : ""), setState(""))}
+        />
+        <Stat
+          label="已封禁"
+          count={banned}
+          on={state === "banned" && !plan}
+          toggle={(on) => (setState(on ? "banned" : ""), setPlan(""))}
+        />
       </div>
       <div className="admin-toolbar">
-        <input
-          type="search"
+        <SearchField
+          label="搜索用户"
           placeholder="搜索邮箱"
-          aria-label="搜索用户"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={setQuery}
+          slash
         />
-        <select aria-label="套餐" value={plan} onChange={(e) => setPlan(e.target.value)}>
-          <option value="">全部套餐</option>
-          <option value="free">免费版</option>
-          <option value="pro">高级版</option>
-        </select>
-        <select aria-label="账号状态" value={state} onChange={(e) => setState(e.target.value)}>
-          <option value="">全部账号</option>
-          <option value="active">正常</option>
-          <option value="banned">已封禁</option>
-          <option value="admin">管理员</option>
-        </select>
-        <select aria-label="排序" value={sort} onChange={(e) => setSort(e.target.value)}>
-          <option value="created">最近注册</option>
-          <option value="signin">最近登录</option>
-          <option value="favorites">收藏最多</option>
-        </select>
+        <Select
+          aria-label="套餐"
+          value={plan}
+          onChange={setPlan}
+          options={[
+            { value: "", label: "全部套餐" },
+            { value: "free", label: "免费版" },
+            { value: "pro", label: "高级版" },
+          ]}
+        />
+        <Select
+          aria-label="账号状态"
+          value={state}
+          onChange={setState}
+          options={[
+            { value: "", label: "全部账号" },
+            { value: "active", label: "正常" },
+            { value: "banned", label: "已封禁" },
+            { value: "admin", label: "管理员" },
+          ]}
+        />
+        <Select
+          aria-label="排序"
+          value={sort}
+          onChange={setSort}
+          options={[
+            { value: "created", label: "最近注册" },
+            { value: "signin", label: "最近登录" },
+            { value: "favorites", label: "收藏最多" },
+          ]}
+        />
         <button className="plain" onClick={() => setVersion((value) => value + 1)}>
           <RefreshCw size={15} aria-hidden="true" />
           刷新
@@ -934,19 +1025,20 @@ function UsersPanel({ client, me }: { client: SupabaseClient; me: string }) {
         </span>
         {chosen.length > 0 && (
           <>
-            <select
+            <Select
               aria-label="改为套餐"
               value={nextPlan}
-              onChange={(e) => setNextPlan(e.target.value)}
-            >
-              <option value="">套餐不变</option>
-              <option value="free">免费版</option>
-              <option value="pro">高级版</option>
-            </select>
-            <input
-              type="number"
+              onChange={setNextPlan}
+              options={[
+                { value: "", label: "套餐不变" },
+                { value: "free", label: "免费版" },
+                { value: "pro", label: "高级版" },
+              ]}
+            />
+            <NumberInput
               min={0}
               max={10000}
+              step={10}
               placeholder="收藏上限"
               aria-label="收藏上限"
               value={nextLimit}
@@ -986,10 +1078,10 @@ function UsersPanel({ client, me }: { client: SupabaseClient; me: string }) {
             <thead>
               <tr>
                 <th>
-                  <input
-                    type="checkbox"
+                  <Checkbox
                     aria-label="全选当前结果"
                     checked={selection.all}
+                    indeterminate={!selection.all && chosen.length > 0}
                     onChange={selection.toggleAll}
                   />
                 </th>
@@ -1005,8 +1097,7 @@ function UsersPanel({ client, me }: { client: SupabaseClient; me: string }) {
               {rows.map((user) => (
                 <tr key={user.id} className={selection.has(user.id) ? "selected" : undefined}>
                   <td>
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       aria-label={"选择 " + user.email}
                       checked={selection.has(user.id)}
                       onChange={() => selection.toggle(user.id)}

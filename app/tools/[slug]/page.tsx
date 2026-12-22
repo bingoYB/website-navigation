@@ -1,13 +1,16 @@
 import { displayName } from "@/utils/display";
-import { ArrowUpRight, Lightbulb } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PageData from "@/components/PageData";
 import SiteIcon from "@/components/SiteIcon";
-import { Card } from "@/components/navItem";
+import { Emblem } from "@/components/Emblem";
+import Pin from "@/components/Pin";
+import Vista from "@/components/Vista";
+import { Crumbs, Day } from "@/components/content/shared";
 import AdSlot from "@/components/AdSlot";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { guides } from "@/data/guides";
-import { articleForGuide, articleLinks, staticParams } from "@/data/content";
+import { articleForGuide, staticParams } from "@/data/content";
 import { metadataFor } from "@/utils/seo";
 
 export function generateStaticParams() {
@@ -31,47 +34,62 @@ export async function generateMetadata(props: Props) {
 }
 
 export default async function Detail(props: Props) {
-  const { site, topic, tip, slug, question, answer, source, sourceTitle } =
-    await guide(props);
+  const {
+    site,
+    topic,
+    tip,
+    slug,
+    question,
+    answer,
+    source,
+    sourceTitle,
+    updated,
+  } = await guide(props);
   const name = displayName(site.name);
   const article = articleForGuide(slug);
+  const parents = [
+    { name: "首页", path: "/" },
+    { name: "工具", path: "/nav/tools" },
+  ];
+  // Same topic first, then the rest, so every guide leads on to others.
+  const others = guides
+    .filter((item) => item.slug !== slug)
+    .sort((a, b) => Number(b.topic === topic) - Number(a.topic === topic))
+    .slice(0, 6);
   return (
-    <div className="wrap detail">
+    <div className="wrap detail" data-cat="tools">
+      <Vista cat="tools" />
       <PageData
         path={"/tools/" + slug}
-        name={name}
+        name={question}
         description={answer}
-        parents={[
-          { name: "首页", path: "/" },
-          { name: "工具", path: "/nav/tools" },
-        ]}
-        tool={{ url: site.url, source }}
+        parents={parents}
+        tool={{ name, url: site.url, source, updated }}
       />
-      <nav aria-label="面包屑">
-        <Link href="/">首页</Link> / <Link href="/nav/tools">工具</Link> /{" "}
-        <span aria-current="page">{name}</span>
-      </nav>
+      <Crumbs parents={parents} current={question} />
       <article className="guide">
-        <div className="identity">
+        <p className="identity">
           <SiteIcon {...site} />
-          <h1>{name}</h1>
-        </div>
-        <h2 id="question">{question}</h2>
+          {name}
+        </p>
+        <h1 id="question">{question}</h1>
         <p id="answer">{answer}</p>
         <a
           href={site.url}
-          data-outbound=""
+          data-outbound={name}
           target="_blank"
           rel="noopener noreferrer"
         >
           访问 {new URL(site.url).hostname}
           <ArrowUpRight size={17} />
         </a>
+        <Pin site={site} labelled />
+        <Emblem site={site} />
         <div className="tip">
-          <h2>
-            <Lightbulb size={19} />
-            使用建议
-          </h2>
+          <b className="seal" aria-hidden="true">
+            锦囊
+          </b>
+          <h2>使用建议</h2>
           <p>{tip}</p>
           <p className="source">
             官方资料 ·{" "}
@@ -83,7 +101,8 @@ export default async function Detail(props: Props) {
             >
               {sourceTitle}
               <ArrowUpRight size={14} />
-            </a>
+            </a>{" "}
+            · 更新于 <Day value={updated} />
           </p>
           {article && (
             <p className="guide-article">
@@ -96,19 +115,27 @@ export default async function Detail(props: Props) {
         </div>
       </article>
       <AdSlot id="guide-end" />
-      <h2>相关工具</h2>
-      <div className="grid">
-        {guides
-          .filter((item) => item.topic === topic && item.slug !== slug)
-          .map((item) => (
-            <Card
-              key={item.slug}
-              site={item.site}
-              slug={item.slug}
-              article={articleLinks[item.site.url]}
-            />
-          ))}
-      </div>
+      {!!others.length && (
+        <section className="asks" aria-labelledby="asks-heading">
+          <h2 id="asks-heading">同类问题</h2>
+          <ul>
+            {others.map((item) => (
+              <li key={item.slug}>
+                <Link href={"/tools/" + item.slug} prefetch={false}>
+                  <SiteIcon {...item.site} />
+                  <span>
+                    <strong>{item.question}</strong>
+                    <small>
+                      {item.topic} · {displayName(item.site.name)}
+                    </small>
+                  </span>
+                  <ArrowRight size={17} />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }

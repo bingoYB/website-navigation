@@ -19,7 +19,6 @@ const widgetName = "website-navigation-submit";
 const domains = [
   "nav.imbingo.top",
   "website-navigation-e4h.pages.dev",
-  "bingoyb.github.io",
   "localhost",
 ];
 const publicVars = {

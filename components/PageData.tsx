@@ -1,6 +1,9 @@
-import { origin } from "@/utils/seo";
+import { origin, publisher } from "@/utils/seo";
 
 type Entry = { name: string; path: string };
+/** An entry may be a list of outside sites itself: a group of a category. */
+type ListEntry = Entry & { sites?: { name: string; url: string }[] };
+type Tool = { name: string; url: string; source: string; updated: string };
 type NoEntity = { entity?: never; type?: never; extra?: never };
 type Props = {
   path: string;
@@ -8,12 +11,12 @@ type Props = {
   description: string;
   parents?: Entry[];
 } & (
-  | ({ entries: Entry[]; tool?: never } & NoEntity)
-  | ({ tool: { url: string; source: string }; entries?: never } & NoEntity)
+  | ({ entries: ListEntry[]; tool?: never } & NoEntity)
+  | ({ tool: Tool; entries?: never } & NoEntity)
   | {
       /** Custom main entity, e.g. an Article or an ItemList of outside sites. */
       entity: Record<string, unknown>;
-      type?: "WebPage" | "CollectionPage";
+      type?: "WebPage" | "CollectionPage" | "AboutPage";
       /** Extra page-level properties such as dates or an FAQPage part. */
       extra?: Record<string, unknown>;
       entries?: never;
@@ -21,7 +24,7 @@ type Props = {
     }
 );
 
-// Use the same canonical identities on the main site and the Pages mirror.
+// Identities always use the canonical origin, also in preview deployments.
 export default function PageData({
   path,
   name,
@@ -40,6 +43,7 @@ export default function PageData({
     name: "仙人指路",
     url: origin + "/",
     inLanguage: "zh-CN",
+    publisher,
   };
   const breadcrumb = parents.length
     ? {
@@ -62,12 +66,13 @@ export default function PageData({
     isPartOf: site,
     breadcrumb,
     citation: tool?.source,
+    dateModified: tool?.updated,
     mainEntity: entity
       ? entity
       : tool
         ? {
             "@type": "WebApplication",
-            name,
+            name: tool.name,
             description,
             url: tool.url,
           }
@@ -78,6 +83,17 @@ export default function PageData({
               position: index + 1,
               name: entry.name,
               url: origin + entry.path,
+              item: entry.sites && {
+                "@type": "ItemList",
+                name: entry.name,
+                numberOfItems: entry.sites.length,
+                itemListElement: entry.sites.map((site, i) => ({
+                  "@type": "ListItem",
+                  position: i + 1,
+                  name: site.name,
+                  url: site.url,
+                })),
+              },
             })),
           },
     ...extra,

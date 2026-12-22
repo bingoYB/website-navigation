@@ -1,4 +1,5 @@
 import PageData from "@/components/PageData";
+import Vista from "@/components/Vista";
 import { ArticleList } from "@/components/content/lists";
 import { Crumbs } from "@/components/content/shared";
 import { articles } from "@/data/content";
@@ -17,6 +18,7 @@ export const metadata = metadataFor(
 export default function Articles() {
   return (
     <div className="wrap detail content-page">
+      <Vista />
       <PageData
         path="/articles"
         name={name}
@@ -28,9 +30,18 @@ export default function Articles() {
         }))}
       />
       <Crumbs parents={[{ name: "首页", path: "/" }]} current={name} />
-      <header className="content-hero">
-        <h1>{name}</h1>
-        <p className="content-summary">{description}</p>
+      <header className="masthead">
+        <div className="masthead-title">
+          <h1>{name}</h1>
+        </div>
+        <p className="masthead-text">{description}</p>
+        {!!articles.length && (
+          <p className="facts">
+            <span>
+              <b>{articles.length}</b> 篇介绍
+            </span>
+          </p>
+        )}
       </header>
       {articles.length ? (
         <ArticleList items={articles} />

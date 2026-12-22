@@ -21,6 +21,14 @@ import { assetPath } from "@/utils/assetPath";
 
 /** Hosts with a self-hosted icon in public/icons (scripts/fetch-icons.mjs). */
 const iconHosts = new Set<string>(icons);
+const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+/** Path of the site's own icon file, if there is one. */
+export function iconPath(url: string) {
+  const host = hostOf(url);
+  return iconHosts.has(host)
+    ? assetPath("/icons/" + host + ".webp")
+    : undefined;
+}
 export function GithubMark() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -101,15 +109,16 @@ export default function SiteIcon({
   /** Private entry that is not in the public catalog: adds a lock badge. */
   personal?: boolean;
 }) {
-  const host = new URL(url).hostname.replace(/^www\./, "");
+  const host = hostOf(url);
+  const file = iconPath(url);
   let mark: ReactNode;
-  if (iconHosts.has(host)) {
+  if (file) {
     // The file already holds the layout (padding, background) at 96×96.
     mark = (
       <span className="mark image" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element -- static export, self-hosted file */}
         <img
-          src={assetPath("/icons/" + host + ".webp")}
+          src={file}
           alt=""
           width={96}
           height={96}

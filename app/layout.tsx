@@ -1,16 +1,31 @@
+import { preload } from "react-dom";
 import Layout from "@/components/Layout";
 import Analytics from "@/components/Analytics";
 import { menu, often } from "@/data";
 import { assetPath } from "@/utils/assetPath";
+import painting from "@/public/img/shanshui.webp";
+import smallPainting from "@/public/img/shanshui-small.webp";
+import { bootScript } from "@/utils/sky";
 import "./index.css";
+import "@/styles/shell.css";
+import "@/styles/scene.css";
+import "@/styles/directory.css";
+import "@/styles/pages.css";
+import "@/styles/form.css";
+import "@/styles/footer.css";
 
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // The largest element of every page is named only in the styles: without this
+  // it waits for them, and then for the scripts.
+  const urgent = { as: "image", fetchPriority: "high" } as const;
+  preload(painting.src, { ...urgent, media: "(min-width: 901px)" });
+  preload(smallPainting.src, { ...urgent, media: "(max-width: 900px)" });
   return (
-    <html lang="zh-CN" suppressHydrationWarning>
+    <html lang="zh-CN" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <meta name="referrer" content="strict-origin-when-cross-origin" />
         <link
@@ -29,8 +44,7 @@ export default function RootLayout({
         />
         <script
           dangerouslySetInnerHTML={{
-            __html:
-              'try{const d=document.documentElement.dataset;if(localStorage.theme==="dark")d.theme="dark";if(localStorage.compact==="yes")d.compact="yes";if(localStorage.motion==="reduce")d.motion="reduce"}catch{}',
+            __html: bootScript,
           }}
         />
       </head>

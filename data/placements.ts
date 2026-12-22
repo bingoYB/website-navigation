@@ -66,7 +66,7 @@ export const placements: Record<PlacementId, Placement> = {
   "home-mid": {
     ...banner,
     page: "/",
-    position: "首页，常用网站（Dashboard）之后、“按任务找工具”之前",
+    position: "首页，全站目录（Directory）之后、“按任务找工具”之前",
     wrap: true,
     live: true,
   },

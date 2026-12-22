@@ -4,21 +4,23 @@ import type { Site } from "@/data/schema";
 import { createSearch } from "@/utils/search";
 import { useLiveSites } from "@/state/catalog";
 import { track } from "@/utils/events";
-import { assetPath } from "@/utils/assetPath";
+import { engineKey, searchEngines } from "@/utils/engines";
 import { getSearchSuggestions } from "@/service";
 import {
   Search as Glass,
-  ChevronDown,
-  Check,
+  ArrowRight,
+  History,
   X,
   CornerDownLeft,
 } from "lucide-react";
+import Segmented from "./Segmented";
+import { clearRecent, recordVisit, useRecent } from "@/utils/recent";
 import { displayName } from "@/utils/display";
 import { catalogIndex, isCustom } from "@/utils/favorites";
 import SiteIcon from "./SiteIcon";
 import { useFavorites } from "./Favorites";
 import { useLocalStorageState } from "@/utils/hooks/useLocalStorage";
-import { isDown, isEnter, isUp } from "@/utils/keyBoard";
+import { isDown, isEnter, isSlash, isUp } from "@/utils/keyBoard";
 import Image from "next/image";
 import React, {
   DOMAttributes,
@@ -27,24 +29,6 @@ import React, {
   useRef,
   useState,
 } from "react";
-
-const searchEngines = [
-  {
-    name: "百度",
-    icon: assetPath("/img/scbaidu.png"),
-    searchUrl: "https://www.baidu.com/s?wd=",
-  },
-  {
-    name: "必应",
-    icon: assetPath("/img/scbing.png"),
-    searchUrl: "https://cn.bing.com/search?q=",
-  },
-  {
-    name: "Google",
-    icon: assetPath("/img/scgoogle.png"),
-    searchUrl: "https://www.google.com/search?q=",
-  },
-];
 
 export default function Search({ sites: snapshot }: { sites: Site[] }) {
   const sites = useLiveSites(snapshot);
@@ -75,18 +59,11 @@ export default function Search({ sites: snapshot }: { sites: Site[] }) {
     };
   }, [query]);
 
-  //搜索引擎选择的下拉框显示
-  const [sChoiceVis, setSChoiceVis] = useState(false);
-
-  // 目前选取的搜索引擎
-  const [currentEngine, setCurrentEngine] = useLocalStorageState(
-    "search_engine",
-    {
-      defaultValue: {
-        engine: searchEngines[0].name,
-      },
+  const [currentEngine, setCurrentEngine] = useLocalStorageState(engineKey, {
+    defaultValue: {
+      engine: searchEngines[0].name,
     },
-  );
+  });
 
   const activeSearchEngine =
     searchEngines.find((engine) => engine.name === currentEngine?.engine) ??
@@ -103,7 +80,10 @@ export default function Search({ sites: snapshot }: { sites: Site[] }) {
       site?.url ?? activeSearchEngine.searchUrl + encodeURIComponent(text);
     track("search", site ? "local" : "engine");
     if (!local.length) track("search_no_result");
-    if (site) track("outbound_click");
+    if (site) {
+      track("outbound_click");
+      recordVisit({ url: site.url, name: displayName(site.name) });
+    }
     setSearchState(false);
     setSelected(0);
     window.open(url, "_blank", "noopener,noreferrer");
@@ -128,13 +108,13 @@ export default function Search({ sites: snapshot }: { sites: Site[] }) {
 
   const input = useRef<HTMLInputElement>(null);
   const box = useRef<HTMLDivElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  const show = searchState && !!query.trim() && !sChoiceVis;
+  const visits = useRecent((state) => state.visits);
+  const show = searchState && !!query.trim();
+  const recall = searchState && !query.trim() && visits.length > 0;
   useEffect(() => {
     function close(e: PointerEvent) {
       if (!box.current?.contains(e.target as Node)) {
         setSearchState(false);
-        setSChoiceVis(false);
         setSelected(0);
       }
     }
@@ -144,14 +124,8 @@ export default function Search({ sites: snapshot }: { sites: Site[] }) {
         document.querySelector("dialog[open], .sidebar[aria-modal]")
       )
         return;
-      if (
-        (e.key === "/" &&
-          !e.metaKey &&
-          !e.ctrlKey &&
-          !e.altKey &&
-          !(e.target instanceof HTMLInputElement)) ||
-        ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k")
-      ) {
+      // ⌘K opens the command palette, see components/PaletteHost.tsx.
+      if (isSlash(e)) {
         e.preventDefault();
         input.current?.focus();
         input.current?.select();
@@ -179,149 +153,149 @@ export default function Search({ sites: snapshot }: { sites: Site[] }) {
         option.offsetTop + option.offsetHeight - results.clientHeight;
   }, [show, selected]);
   return (
-    <div
-      className="search"
-      ref={box}
-      onBlur={(e) => {
-        if (!e.currentTarget.contains(e.relatedTarget)) {
-          setSearchState(false);
-          setSChoiceVis(false);
-          setSelected(0);
-        }
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "Escape" && sChoiceVis) {
-          setSChoiceVis(false);
-          button.current.focus();
-        }
-      }}
-    >
-      <button
-        ref={button}
-        className="engine"
-        title="切换搜索引擎"
-        aria-label={`切换搜索引擎，当前为${activeSearchEngine.name}`}
-        aria-expanded={sChoiceVis}
-        onClick={() => setSChoiceVis(!sChoiceVis)}
-      >
-        <Image
-          src={activeSearchEngine.icon}
-          width={21}
-          height={21}
-          alt=""
-          unoptimized
-        />
-        <ChevronDown size={15} />
-      </button>
-      {sChoiceVis && (
-        <div className="panel engines">
-          {searchEngines.map((s) => (
-            <button
-              key={s.name}
-              onClick={() => {
-                setCurrentEngine({ engine: s.name });
-                setSChoiceVis(false);
-                input.current.focus();
-              }}
-            >
-              <Image src={s.icon} width={19} height={19} alt="" unoptimized />
-              {s.name}
-              {s === activeSearchEngine && <Check size={16} />}
-            </button>
-          ))}
-        </div>
-      )}
-      <input
-        id="search"
-        ref={input}
-        role="combobox"
-        aria-label="搜索网站或关键词"
-        aria-controls={show ? "results" : undefined}
-        aria-expanded={show}
-        aria-activedescendant={show ? "option-" + selected : undefined}
-        placeholder="搜索网站或输入关键词…"
-        autoComplete="off"
-        onFocus={() => {
-          setSearchState(true);
-          setSChoiceVis(false);
+    <>
+      <Segmented
+        className="engines"
+        label="搜索引擎"
+        value={activeSearchEngine.name}
+        onChange={(name) => {
+          setCurrentEngine({ engine: name });
+          input.current?.focus({ preventScroll: true });
         }}
-        onClick={() => setSearchState(true)}
-        value={query}
-        onChange={(e) => {
-          setQuery(e.target.value);
-          setEngine([]);
-          setSelected(0);
-          setSearchState(true);
-        }}
-        onCompositionStart={() => {
-          composingRef.current = true;
-        }}
-        onCompositionEnd={() => {
-          composingRef.current = false;
-        }}
-        onKeyDown={onKeyDown}
+        options={searchEngines.map(({ name, icon }) => ({
+          value: name,
+          label: (
+            <>
+              <Image src={icon} width={16} height={16} alt="" unoptimized />
+              {name}
+            </>
+          ),
+        }))}
       />
-      {query ? (
-        <button
-          className="clear"
-          aria-label="清空搜索"
-          onClick={() => {
-            setQuery("");
+      <div
+        className="search"
+        ref={box}
+        data-open={show || recall}
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) {
+            setSearchState(false);
+            setSelected(0);
+          }
+        }}
+      >
+        <Glass className="search-glass" size={21} aria-hidden="true" />
+        <input
+          id="search"
+          ref={input}
+          role="combobox"
+          aria-label="搜索网站或关键词"
+          aria-controls={show ? "results" : undefined}
+          aria-expanded={show}
+          aria-activedescendant={show ? "option-" + selected : undefined}
+          placeholder={"搜索站内网站，或用" + activeSearchEngine.name + "搜索"}
+          autoComplete="off"
+          onFocus={() => setSearchState(true)}
+          onClick={() => setSearchState(true)}
+          value={query}
+          onChange={(e) => {
+            setQuery(e.target.value);
             setEngine([]);
             setSelected(0);
-            input.current.focus();
+            setSearchState(true);
           }}
+          onCompositionStart={() => {
+            composingRef.current = true;
+          }}
+          onCompositionEnd={() => {
+            composingRef.current = false;
+          }}
+          onKeyDown={onKeyDown}
+        />
+        {query ? (
+          <button
+            className="clear"
+            aria-label="清空搜索"
+            onClick={() => {
+              setQuery("");
+              setEngine([]);
+              setSelected(0);
+              input.current.focus();
+            }}
+          >
+            <X size={18} />
+          </button>
+        ) : (
+          <kbd>/</kbd>
+        )}
+        <button
+          id="searchBtn"
+          aria-label="搜索"
+          className="go"
+          onClick={() => (query.trim() ? openResult(0) : input.current.focus())}
         >
-          <X size={18} />
+          <ArrowRight size={21} />
         </button>
-      ) : (
-        <kbd>/</kbd>
-      )}
-      <button
-        id="searchBtn"
-        aria-label="搜索"
-        className="go"
-        onClick={() => (query.trim() ? openResult(0) : input.current.focus())}
-      >
-        <Glass size={21} />
-      </button>
-      {show && (
-        <div
-          className="panel results"
-          id="results"
-          role="listbox"
-          aria-label="搜索建议"
-        >
-          {[query, ...local.map((s) => displayName(s.name)), ...engine].map(
-            (text, i) => {
-              const site = local[i - 1];
-              return (
-                <div
-                  key={i}
-                  role="option"
-                  id={"option-" + i}
-                  aria-selected={selected === i}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => openResult(i)}
+        {recall && (
+          <div className="panel recall">
+            <p>
+              <History size={14} />
+              最近访问
+              <button onClick={clearRecent}>清除</button>
+            </p>
+            <div>
+              {visits.slice(0, 8).map((visit) => (
+                <a
+                  key={visit.url}
+                  href={visit.url}
+                  data-outbound={visit.name}
+                  target="_blank"
+                  rel="nofollow noopener noreferrer"
                 >
-                  {site ? (
-                    <SiteIcon {...site} personal={custom.includes(site)} />
-                  ) : (
-                    <Glass size={17} />
-                  )}
-                  <strong>{text}</strong>
-                  <span>
-                    {site
-                      ? new URL(site.url).hostname
-                      : activeSearchEngine.name + "搜索"}
-                  </span>
-                  {selected === i && <CornerDownLeft size={15} />}
-                </div>
-              );
-            },
-          )}
-        </div>
-      )}
-    </div>
+                  <SiteIcon {...visit} />
+                  <span>{visit.name}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        )}
+        {show && (
+          <div
+            className="panel results"
+            id="results"
+            role="listbox"
+            aria-label="搜索建议"
+          >
+            {[query, ...local.map((s) => displayName(s.name)), ...engine].map(
+              (text, i) => {
+                const site = local[i - 1];
+                return (
+                  <div
+                    key={i}
+                    role="option"
+                    id={"option-" + i}
+                    aria-selected={selected === i}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => openResult(i)}
+                  >
+                    {site ? (
+                      <SiteIcon {...site} personal={custom.includes(site)} />
+                    ) : (
+                      <Glass size={17} />
+                    )}
+                    <strong>{text}</strong>
+                    <span>
+                      {site
+                        ? new URL(site.url).hostname
+                        : activeSearchEngine.name + "搜索"}
+                    </span>
+                    {selected === i && <CornerDownLeft size={15} />}
+                  </div>
+                );
+              },
+            )}
+          </div>
+        )}
+      </div>
+    </>
   );
 }

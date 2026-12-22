@@ -1,7 +1,8 @@
 import PageData from "@/components/PageData";
+import Vista from "@/components/Vista";
 import { TopicList } from "@/components/content/lists";
 import { Crumbs } from "@/components/content/shared";
-import { topics } from "@/data/content";
+import { topicSiteCount, topics } from "@/data/content";
 import { metadataFor } from "@/utils/seo";
 
 const name = "网站专题";
@@ -17,6 +18,7 @@ export const metadata = metadataFor(
 export default function Topics() {
   return (
     <div className="wrap detail content-page">
+      <Vista />
       <PageData
         path="/topics"
         name={name}
@@ -28,9 +30,24 @@ export default function Topics() {
         }))}
       />
       <Crumbs parents={[{ name: "首页", path: "/" }]} current={name} />
-      <header className="content-hero">
-        <h1>{name}</h1>
-        <p className="content-summary">{description}</p>
+      <header className="masthead">
+        <div className="masthead-title">
+          <h1>{name}</h1>
+        </div>
+        <p className="masthead-text">{description}</p>
+        {!!topics.length && (
+          <p className="facts">
+            <span>
+              <b>{topics.length}</b> 个专题
+            </span>
+            <span>
+              <b>
+                {topics.reduce((sum, topic) => sum + topicSiteCount(topic), 0)}
+              </b>{" "}
+              个网站
+            </span>
+          </p>
+        )}
       </header>
       {topics.length ? (
         <TopicList items={topics} />

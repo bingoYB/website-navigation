@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, Layers, Newspaper } from "lucide-react";
+import { iconStyle } from "@/components/Emblem";
 import SiteIcon from "@/components/SiteIcon";
+import { Painting } from "@/components/Vista";
+import { categories } from "@/data";
 import {
   articles,
   topics,
@@ -12,22 +15,41 @@ import {
 import { Day } from "./shared";
 import "@/styles/content.css";
 
+const categoryTitles = Object.fromEntries(
+  categories.map(({ id, title }) => [id, title]),
+);
+
 export function TopicList({ items }: { items: Topic[] }) {
   return (
     <ul className="content-list">
       {items.map((topic) => (
         <li key={topic.slug}>
           <Link
-            className="content-card"
+            className="content-card topic-card"
             href={"/topics/" + topic.slug}
+            data-cat={topic.category}
             prefetch={false}
           >
-            <strong>{topic.title}</strong>
-            <span>{topic.description}</span>
-            <small>
-              {topicSiteCount(topic)} 个网站 · 更新于{" "}
-              <Day value={topic.updated} />
-            </small>
+            <Painting />
+            <span className="slip" aria-hidden="true">
+              {categoryTitles[topic.category ?? ""] ?? "专题"}
+            </span>
+            <span className="content-card-body">
+              <strong>{topic.title}</strong>
+              <span className="content-card-desc">{topic.description}</span>
+              <span className="icon-row" aria-hidden="true">
+                {topic.sections
+                  .flatMap((section) => section.sites)
+                  .slice(0, 6)
+                  .map(({ site }) => (
+                    <SiteIcon key={site.url} {...site} />
+                  ))}
+              </span>
+              <small>
+                {topicSiteCount(topic)} 个网站 · 更新于{" "}
+                <Day value={topic.updated} />
+              </small>
+            </span>
           </Link>
         </li>
       ))}
@@ -41,16 +63,22 @@ export function ArticleList({ items }: { items: Article[] }) {
       {items.map((article) => (
         <li key={article.slug}>
           <Link
-            className="content-card with-icon"
+            className="content-card article-card"
             href={"/articles/" + article.slug}
             prefetch={false}
           >
-            <strong>{article.title}</strong>
-            <span>{article.description}</span>
-            <small>
-              更新于 <Day value={article.updated} />
-            </small>
-            <SiteIcon {...article.site} />
+            <span className="cover" style={iconStyle(article.site.url)}>
+              <SiteIcon {...article.site} />
+            </span>
+            <span className="content-card-body">
+              <strong>{article.title}</strong>
+              <span className="content-card-desc">{article.description}</span>
+              <small>
+                {article.tags.slice(0, 3).join(" · ")}
+                {!!article.tags.length && " · "}
+                <Day value={article.updated} />
+              </small>
+            </span>
           </Link>
         </li>
       ))}
@@ -86,7 +114,8 @@ export function HomeContent() {
               href={"/articles/" + article.slug}
               prefetch={false}
             >
-              {article.title}
+              <SiteIcon {...article.site} />
+              <span>{article.title}</span>
               <Day value={article.updated} />
             </Link>
           ))}

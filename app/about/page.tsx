@@ -1,0 +1,174 @@
+import IntentLink from "@/components/IntentLink";
+import { ArrowUpRight } from "lucide-react";
+import PageData from "@/components/PageData";
+import { SubmitButton } from "@/components/SubmitHost";
+import Vista from "@/components/Vista";
+import Toc from "@/components/content/Toc";
+import { Crumbs } from "@/components/content/shared";
+import { categories, sites } from "@/data";
+import { articles, topics } from "@/data/content";
+import { friends, issuesUrl, since } from "@/data/links";
+import { repoUrl } from "@/utils/config";
+import { metadataFor, publisher } from "@/utils/seo";
+
+const name = "关于本站";
+const description =
+  "仙人指路是一个中文网址导航，把实用网站按工具、开发、设计、知识、资讯、生活、娱乐分成七类。这里说明网站怎么收录、怎么检查，以及会用到你的哪些数据。";
+
+export const metadata = metadataFor(
+  name + " · 仙人指路",
+  description,
+  "/about",
+);
+
+const contents = [
+  { id: "what", text: "这里有什么" },
+  { id: "listing", text: "怎么收录" },
+  { id: "checks", text: "怎么保持可用" },
+  { id: "ads", text: "广告" },
+  { id: "privacy", text: "隐私说明" },
+  { id: "friends", text: "友情链接" },
+  { id: "contact", text: "源代码与反馈" },
+];
+const parents = [{ name: "首页", path: "/" }];
+const siteCount = new Set(sites.map((site) => site.url)).size;
+const groupCount = categories.reduce((sum, { sub }) => sum + sub.length, 0);
+
+export default function About() {
+  return (
+    <div className="wrap detail content-page">
+      <Vista />
+      <PageData
+        path="/about"
+        name={name}
+        description={description}
+        parents={parents}
+        type="AboutPage"
+        entity={publisher}
+      />
+      <Crumbs parents={parents} current={name} />
+      <header className="masthead">
+        <div className="masthead-title">
+          <h1>{name}</h1>
+        </div>
+        <p className="masthead-text">{description}</p>
+        <p className="facts">
+          <span>
+            <b>{siteCount}</b> 个网站
+          </span>
+          <span>
+            <b>{groupCount}</b> 个分组
+          </span>
+          <span>
+            始于 <b>{since}</b> 年
+          </span>
+        </p>
+      </header>
+      <div className="leaf">
+        <aside className="leaf-margin">
+          <Toc items={contents} />
+        </aside>
+        <div className="leaf-body content-body">
+          <h2 id="what">这里有什么</h2>
+          <p>
+            七个分类就是七卷，每一卷再按用途分成小组。首页可以直接搜索，也可以把常用的网站点亮星标，固定在首页顶部。
+          </p>
+          <p>
+            除了网址，还有三类内容帮你挑选：
+            <IntentLink href="/#task-heading">工具指南</IntentLink>
+            回答一件事该怎么做，
+            <IntentLink href="/topics">{topics.length} 个专题</IntentLink>
+            把同一场景的网站放在一起说明，
+            <IntentLink href="/articles">{articles.length} 篇文章</IntentLink>
+            讲清单个网站能做什么、有哪些限制。涉及功能和额度的说法都附官方资料链接。
+          </p>
+
+          <h2 id="listing">怎么收录</h2>
+          <ol className="steps">
+            <li>
+              <strong>推荐</strong>
+              <span>在站内填写表单，不需要 GitHub 账号。</span>
+            </li>
+            <li>
+              <strong>审核</strong>
+              <span>推荐会公开为 GitHub Issue，随时可以查看进度。</span>
+            </li>
+            <li>
+              <strong>上架</strong>
+              <span>通过后放进对应的分组，刷新页面就能看到。</span>
+            </li>
+          </ol>
+          <p>推荐内容是公开的，请不要填写联系方式等个人信息。</p>
+          <SubmitButton />
+
+          <h2 id="checks">怎么保持可用</h2>
+          <p>
+            所有网址每天自动检查一遍。一个网站 3
+            次无法访问、期间没有恢复，就会标记为「暂时失效」；恢复后标记自动取消。
+          </p>
+
+          <h2 id="ads">广告</h2>
+          <p>
+            目前没有投放广告。页面预留了广告位置，以后如果启用，会在旁边标明「广告」「推广」或「赞助」。
+          </p>
+
+          <h2 id="privacy">隐私说明</h2>
+          <ul>
+            <li>
+              <strong>访问统计</strong>
+              ：使用百度统计。浏览器开启 DNT 或 GPC
+              时不加载统计脚本。站内事件只记录固定标签，不附带搜索内容和目标网址。
+            </li>
+            <li>
+              <strong>收藏</strong>
+              ：未登录时只保存在本浏览器。登录后，账号邮箱和收藏保存在
+              Supabase，收藏只有本人可以读写。
+            </li>
+            <li>
+              <strong>最近访问</strong>
+              ：只保存在本浏览器，登录后也不会上传，可以在
+              <IntentLink href="/me">我的收藏</IntentLink>里清空。
+            </li>
+            <li>
+              <strong>搜索联想</strong>
+              ：输入的内容会发送到 Bing 以获取联想词。
+            </li>
+            <li>
+              <strong>推荐网站</strong>
+              ：填写的内容会公开为 GitHub Issue，人机验证由 Cloudflare Turnstile
+              完成。
+            </li>
+          </ul>
+
+          <h2 id="friends">友情链接</h2>
+          <ul className="friend-list">
+            {friends.map((friend) => (
+              <li key={friend.url}>
+                <a href={friend.url} target="_blank" rel="noopener">
+                  <strong>
+                    {friend.name}
+                    <ArrowUpRight size={15} />
+                  </strong>
+                  <span>{friend.desc}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <h2 id="contact">源代码与反馈</h2>
+          <p>
+            网站的代码、数据快照和维护文档都在{" "}
+            <a href={repoUrl} target="_blank" rel="noopener">
+              GitHub 仓库
+            </a>
+            。网址失效、信息有误或页面出错，请
+            <a href={issuesUrl} target="_blank" rel="noopener">
+              提交反馈
+            </a>
+            。
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+}

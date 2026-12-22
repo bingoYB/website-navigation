@@ -1,13 +1,17 @@
 "use client";
 import { Favorites } from "../Favorites";
 import { AuthProvider, useAuth } from "../Account";
-import Submit, { openSubmit } from "../Submit";
+import SubmitHost, { openSubmit } from "../SubmitHost";
 import AdSlot from "../AdSlot";
 import { useLiveMenu, useLoadCatalog } from "@/state/catalog";
 import type { Site } from "@/data/schema";
+import * as m from "motion/react-m";
 import Link from "next/link";
-import Image from "next/image";
-import { useParams, usePathname } from "next/navigation";
+import {
+  useParams,
+  usePathname,
+  useSelectedLayoutSegment,
+} from "next/navigation";
 import { useEffect, useState, useRef } from "react";
 import {
   PanelLeftClose,
@@ -18,15 +22,7 @@ import {
   Star,
   Settings,
   House,
-  Lightbulb,
-  Coffee,
-  Popcorn,
-  Wrench,
-  CodeXml,
-  Palette,
-  Newspaper,
-  Moon,
-  Sun,
+  Search,
   ArrowUp,
   ArrowUpRight,
   Folder,
@@ -34,85 +30,100 @@ import {
   UserRound,
   Layers,
   FileText,
+  type LucideIcon,
 } from "lucide-react";
+import { setPreference, usePreference } from "@/state/preferences";
 import { assetPath } from "@/utils/assetPath";
 import { railCurrent } from "@/utils/railCurrent";
+import { loadRecent, recordVisit } from "@/utils/recent";
+import { applySky, currentMode } from "@/utils/sky";
+import Brand from "../Brand";
+import { categoryIcons } from "../categoryIcons";
+import Footer from "../Footer";
+import { Switch } from "../form";
+import MotionRoot from "../MotionRoot";
+import PaletteHost, { openPalette } from "../PaletteHost";
 import { GithubMark } from "../SiteIcon";
+import SkyPicker from "../SkyPicker";
+import IntentLink from "../IntentLink";
+import RailTip from "./RailTip";
 
 export type Menu = typeof import("@/data").menu;
-const icons = {
-  home: House,
-  tools: Wrench,
-  dev: CodeXml,
-  design: Palette,
-  study: Lightbulb,
-  news: Newspaper,
-  life: Coffee,
-  films: Popcorn,
-};
 // Content sections live outside the catalog menu.
 const sections = [
   { id: "topics", title: "专题", Icon: Layers },
   { id: "articles", title: "文章", Icon: FileText },
 ];
 
-function toggleTheme(event: React.MouseEvent<HTMLButtonElement>) {
-  const root = document.documentElement;
-  const theme = root.dataset.theme === "dark" ? "light" : "dark";
-  const apply = () => {
-    root.dataset.theme = theme;
-  };
-  if (
-    root.dataset.motion !== "reduce" &&
-    document.startViewTransition &&
-    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    const rect = event.currentTarget.getBoundingClientRect();
-    root.style.setProperty(
-      "--origin",
-      rect.left + rect.width / 2 + "px " + (rect.top + rect.height / 2) + "px",
-    );
-    document.startViewTransition(apply);
-  } else apply();
-  try {
-    localStorage.setItem("theme", theme);
-  } catch {}
-}
+/** Highlight that slides between the rows of the rail. */
+const Here = () => (
+  <m.i className="here" layoutId="rail-here" aria-hidden="true" />
+);
 
-function Brand() {
+function RailLink({
+  href,
+  title,
+  Icon,
+  active,
+  children,
+  ...rest
+}: {
+  href: string;
+  title: string;
+  Icon: LucideIcon;
+  active: boolean;
+  children?: React.ReactNode;
+  "data-cat"?: string;
+}) {
   return (
-    <Link href="/" className="brand" aria-label="仙人指路">
-      <Image
-        src={assetPath("/brand/mountain.svg")}
-        width={42}
-        height={42}
-        alt=""
-        unoptimized
-      />
-      <span aria-hidden="true" />
-    </Link>
+    <div className="rail-row" {...rest}>
+      <IntentLink
+        href={href}
+        data-tip={title}
+        aria-current={active ? "page" : undefined}
+        aria-label={title}
+      >
+        {active && <Here />}
+        <Icon size={18} />
+        <span>{title}</span>
+      </IntentLink>
+      {children}
+    </div>
   );
 }
 
-function ThemeButton() {
-  return (
-    <button
-      className="icon"
-      aria-label="切换明暗主题"
-      title="切换明暗主题"
-      onClick={toggleTheme}
-    >
-      <Moon className="moon" />
-      <Sun className="sun" />
-    </button>
-  );
+/** Sites opened from any page, for 最近访问 (this browser only). */
+function useVisitLog() {
+  useEffect(() => {
+    loadRecent();
+    const log = (event: MouseEvent) => {
+      // Middle clicks open a tab too; right clicks do not.
+      if (event.button > 1 || !(event.target instanceof Element)) return;
+      const link = event.target.closest<HTMLAnchorElement>("a[data-outbound]");
+      const name = link?.dataset.outbound;
+      if (link?.href && name) recordVisit({ url: link.href, name });
+    };
+    document.addEventListener("click", log);
+    document.addEventListener("auxclick", log);
+    return () => {
+      document.removeEventListener("click", log);
+      document.removeEventListener("auxclick", log);
+    };
+  }, []);
 }
 
-function preference(key: "compact" | "motion", value: string) {
-  document.documentElement.dataset[key] = value;
-  try {
-    localStorage.setItem(key, value);
-  } catch {}
+/** Keeps an automatic sky in step with the clock on every page. */
+function useSkyClock() {
+  useEffect(() => {
+    const follow = () => applySky(currentMode());
+    follow();
+    const timer = window.setInterval(follow, 60000);
+    document.addEventListener("visibilitychange", follow);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", follow);
+    };
+  }, []);
 }
 
 function AccountRow() {
@@ -122,12 +133,13 @@ function AccountRow() {
     <div className="rail-row">
       <button
         className="rail-action"
+        data-tip={label}
         aria-label={label}
-        title={user?.email ?? label}
+        title={user?.email}
         onClick={() => openAccount()}
         aria-busy={!ready}
       >
-        <UserRound size={19} />
+        <UserRound size={18} />
         <span>{user ? (user.email?.split("@")[0] ?? label) : label}</span>
       </button>
     </div>
@@ -144,10 +156,15 @@ export default function Layout({
   favorites: Site[];
 }) {
   useLoadCatalog();
+  useSkyClock();
+  useVisitLog();
   const menu = useLiveMenu(snapshotMenu);
   const { tab } = useParams();
   const pathname = usePathname();
-  const current = railCurrent(pathname);
+  // The one 404 page answers for any address: highlighting an entry by address
+  // would not match its prerendered markup.
+  const lost = useSelectedLayoutSegment() === "/_not-found";
+  const current = lost ? undefined : railCurrent(pathname);
   const [up, setUp] = useState(false);
   useEffect(() => {
     const scroll = () => setUp(window.scrollY > 520);
@@ -185,246 +202,253 @@ export default function Layout({
     };
   }, [drawer]);
   return (
-    <AuthProvider>
-      <aside
-        id="sidebar"
-        className="sidebar"
-        aria-label="网站导航"
-        role={drawer ? "dialog" : undefined}
-        aria-modal={drawer || undefined}
-        data-open={drawer}
-        onClick={(e) => {
-          if ((e.target as Element).closest("a")) setDrawer(false);
-        }}
-      >
-        <div className="rail-head">
-          <Brand />
-          <button
-            ref={close}
-            className="icon mobile-only"
-            aria-label="关闭导航"
-            onClick={() => setDrawer(false)}
-          >
-            <X />
-          </button>
-        </div>
-        <button
-          className="fold"
-          onClick={() =>
-            preference(
-              "compact",
-              document.documentElement.dataset.compact === "yes" ? "no" : "yes",
-            )
-          }
-        >
-          <span title="收起侧栏">
-            <PanelLeftClose size={17} />
-            <span className="sr-only">收起侧栏</span>
-          </span>
-          <span title="展开侧栏">
-            <PanelLeftOpen size={17} />
-            <span className="sr-only">展开侧栏</span>
-          </span>
-        </button>
-        <nav aria-label="主导航" className="rail-nav">
-          {menu.map(({ id, title, sub }) => {
-            const Icon = icons[id] ?? Folder;
-            const href = id === "home" ? "/" : "/nav/" + id;
-            const open = expanded === id;
-            return (
-              <div key={id}>
-                <div className="rail-row">
-                  <Link
-                    href={href}
-                    aria-current={current === id ? "page" : undefined}
-                    title={title}
-                    aria-label={title}
-                  >
-                    <Icon size={19} />
-                    <span>{title}</span>
-                  </Link>
-                  {!!sub.length && (
-                    <button
-                      aria-label={title + "子分类"}
-                      aria-expanded={open}
-                      aria-controls={"group-" + id}
-                      onClick={() => setExpanded(open ? undefined : id)}
-                    >
-                      <ChevronDown size={16} />
-                    </button>
-                  )}
-                </div>
-                {!!sub.length && (
-                  <div className="rail-group" id={"group-" + id} inert={!open}>
-                    <div>
-                      {sub.map(({ title: label, anchor }) => (
-                        <Link
-                          key={anchor}
-                          href={href + "#" + anchor}
-                          prefetch={false}
-                          onClick={() => {
-                            if (tab === id)
-                              window.dispatchEvent(
-                                new CustomEvent("jump-group", {
-                                  detail: anchor,
-                                }),
-                              );
-                          }}
-                        >
-                          {label}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-          {sections.map(({ id, title, Icon }) => (
-            <div className="rail-row" key={id}>
-              <Link
-                href={"/" + id}
-                aria-current={current === id ? "page" : undefined}
-                title={title}
-                aria-label={title}
-              >
-                <Icon size={19} />
-                <span>{title}</span>
-              </Link>
-            </div>
-          ))}
-          <div className="rail-row saved">
-            <Link
-              href="/me"
-              aria-current={current === "me" ? "page" : undefined}
-              aria-label="我的收藏"
-              title="我的收藏"
-            >
-              <Star size={19} />
-              <span>我的收藏</span>
-            </Link>
-          </div>
-          <div className="rail-row">
-            <button
-              className="rail-action"
-              aria-label="推荐网站"
-              title="推荐网站"
-              onClick={openSubmit}
-            >
-              <Send size={19} />
-              <span>推荐网站</span>
-            </button>
-          </div>
-          <AccountRow />
-        </nav>
-        <AdSlot id="sidebar-foot" />
-        <div className="actions">
-          <ThemeButton />
-          <button
-            className="icon"
-            title="显示设置"
-            aria-label="显示设置"
-            onClick={() => {
-              motion.current.checked =
-                document.documentElement.dataset.motion === "reduce";
-              settings.current.showModal();
+    <MotionRoot>
+      <AuthProvider>
+        <Favorites defaults={favorites}>
+          <m.aside
+            layoutRoot
+            id="sidebar"
+            className="sidebar"
+            aria-label="网站导航"
+            role={drawer ? "dialog" : undefined}
+            aria-modal={drawer || undefined}
+            data-open={drawer}
+            onClick={(e) => {
+              if ((e.target as Element).closest("a")) setDrawer(false);
             }}
           >
-            <Settings />
-          </button>
-          <a
-            className="icon"
-            aria-label="GitHub 项目"
-            title="GitHub 项目"
-            href="https://github.com/bingoYB/website-navigation"
-            target="_blank"
-            rel="noreferrer"
-          >
-            <GithubMark />
-          </a>
-        </div>
-        <dialog
-          ref={settings}
-          aria-labelledby="settings-title"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) settings.current.close();
-          }}
-        >
-          <div className="dialog-body">
-            <div className="section-head">
-              <h2 id="settings-title">显示设置</h2>
+            <div className="rail-head">
+              <Brand />
               <button
-                className="icon"
-                aria-label="关闭设置"
-                onClick={() => settings.current.close()}
+                ref={close}
+                className="icon mobile-only"
+                aria-label="关闭导航"
+                onClick={() => setDrawer(false)}
               >
                 <X />
               </button>
             </div>
-            <label className="motion-setting">
-              减少动态效果
-              <input
-                ref={motion}
-                type="checkbox"
-                onChange={(e) =>
-                  preference("motion", e.target.checked ? "reduce" : "auto")
-                }
+            <button
+              className="fold"
+              onClick={() =>
+                setPreference(
+                  "compact",
+                  document.documentElement.dataset.compact === "yes"
+                    ? "no"
+                    : "yes",
+                )
+              }
+            >
+              <span title="收起侧栏">
+                <PanelLeftClose size={17} />
+                <span className="sr-only">收起侧栏</span>
+              </span>
+              <span title="展开侧栏">
+                <PanelLeftOpen size={17} />
+                <span className="sr-only">展开侧栏</span>
+              </span>
+            </button>
+            <button
+              className="rail-search"
+              data-tip="快速查找"
+              onClick={openPalette}
+            >
+              <Search size={17} />
+              <span>快速查找</span>
+              <kbd aria-hidden="true">⌘K</kbd>
+            </button>
+            <m.nav layoutScroll aria-label="主导航" className="rail-nav">
+              {menu.map(({ id, title, sub }) => {
+                const Icon =
+                  id === "home" ? House : (categoryIcons[id] ?? Folder);
+                const href = id === "home" ? "/" : "/nav/" + id;
+                const open = expanded === id;
+                return (
+                  <div key={id}>
+                    <RailLink
+                      href={href}
+                      title={title}
+                      Icon={Icon}
+                      active={current === id}
+                      data-cat={id}
+                    >
+                      {!!sub.length && (
+                        <button
+                          aria-label={title + "子分类"}
+                          aria-expanded={open}
+                          aria-controls={"group-" + id}
+                          onClick={() => setExpanded(open ? undefined : id)}
+                        >
+                          <ChevronDown size={15} />
+                        </button>
+                      )}
+                    </RailLink>
+                    {!!sub.length && (
+                      <div
+                        className="rail-group"
+                        id={"group-" + id}
+                        inert={!open}
+                      >
+                        <div>
+                          {sub.map(({ title: label, anchor }) => (
+                            <Link
+                              key={anchor}
+                              href={href + "#" + anchor}
+                              prefetch={false}
+                              onClick={() => {
+                                if (tab === id)
+                                  window.dispatchEvent(
+                                    new CustomEvent("jump-group", {
+                                      detail: anchor,
+                                    }),
+                                  );
+                              }}
+                            >
+                              {label}
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+              <hr />
+              {sections.map(({ id, title, Icon }) => (
+                <RailLink
+                  key={id}
+                  href={"/" + id}
+                  title={title}
+                  Icon={Icon}
+                  active={current === id}
+                />
+              ))}
+              <RailLink
+                href="/me"
+                title="我的收藏"
+                Icon={Star}
+                active={current === "me"}
               />
-            </label>
+              <hr />
+              <div className="rail-row">
+                <button
+                  className="rail-action"
+                  data-tip="推荐网站"
+                  aria-label="推荐网站"
+                  onClick={openSubmit}
+                >
+                  <Send size={18} />
+                  <span>推荐网站</span>
+                </button>
+              </div>
+              <AccountRow />
+            </m.nav>
+            <AdSlot id="sidebar-foot" />
+            <div className="actions">
+              <SkyPicker />
+              <button
+                className="icon"
+                title="显示设置"
+                aria-label="显示设置"
+                onClick={() => {
+                  motion.current.checked =
+                    document.documentElement.dataset.motion === "reduce";
+                  settings.current.showModal();
+                }}
+              >
+                <Settings />
+              </button>
+              <a
+                className="icon"
+                aria-label="GitHub 项目"
+                title="GitHub 项目"
+                href="https://github.com/bingoYB/website-navigation"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <GithubMark />
+              </a>
+            </div>
+            <dialog
+              ref={settings}
+              aria-labelledby="settings-title"
+              onClick={(e) => {
+                if (e.target === e.currentTarget) settings.current.close();
+              }}
+            >
+              <div className="dialog-body">
+                <div className="section-head">
+                  <h2 id="settings-title">显示设置</h2>
+                  <button
+                    className="icon"
+                    aria-label="关闭设置"
+                    onClick={() => settings.current.close()}
+                  >
+                    <X />
+                  </button>
+                </div>
+                <Switch
+                  label="减少动态效果"
+                  hint="停用飘落物、云雾和滑动动画"
+                  ref={motion}
+                  onChange={(e) =>
+                    setPreference(
+                      "motion",
+                      e.target.checked ? "reduce" : "auto",
+                    )
+                  }
+                />
+              </div>
+            </dialog>
+          </m.aside>
+          <div
+            className="scrim"
+            aria-hidden="true"
+            onClick={() => setDrawer(false)}
+          />
+          <div className="workspace" inert={drawer}>
+            <header className="mobile-only">
+              <button
+                ref={trigger}
+                className="icon"
+                aria-label="打开导航"
+                aria-controls="sidebar"
+                aria-expanded={drawer}
+                onClick={() => setDrawer(true)}
+              >
+                <MenuIcon />
+              </button>
+              <Brand />
+              <button
+                className="icon"
+                aria-label="快速查找"
+                onClick={openPalette}
+              >
+                <Search />
+              </button>
+            </header>
+            <main
+              key={pathname}
+              className={pathname === "/" ? undefined : "inner"}
+            >
+              {children}
+            </main>
+            <Footer menu={menu} />
+            {up && (
+              <button
+                className="icon to-top"
+                aria-label="回到顶部"
+                onClick={() => window.scrollTo({ top: 0 })}
+              >
+                <ArrowUp />
+              </button>
+            )}
           </div>
-        </dialog>
-      </aside>
-      <div
-        className="scrim"
-        aria-hidden="true"
-        onClick={() => setDrawer(false)}
-      />
-      <div className="workspace" inert={drawer}>
-        <header
-          className={"mobile-only " + (pathname === "/" ? "home-bar" : "")}
-        >
-          <button
-            ref={trigger}
-            className="icon"
-            aria-label="打开导航"
-            aria-controls="sidebar"
-            aria-expanded={drawer}
-            onClick={() => setDrawer(true)}
-          >
-            <MenuIcon />
-          </button>
-          <Brand />
-          <ThemeButton />
-        </header>
-        <Favorites defaults={favorites}>
-          <main key={pathname}>{children}</main>
+          <SubmitHost />
+          <RailTip />
+          <PaletteHost menu={menu} />
         </Favorites>
-        <footer className="wrap">
-          <span>仙人指路 · 网址导航</span>
-          <AdSlot id="footer-text" />
-          <a
-            href="https://bingoyb.github.io/learn-blog/dist"
-            target="_blank"
-            rel="noreferrer"
-          >
-            学习博客
-            <ArrowUpRight />
-          </a>
-          <button type="button" onClick={openSubmit}>
-            推荐网站
-          </button>
-        </footer>
-        {up && (
-          <button
-            className="icon to-top"
-            aria-label="回到顶部"
-            onClick={() => window.scrollTo({ top: 0 })}
-          >
-            <ArrowUp />
-          </button>
-        )}
-      </div>
-      <Submit />
-    </AuthProvider>
+      </AuthProvider>
+    </MotionRoot>
   );
 }

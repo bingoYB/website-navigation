@@ -64,5 +64,6 @@ test("page views use one fixed label per page type", () => {
   expect(pageLabel("/topics/pdf-tools")).toBe("topic");
   expect(pageLabel("/articles/doc2x")).toBe("article");
   expect(pageLabel("/me")).toBe("personal");
+  expect(pageLabel("/about")).toBe("about");
   expect(pageLabel("/media")).toBe("home");
 });

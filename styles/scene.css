@@ -1,0 +1,784 @@
+/* The brand painting. app/layout.tsx preloads the same two files. */
+:root {
+  --painting: url("../public/img/shanshui.webp");
+}
+@media (max-width: 900px) {
+  :root {
+    --painting: url("../public/img/shanshui-small.webp");
+  }
+}
+/* Home stage: a landscape that follows the hour and the season, with the
+   clock, the search box and the dock laid into it (components/Scene.tsx). */
+/* One stacking context for the page: the scene stays behind the directory
+   below it, while the search results may cover both. */
+main {
+  position: relative;
+  isolation: isolate;
+}
+.stage {
+  position: relative;
+  padding-bottom: 26px;
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 62px;
+}
+/* Spans the whole window, so the glass rail has something behind it. */
+.scene {
+  --px: 0;
+  --py: 0;
+  /* One tile of the painting, set from the left edge of the workspace. */
+  --land: max(1180px, 124vw - 1.24 * var(--rail));
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: calc(-1 * var(--rail));
+  right: 0;
+  height: 684px;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--sky);
+  mask-image: linear-gradient(#000 84%, transparent);
+}
+:root {
+  --sky: linear-gradient(#cddeea, #e3edf4 34%, #f6f9fb 70%);
+}
+[data-sky="dawn"] {
+  --sky: linear-gradient(#dcc3d6, #f1ccc9 26%, #fbe0cd 48%, #fdf1e6 72%);
+}
+[data-sky="dusk"] {
+  --sky: linear-gradient(
+    #a3a0c8,
+    #cfa8b9 24%,
+    #f2b295 45%,
+    #ffd49a 64%,
+    #ffe9c6
+  );
+}
+[data-sky="night"] {
+  --sky: linear-gradient(#070d18, #101d31 32%, #213655 62%, #35527c);
+}
+
+/* Sun and moon travel on one arc; --sun-x and --sun-y come from the clock. */
+.luminary {
+  --sun-x: 0.42;
+  --sun-y: 0.96;
+  position: absolute;
+  left: calc(var(--rail) + (100% - var(--rail)) * (0.07 + 0.86 * var(--sun-x)));
+  top: calc(352px - 292px * var(--sun-y));
+  width: 92px;
+  aspect-ratio: 1;
+  translate: calc(-50% + var(--px) * -10px) calc(-50% + var(--py) * -6px);
+}
+[data-ready="true"] .luminary {
+  transition:
+    left 1.4s var(--ease),
+    top 1.4s var(--ease);
+}
+.sun-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(#ffdc55, #fcc92f);
+  box-shadow:
+    0 0 0 14px #ffd84a1f,
+    0 0 90px 24px #ffd34a55;
+}
+[data-sky="dawn"] .sun-disc {
+  background: linear-gradient(#ffb98c, #ff9d79);
+  box-shadow:
+    0 0 0 16px #ffb59126,
+    0 0 110px 40px #ffb08a66;
+}
+[data-sky="dusk"] .sun-disc {
+  background: linear-gradient(#ffb04d, #ff7f4b);
+  box-shadow:
+    0 0 0 18px #ff9a5626,
+    0 0 130px 56px #ff9a5670;
+}
+.moon-disc {
+  position: absolute;
+  inset: 8px;
+  color: #fff6d8;
+  overflow: visible;
+  filter: drop-shadow(0 0 26px #ffeeb48c);
+  rotate: -18deg;
+}
+.moon-disc,
+[data-sky="night"] .sun-disc {
+  display: none;
+}
+[data-sky="night"] .moon-disc {
+  display: block;
+}
+.stars {
+  position: absolute;
+  inset: 0 0 45%;
+  opacity: 0;
+  transition: opacity 1s;
+  background: radial-gradient(1.4px 1.4px at 22px 34px, #fff, #0000),
+    radial-gradient(1px 1px at 118px 92px, #dbe8ff, #0000),
+    radial-gradient(1px 1px at 208px 18px, #fff, #0000),
+    radial-gradient(1.7px 1.7px at 268px 138px, #fff3d0, #0000),
+    radial-gradient(1px 1px at 66px 168px, #fff, #0000),
+    radial-gradient(1.2px 1.2px at 172px 204px, #cfe0ff, #0000);
+  background-size: 311px 229px;
+  mask-image: linear-gradient(#000 40%, transparent);
+}
+.stars::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(1.8px 1.8px at 84px 58px, #fff, #0000),
+    radial-gradient(1.4px 1.4px at 342px 122px, #ffe9b8, #0000),
+    radial-gradient(1.6px 1.6px at 246px 214px, #fff, #0000);
+  background-size: 433px 271px;
+  animation: twinkle 4.6s ease-in-out infinite alternate;
+}
+[data-sky="night"] .stars {
+  opacity: 0.9;
+}
+.clouds {
+  position: absolute;
+  inset: 0 -80px auto;
+  height: 300px;
+  opacity: 0.85;
+  background:
+    radial-gradient(closest-side, #fff, #fff0) 12% 26% / 420px 34px,
+    radial-gradient(closest-side, #fff, #fff0) 17% 34% / 260px 22px,
+    radial-gradient(closest-side, #ffffffd9, #fff0) 74% 16% / 520px 30px,
+    radial-gradient(closest-side, #ffffffcc, #fff0) 88% 60% / 360px 26px,
+    radial-gradient(closest-side, #ffffffbf, #fff0) 40% 74% / 460px 24px;
+  background-repeat: no-repeat;
+  animation: drift 60s ease-in-out infinite alternate;
+}
+[data-sky="dusk"] .clouds {
+  opacity: 0.5;
+}
+[data-sky="night"] .clouds {
+  opacity: 0.07;
+}
+.birds {
+  position: absolute;
+  top: 212px;
+  left: calc(var(--rail) + 17%);
+  width: 76px;
+  color: #42566a;
+  animation: soar 15s infinite ease-in-out alternate;
+}
+[data-sky="night"] .birds {
+  display: none;
+}
+[data-sky="dusk"] .birds {
+  color: #4d3a55;
+}
+
+.land {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--rail) - 0.075 * var(--land));
+  width: var(--land);
+  aspect-ratio: 3.2;
+  isolation: isolate;
+  translate: calc(var(--px) * -26px) 0;
+}
+/* Two tiles: the left one runs behind the rail. */
+.land-art,
+.land-wash {
+  position: absolute;
+  inset: 0 0 0 -100%;
+}
+.land-art {
+  background: var(--painting) 0 0 / 50% 100% repeat-x;
+}
+/* The hour's light, multiplied into the painting only. */
+.land-wash {
+  mask: var(--painting) 0 0 / 50% 100% repeat-x;
+  mix-blend-mode: multiply;
+  background: var(--wash, none);
+}
+[data-sky="dawn"] :is(.land, .painting) {
+  --wash: linear-gradient(#efc6d0 18%, #f8d3c7 52%, #ffe6d2 74%, #fbe3dc);
+}
+[data-sky="dusk"] :is(.land, .painting) {
+  --wash: linear-gradient(#c392b4 18%, #e99f98 50%, #ffbe84 72%, #f7b89b);
+}
+[data-sky="night"] :is(.land, .painting) {
+  --wash: linear-gradient(#4a6694 18%, #38527d 50%, #2a4169 72%, #1b2b47);
+}
+/* Windows of the pagoda, lit after dusk. */
+.lamps {
+  position: absolute;
+  left: 13%;
+  top: 79%;
+  width: 150px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  background: radial-gradient(closest-side, #ffcf6b80, #ffb84626 45%, #0000);
+  mix-blend-mode: screen;
+  transition: opacity 1s;
+}
+[data-sky="dusk"] .lamps {
+  opacity: 0.8;
+}
+[data-sky="night"] .lamps {
+  opacity: 1;
+  animation: glow 5s ease-in-out infinite alternate;
+}
+.boat {
+  position: absolute;
+  left: 66%;
+  bottom: 13%;
+  width: 46px;
+  animation: sail 26s ease-in-out infinite alternate;
+}
+[data-sky="night"] .boat {
+  filter: brightness(0.62);
+}
+.mist {
+  position: absolute;
+  /* Wide enough that drifting never brings an edge into view. */
+  inset: auto min(-10%, -200px) 110px;
+  height: 120px;
+  background:
+    radial-gradient(closest-side, var(--haze), #0000) 18% 50% / 900px 96px,
+    radial-gradient(closest-side, var(--haze), #0000) 82% 40% / 1000px 110px;
+  background-repeat: no-repeat;
+  --haze: #ffffffa6;
+  animation: drift 38s ease-in-out infinite alternate-reverse;
+}
+[data-sky="dawn"] .mist {
+  --haze: #fff3ecc4;
+}
+[data-sky="dusk"] .mist {
+  --haze: #ffe3c770;
+}
+[data-sky="night"] .mist {
+  --haze: #7f9dcb2e;
+}
+.seasons {
+  position: absolute;
+  top: 0;
+  left: var(--rail);
+  width: calc(100% - var(--rail));
+  height: 84%;
+}
+
+.clock {
+  display: flex;
+  font: 200 118px/1 var(--song);
+  color: var(--ink);
+  animation: appear 0.55s var(--ease);
+}
+.clock span {
+  width: 0.56em;
+  text-align: center;
+  animation: settle 0.6s var(--ease);
+}
+.clock .colon {
+  width: 0.3em;
+  translate: 0 -0.05em;
+  animation: none;
+}
+.date {
+  display: flex;
+  align-items: center;
+  height: 24px;
+  margin: 12px 0 34px;
+  font-size: 14px;
+  letter-spacing: 0.06em;
+  color: color-mix(in srgb, var(--ink) 82%, transparent);
+}
+.date span {
+  animation: appear 0.65s var(--ease);
+}
+.date span + span::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  margin: 0 11px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: currentColor;
+  opacity: 0.5;
+}
+.date-term {
+  display: none;
+}
+
+/* Vertical couplet and seal, read right to left like a colophon. */
+.colophon {
+  position: absolute;
+  z-index: -1;
+  top: 58px;
+  right: clamp(34px, 5.2%, 84px);
+  margin: 0;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 14px;
+  font-family: var(--song);
+  font-weight: 600;
+  color: var(--ink);
+  animation: ink 1.6s ease-out both;
+}
+.colophon blockquote {
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-size: 19px;
+  line-height: 1.9;
+  letter-spacing: 0.24em;
+}
+.colophon p {
+  margin: 0;
+}
+.colophon p + p {
+  margin-top: 1.4em;
+}
+.colophon figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding-top: 46px;
+  writing-mode: vertical-rl;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  opacity: 0.94;
+}
+.seal {
+  padding: 6px 4px;
+  font-size: 15px;
+  line-height: 1.15;
+  letter-spacing: 0.06em;
+  text-indent: 0.03em;
+  color: #fff6ee;
+  background: var(--seal);
+  /* Slightly uneven edges, as if pressed by hand. */
+  border-radius: 5px 4px 6px 3px / 4px 6px 4px 6px;
+  box-shadow: inset 0 0 0 1px #ffffff2b;
+}
+
+/* Search */
+.engines {
+  --thumb: color-mix(in srgb, var(--paper) 78%, transparent);
+  max-width: calc(100% - 32px);
+  margin-bottom: 10px;
+  animation: appear 0.6s var(--ease);
+}
+.engines > button {
+  font-size: 13.5px;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.engines [aria-pressed="true"] {
+  color: var(--ink);
+}
+.engines img {
+  border-radius: 4px;
+}
+/* Black logos would vanish into the night sky. */
+[data-theme="dark"] .engines img {
+  background: #fff;
+  outline: 1px solid #fff;
+}
+.search {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  width: min(720px, 100% - 64px);
+  height: 66px;
+  padding: 0 8px 0 24px;
+  border-radius: 24px;
+  background: var(--paper);
+  box-shadow:
+    0 24px 60px #24425c2b,
+    0 2px 6px #24425c14,
+    inset 0 0 0 1px color-mix(in srgb, var(--ink) 9%, transparent);
+  transition:
+    box-shadow 0.3s,
+    transform 0.4s var(--ease);
+  animation: appear 0.65s var(--ease);
+}
+.search:focus-within {
+  transform: translateY(-2px);
+  box-shadow:
+    0 28px 70px #24425c38,
+    0 0 0 3px var(--action);
+}
+.search-glass {
+  color: var(--soft);
+}
+#search {
+  flex: 1;
+  height: 100%;
+  padding: 0 14px;
+  font-size: 17px;
+  outline: none;
+}
+.search > kbd {
+  margin-right: 14px;
+}
+.clear {
+  width: 38px;
+  height: 38px;
+  color: var(--muted);
+}
+.go {
+  width: 64px;
+  height: 50px;
+  border-radius: 17px;
+  background: var(--action);
+  color: var(--on-action);
+}
+.go:hover {
+  background: var(--action-hover);
+}
+.go svg {
+  transition: transform 0.3s var(--ease);
+}
+.go:hover svg {
+  transform: translateX(3px);
+}
+.search > .panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+}
+.results {
+  max-height: min(400px, 50dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.results > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 46px;
+  padding: 0 13px;
+  border-radius: 13px;
+  cursor: pointer;
+}
+.results > div:hover,
+.results [aria-selected="true"] {
+  background: var(--tint);
+}
+.results > div > svg:first-child {
+  width: 30px;
+  color: var(--soft);
+}
+.results strong {
+  font-weight: 500;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.results > div > span:last-of-type {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.results .mark,
+.recall .mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-size: 15px;
+}
+.results .kr,
+.recall .kr {
+  font-size: 11px;
+}
+.recall {
+  padding: 14px;
+}
+.recall p {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 4px 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.recall p button {
+  margin-left: auto;
+}
+.recall p button:hover {
+  color: var(--accent);
+}
+.recall > div {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.recall a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.recall a:hover {
+  background: var(--tint);
+}
+.recall a > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Dock of favorites, floating on the water. */
+.dock {
+  position: relative;
+  z-index: 1;
+  width: min(940px, 100% - 64px);
+  margin: 58px auto 0;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--paper) 62%, transparent);
+  backdrop-filter: blur(20px) saturate(1.5);
+  border: 1px solid color-mix(in srgb, var(--paper) 70%, transparent);
+  box-shadow: 0 26px 60px #2443601f;
+  animation: appear 0.75s var(--ease);
+}
+[data-theme="dark"] .dock {
+  border-color: #ffffff14;
+}
+.dock-tray {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 6px 0;
+  padding: 20px 14px 8px;
+}
+.dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 4px 4px 6px;
+  border-radius: 16px;
+}
+.dock-icon {
+  position: relative;
+  display: block;
+}
+.dock-icon > span {
+  display: block;
+  transform-origin: 50% 100%;
+}
+.dock .mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 17px;
+  font-size: 28px;
+  box-shadow: 0 7px 18px #1d38501f;
+}
+.dock .mark.kr {
+  font-size: 20px;
+}
+.dock .dock-add {
+  background: none;
+  color: var(--muted);
+  box-shadow: none;
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+}
+.dock-add svg {
+  width: 22px;
+}
+.dock-item:hover .dock-add {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.dock-label {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  color: var(--ink);
+}
+.dock-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 38px;
+  margin: 0 24px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 9%, transparent);
+}
+.dock-foot .sync-note {
+  margin: 0;
+}
+.dock-foot .fav-actions {
+  flex: none;
+  white-space: nowrap;
+}
+.dock-foot :is(.sync-note, .edit) {
+  font-size: 12.5px;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-0.18em);
+    filter: blur(5px);
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+  }
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.15;
+  }
+}
+@keyframes glow {
+  from {
+    opacity: 0.7;
+  }
+}
+@keyframes drift {
+  to {
+    transform: translateX(70px);
+  }
+}
+@keyframes soar {
+  to {
+    transform: translate(34px, -14px) rotate(-4deg);
+  }
+}
+@keyframes sail {
+  to {
+    transform: translateX(-120px);
+  }
+}
+
+/* No room beside the clock: the seal joins the date instead. */
+@media (max-width: 1240px) {
+  .colophon {
+    display: none;
+  }
+  .date-term {
+    display: inline;
+  }
+}
+@media (max-width: 900px) {
+  .scene {
+    --rail: 0px;
+    --land: 1240px;
+    left: 0;
+    height: 660px;
+  }
+  .hero {
+    padding-top: 84px;
+  }
+  .clock {
+    font-size: 92px;
+  }
+  .luminary {
+    width: 66px;
+    top: calc(330px - 250px * var(--sun-y));
+  }
+}
+@media (max-width: 600px) {
+  /* The pagoda shows between the dock and the directory. */
+  .scene {
+    --land: 1080px;
+    height: 716px;
+  }
+  .stage {
+    padding-bottom: 62px;
+  }
+  .hero {
+    padding-top: 76px;
+  }
+  .clock {
+    font-size: 78px;
+  }
+  .date {
+    margin: 8px 0 24px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+  .date span + span::before {
+    margin: 0 7px;
+  }
+  .birds {
+    display: none;
+  }
+  .engines {
+    margin-bottom: 8px;
+  }
+  .engines > button {
+    padding: 6px 11px;
+    font-size: 13px;
+  }
+  .search {
+    width: calc(100% - 32px);
+    height: 56px;
+    padding: 0 6px 0 17px;
+    border-radius: 20px;
+  }
+  .search > kbd {
+    display: none;
+  }
+  #search {
+    font-size: 16px;
+    padding: 0 10px;
+  }
+  #search::placeholder {
+    font-size: 14.5px;
+  }
+  .go {
+    width: 50px;
+    height: 44px;
+    border-radius: 15px;
+  }
+  .recall > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .results > div {
+    gap: 9px;
+    padding: 0 8px;
+  }
+  .results > div > span:last-of-type {
+    max-width: 36%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .dock {
+    width: calc(100% - 32px);
+    margin-top: 34px;
+    border-radius: 24px;
+  }
+  .dock-tray {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 16px 8px 6px;
+  }
+  .dock .mark {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+    font-size: 25px;
+  }
+  .dock-label {
+    font-size: 12px;
+  }
+  .dock-foot {
+    margin-inline: 16px;
+    padding: 7px 0;
+  }
+  .dock-foot .sync-note {
+    font-size: 12px;
+  }
+}

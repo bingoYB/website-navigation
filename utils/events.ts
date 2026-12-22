@@ -21,7 +21,8 @@ export type PageLabel =
   | "detail"
   | "topic"
   | "article"
-  | "personal";
+  | "personal"
+  | "about";
 
 /** Fixed page_view label for a route (pathname without the base path). */
 export function pageLabel(pathname: string): PageLabel {
@@ -30,6 +31,7 @@ export function pageLabel(pathname: string): PageLabel {
   if (/^\/topics(\/|$)/.test(pathname)) return "topic";
   if (/^\/articles(\/|$)/.test(pathname)) return "article";
   if (/^\/me\/?$/.test(pathname)) return "personal";
+  if (/^\/about\/?$/.test(pathname)) return "about";
   return "home";
 }
 

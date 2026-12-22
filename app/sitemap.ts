@@ -6,14 +6,14 @@ import { origin } from "@/utils/seo";
 
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    "/",
-    ...categories.map((tab) => "/nav/" + tab.id),
-    ...guides.map((item) => "/tools/" + item.slug),
-  ]
+  return ["/", ...categories.map((tab) => "/nav/" + tab.id), "/about"]
     .map((path) => ({ url: origin + path }))
     .concat(
       [
+        ...guides.map((g) => ({
+          path: "/tools/" + g.slug,
+          updated: g.updated as string,
+        })),
         { path: "/topics", updated: newest(topics) },
         ...topics.map((t) => ({
           path: "/topics/" + t.slug,

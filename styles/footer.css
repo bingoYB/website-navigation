@@ -1,0 +1,189 @@
+/* End of the scroll: the hills once more, far off, under the links. It runs
+   from edge to edge, its content keeps to the measure of .wrap. */
+footer.wrap {
+  --edge: 32px;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  margin: 72px 0 0;
+  padding: 44px max(var(--edge), (100% - 1280px) / 2) 24px;
+  font-size: 14px;
+}
+.inner + footer.wrap {
+  margin-top: auto;
+}
+footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0 calc(-1 * var(--rail));
+  height: 250px;
+  background: var(--painting) right bottom / auto 250px repeat-x;
+  mask-image: linear-gradient(transparent 4%, #0004 60%, #0003);
+  pointer-events: none;
+}
+:is([data-sky="dusk"], [data-sky="dawn"]) footer::before {
+  filter: sepia(0.6) hue-rotate(-34deg) saturate(1.4);
+}
+[data-theme="dark"] footer::before {
+  filter: brightness(0.4) saturate(1.3);
+}
+footer :is(a, button) {
+  color: inherit;
+  font-size: inherit;
+}
+footer :is(li, .foot-end) :is(a, button):hover {
+  color: var(--accent);
+}
+.foot-main {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.7fr) 1.15fr 0.8fr 0.8fr 1.5fr;
+  gap: 40px 36px;
+  padding-top: 40px;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 11%, transparent);
+}
+.foot-brand > p {
+  max-width: 22em;
+  margin: 14px 0 18px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+.foot-brand .brand {
+  --emblem: 36px;
+}
+.foot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.foot-actions svg {
+  width: 15px;
+  height: 15px;
+}
+.foot-column > p {
+  margin-bottom: 11px;
+  font: 600 17px/1.5 var(--song);
+  letter-spacing: 0.1em;
+}
+.foot-column ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.foot-column :is(a, button) {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 8px;
+  padding: 5px 0;
+  text-align: left;
+  color: color-mix(in srgb, var(--ink) 78%, transparent);
+}
+.foot-column small {
+  font-size: 12.5px;
+}
+.foot-column a {
+  white-space: nowrap;
+}
+.foot-column a > svg {
+  align-self: center;
+  margin-left: -4px;
+  color: var(--soft);
+  opacity: 0;
+  translate: -4px 0;
+  transition:
+    opacity 0.2s,
+    translate 0.25s var(--ease);
+}
+.foot-column a:is(:hover, :focus-visible) > svg {
+  opacity: 1;
+  translate: 0;
+}
+.foot-volumes ul {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: 0 34px;
+}
+.foot-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-top: 44px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.foot-end a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+/* These only open dialogs, which need scripts. */
+@media (scripting: none) {
+  footer button {
+    display: none;
+  }
+}
+@media (max-width: 1300px) {
+  .foot-main {
+    grid-template-columns: 1.3fr 0.8fr 0.8fr 1.5fr;
+  }
+  .foot-brand {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 24px;
+  }
+  .foot-brand > p {
+    margin: 0;
+    max-width: none;
+  }
+}
+@media (max-width: 1120px) {
+  footer.wrap {
+    --edge: 24px;
+  }
+}
+@media (max-width: 900px) {
+  footer::before {
+    left: 0;
+  }
+}
+@media (max-width: 760px) {
+  footer.wrap {
+    padding-top: 30px;
+  }
+  .foot-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 24px;
+    padding-top: 30px;
+  }
+  .foot-brand {
+    display: block;
+  }
+  .foot-brand > p {
+    margin: 12px 0 16px;
+  }
+  /* 分类 and 友情链接 take a full row, 站内 and 关于 share one. */
+  .foot-volumes,
+  .foot-friends {
+    grid-column: 1 / -1;
+  }
+  .foot-volumes ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .foot-column :is(a, button) {
+    padding: 7px 0;
+  }
+  .foot-end {
+    display: block;
+    margin-top: 32px;
+    line-height: 1.9;
+  }
+}
+@media (max-width: 600px) {
+  footer.wrap {
+    --edge: 16px;
+  }
+}

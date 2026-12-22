@@ -43,7 +43,7 @@
   background: var(--tint);
 }
 
-/* Home: "添加网站" next to "管理常用", and the link to /me. */
+/* Home: "添加网站" next to "管理常用". */
 .fav-actions {
   display: flex;
   align-items: center;
@@ -54,20 +54,11 @@
 .fav-actions .edit {
   margin: 0;
 }
-.fav-all {
-  width: max-content;
-  margin: 14px 0 0 auto;
-}
 
 /* Add/edit dialog */
 .fav-listed {
   margin-top: -6px;
   color: var(--accent);
-}
-.form input:disabled,
-.form textarea:disabled {
-  color: var(--muted);
-  cursor: not-allowed;
 }
 .fav-foot {
   flex-wrap: wrap;
@@ -90,15 +81,13 @@
 
 /* /me */
 .me {
-  padding: 28px 0 60px;
+  padding-bottom: 60px;
 }
-.me h1 {
-  font-size: 24px;
-  line-height: 1.4;
-  margin-bottom: 4px;
+.me .masthead {
+  padding-bottom: 6px;
 }
 .me > div > .sync-note {
-  margin: 0 0 18px;
+  margin: 0 0 24px;
 }
 .me-tabs {
   display: flex;
@@ -126,17 +115,13 @@
 }
 .me-toolbar .filter {
   flex: 1 1 240px;
-  max-width: 360px;
-  padding: 9px 12px;
-  background: var(--paper);
+  max-width: 320px;
+  padding: 10px 14px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
   border: 1px solid var(--line);
+  border-radius: 14px;
 }
-.me-toolbar .filters {
-  order: 3;
-  flex-basis: 100%;
-}
-.me-toolbar .filters small {
-  margin-left: 5px;
+.me-toolbar .segmented small {
   color: inherit;
   opacity: 0.75;
 }
@@ -161,8 +146,89 @@
   margin-top: 28px;
   color: var(--muted);
 }
-.me-group {
+/* Nothing saved yet. */
+.me-blank {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
   margin-top: 26px;
+  padding: 64px 24px;
+  text-align: center;
+  color: var(--muted);
+  border: 1.5px dashed color-mix(in srgb, var(--ink) 16%, transparent);
+  border-radius: 28px;
+}
+.me-blank svg {
+  color: #dd9426;
+}
+.me-blank strong {
+  margin-top: 4px;
+  font-size: 18px;
+  color: var(--ink);
+}
+.me-blank .outline {
+  margin-top: 12px;
+  color: var(--ink);
+}
+.me-recent {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+.me-recent h2 {
+  flex: none;
+  font-size: 15px;
+}
+.me-recent ul {
+  min-width: 0;
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 2px 24px 2px 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+  mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+}
+.me-recent li {
+  flex: none;
+}
+.me-recent .edit {
+  flex: none;
+  margin: 0;
+}
+.me-recent li a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 190px;
+  padding: 6px 13px 6px 7px;
+  font-size: 13.5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.me-recent li a:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+.me-recent li a > span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.me-recent .mark {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+.me-group {
+  margin-top: 32px;
+}
+.me-group h2 svg {
+  color: var(--pigment, var(--muted));
 }
 .me-group h2 {
   margin-bottom: 14px;
@@ -250,12 +316,6 @@
   text-decoration: underline;
 }
 @media (max-width: 760px) {
-  .me {
-    padding-top: 20px;
-  }
-  .me h1 {
-    font-size: 21px;
-  }
   .me-toolbar .filter {
     max-width: none;
   }
@@ -275,6 +335,17 @@
     width: 100%;
   }
   .me-actions .primary {
+    margin-left: auto;
+  }
+  .me-recent {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .me-recent ul {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .me-recent .edit {
     margin-left: auto;
   }
   .me-rows {

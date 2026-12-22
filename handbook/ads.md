@@ -15,7 +15,7 @@
 | `category-inline` | 分类页 | 第 2 个分组之后 | 横幅 | banner、network | 同 `home-mid` |
 | `guide-end` | 工具指南页 | “相关工具”之前 | 横幅 | banner、network | 同 `home-mid` |
 | `sidebar-foot` | 全站 | 侧栏底部操作区之前，侧栏收起时隐藏 | 一行文字 | text | 高 34px；标题 ≤12 字 |
-| `footer-text` | 全站 | 页脚，≤560px 时单独一行 | 文字链接 | text | 标题 ≤14 字 |
+| `footer-text` | 全站 | 页脚最后一行；≤760px 时单独一行 | 文字链接 | text | 标题 ≤14 字 |
 | `topic-end` | 专题页 | 网站列表和正文之后、常见问题之前 | 推广卡片，最多 4 张 | card | 同 `category-top` |
 | `article-end` | 文章页 | 正文之后、常见问题之前 | 横幅 | banner、network | 同 `home-mid` |
 | `topic-inline`、`article-inline` | 专题页、文章页 | 正文中部，只登记、尚未插入页面 | 横幅 | banner、network | 同 `home-mid` |
@@ -76,7 +76,7 @@ NEXT_PUBLIC_ADS_DEMO=1 npm run dev
 
 - 只记录两个固定事件：`ad_view`（位置一半进入视口，每次挂载记一次）和 `ad_click`，标签只有位置 id，不含素材、网址或用户信息。与其他统计一样，浏览器启用 DNT 或 GPC 时不发送。
 - 不向广告主或第三方发送用户标识：链接不追加任何用户参数，跳转和外部图片请求都不带 Referer。UTM 等参数由广告主固定写在 `url` 里。
-- `kind: "network"` 只预留了类型和加载入口（[utils/adNetworks.ts](../utils/adNetworks.ts)），目前没有接入任何广告联盟，也不加载第三方脚本；没有加载器的 network 素材会被跳过。接入联盟前需要补充隐私说明（Cookie、个性化广告和数据去向），按法规征得同意并遵守 DNT/GPC，并在主站根目录提供 `ads.txt`（放在 `public/ads.txt`；GitHub Pages 镜像在子路径下，`ads.txt` 只对主站有效）。
+- `kind: "network"` 只预留了类型和加载入口（[utils/adNetworks.ts](../utils/adNetworks.ts)），目前没有接入任何广告联盟，也不加载第三方脚本；没有加载器的 network 素材会被跳过。接入联盟前需要补充隐私说明（Cookie、个性化广告和数据去向），按法规征得同意并遵守 DNT/GPC，并在网站根目录提供 `ads.txt`（放在 `public/ads.txt`）。
 
 ## 变现路径
 

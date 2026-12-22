@@ -1,4 +1,4 @@
-import Link from "next/link";
+import IntentLink from "../IntentLink";
 import { CircleHelp } from "lucide-react";
 import type { Faq } from "@/data/content";
 import { origin } from "@/utils/seo";
@@ -15,10 +15,10 @@ export function Crumbs({
   current: string;
 }) {
   return (
-    <nav aria-label="面包屑">
+    <nav className="crumbs" aria-label="面包屑">
       {parents.map((crumb) => (
         <span key={crumb.path}>
-          <Link href={crumb.path}>{crumb.name}</Link> /{" "}
+          <IntentLink href={crumb.path}>{crumb.name}</IntentLink> /{" "}
         </span>
       ))}
       <span aria-current="page">{current}</span>
@@ -70,10 +70,3 @@ export function faqPart(url: string, items: Faq[]) {
     },
   ];
 }
-
-export const publisher = {
-  "@type": "Organization",
-  "@id": origin + "/#organization",
-  name: "仙人指路",
-  url: origin + "/",
-};
