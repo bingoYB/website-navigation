@@ -3,14 +3,21 @@ import { useEffect, useRef, useState } from "react";
 interface Options<T> {
   defaultValue?: T | (() => T);
   serializer?: (value: T) => string;
+  /** Returning null or undefined falls back to the default value. */
   deserializer?: (value: string) => T;
+  /** `false` stores nothing while the value is the default, so later changes to the default apply. */
+  persistDefault?: boolean;
 }
 
 export function useLocalStorageState<T>(
   key: string,
   options: Options<T> = {}
 ): [T?, ((value?: T | ((previousState: T) => T)) => void)?] {
-  const { serializer = JSON.stringify, deserializer = JSON.parse } = options;
+  const {
+    serializer = JSON.stringify,
+    deserializer = JSON.parse,
+    persistDefault = true,
+  } = options;
 
   const [state, setState] = useState<T>(options.defaultValue);
   const defaultValue = useRef(state);
@@ -41,7 +48,10 @@ export function useLocalStorageState<T>(
     }
 
     try {
-      if (state === undefined) {
+      if (
+        state === undefined ||
+        (!persistDefault && state === defaultValue.current)
+      ) {
         window.localStorage.removeItem(key);
       } else {
         window.localStorage.setItem(key, serializer(state));
@@ -49,7 +59,7 @@ export function useLocalStorageState<T>(
     } catch {
       // The state remains usable when storage is blocked or full.
     }
-  }, [key, serializer, state, loadedKey]);
+  }, [key, serializer, state, loadedKey, persistDefault]);
 
   return [state, setState];
 }

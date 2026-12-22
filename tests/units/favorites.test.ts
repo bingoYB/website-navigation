@@ -4,8 +4,10 @@ import {
   categoryOf,
   countFavorites,
   deriveCategories,
+  dropRetired,
   groupFavorites,
   isCustom,
+  isDefaultList,
   matchesFilter,
   normalizeUrl,
   parseFavoriteInput,
@@ -236,4 +238,43 @@ test("entries without a description show their host", () => {
   expect(withSummary(custom).desc).toBe("example.com");
   const described = { ...custom, desc: "有简介" };
   expect(withSummary(described)).toBe(described);
+});
+
+describe("default favorites", () => {
+  const retired: Favorite = {
+    url: "https://www.dmxq.fun/",
+    name: "大米星球",
+    desc: "大米星球-最新Netflix新剧_韩国电影免费在线观看",
+  };
+  const defaults = sites.slice(0, 2);
+
+  test("a retired default is dropped, whatever its group", () => {
+    expect(dropRetired([custom, retired])).toEqual([custom]);
+    expect(dropRetired([{ ...retired, category: "study" }])).toEqual([]);
+  });
+
+  test("entries the user added or edited at the same address stay", () => {
+    const edited = [
+      { ...retired, name: "看电影" },
+      { ...retired, desc: "" },
+    ];
+    expect(dropRetired(edited)).toEqual(edited);
+  });
+
+  test("an untouched copy of the defaults is recognised", () => {
+    expect(isDefaultList(parseFavorites(defaults), defaults)).toBe(true);
+    expect(
+      isDefaultList(dropRetired([defaults[0], retired, defaults[1]]), defaults),
+    ).toBe(true);
+  });
+
+  test("any change by the user makes the list their own", () => {
+    expect(isDefaultList([], defaults)).toBe(false);
+    expect(isDefaultList(defaults.slice(1), defaults)).toBe(false);
+    expect(isDefaultList([defaults[1], defaults[0]], defaults)).toBe(false);
+    expect(isDefaultList([...defaults, custom], defaults)).toBe(false);
+    expect(
+      isDefaultList([{ ...defaults[0], category: "tools" }, defaults[1]], defaults),
+    ).toBe(false);
+  });
 });

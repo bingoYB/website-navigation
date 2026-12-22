@@ -24,7 +24,7 @@ set plan = 'pro', favorite_limit = 200
 where id = (select id from auth.users where email = 'user@example.com');
 ~~~
 
-未登录时收藏只保存在浏览器本地；首次登录会把本地收藏（最多到上限）同步到账号。
+未登录时收藏只保存在浏览器本地；首次登录会把本地收藏（最多到上限）同步到账号。没有改过收藏的访客不写入本地存储，首页始终显示当前的默认常用。已下架的默认网站（`retiredDefaults`）在读取本地和账号收藏时过滤，用户自己添加或改过名称、简介的条目保留。
 
 ## 我的收藏
 

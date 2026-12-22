@@ -33,7 +33,7 @@
 | `life` | 生活 | 过日子要办的事 |
 | `films` | 娱乐 | 消遣放松 |
 
-`study`、`films` 沿用原有的网址，所以 id 与标题字面不一致。隐藏分类 `often` 是首页的默认常用，不在侧栏显示。
+`study`、`films` 沿用原有的网址，所以 id 与标题字面不一致。隐藏分类 `often` 是首页的默认常用，不在侧栏显示。从 `often` 移除网站时，还要把它原来的网址、名称和简介加进 [utils/favorites.ts](../utils/favorites.ts) 的 `retiredDefaults`，否则老访客的收藏里会留下一条带小锁的副本。
 
 约定：
 
