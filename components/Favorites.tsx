@@ -13,6 +13,8 @@ import type { Site } from "@/data/schema";
 import {
   categoryOf,
   deriveCategories,
+  dropRetired,
+  isDefaultList,
   parseFavorites,
   type Favorite,
 } from "@/utils/favorites";
@@ -20,8 +22,6 @@ import { friendlyError } from "@/utils/supabase";
 import { useCatalogStore } from "@/state/catalog";
 import { useAuth } from "./Account";
 import "./favorites.css";
-
-const parse = (value: string) => parseFavorites(JSON.parse(value));
 
 type Row = {
   url: string;
@@ -69,9 +69,19 @@ export function Favorites({
   children: React.ReactNode;
 }) {
   const { user, client, limit } = useAuth();
+  // Lists stored by older versions may be an untouched copy of the defaults:
+  // returning null makes them follow the current defaults again.
+  const parse = useCallback(
+    (value: string) => {
+      const list = dropRetired(parseFavorites(JSON.parse(value)));
+      return isDefaultList(list, defaults) ? null : list;
+    },
+    [defaults],
+  );
   const [local, saveLocal] = useLocalStorageState<Favorite[]>("favorites.v1", {
     defaultValue: defaults,
     deserializer: parse,
+    persistDefault: false,
   });
   const [stored, setStored] = useState<{
     uid: string;
@@ -112,13 +122,14 @@ export function Favorites({
         setNotice("收藏加载失败：" + friendlyError(error));
         return;
       }
-      let list = data.map(toFavorite);
+      // Hidden here only; the account's rows change with the next save.
+      let list = dropRetired(data.map(toFavorite));
       const flag = "favorites.imported." + uid;
       let imported = false;
       try {
         imported = localStorage.getItem(flag) === "1";
       } catch {}
-      if (!list.length && !imported) {
+      if (!data.length && !imported) {
         // First sign-in in this browser: carry the local list into the account.
         const source = latest.current.local ?? [];
         const seed = source.slice(0, latest.current.limit);

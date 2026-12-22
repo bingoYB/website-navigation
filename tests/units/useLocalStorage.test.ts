@@ -88,4 +88,48 @@ describe("useLocalStorageState", () => {
     act(() => result.current[1]("Google"));
     expect(result.current[0]).toBe("Google");
   });
+
+  describe("with persistDefault: false", () => {
+    const defaults = ["a", "b"];
+    const mount = (deserializer?: (value: string) => string[]) =>
+      renderHook(() =>
+        useLocalStorageState<string[]>("list", {
+          defaultValue: defaults,
+          persistDefault: false,
+          deserializer,
+        })
+      );
+
+    test("stores nothing until the value changes", () => {
+      const { result } = mount();
+      expect(result.current[0]).toBe(defaults);
+      expect(localStorage.getItem("list")).toBeNull();
+
+      act(() => result.current[1](["a"]));
+      expect(localStorage.getItem("list")).toBe('["a"]');
+    });
+
+    test("going back to the default clears the stored value", () => {
+      const { result, unmount } = mount();
+      act(() => result.current[1](["a"]));
+      act(() => result.current[1](defaults));
+      expect(localStorage.getItem("list")).toBeNull();
+      unmount();
+      expect(mount().result.current[0]).toBe(defaults);
+    });
+
+    test("an emptied list stays empty", () => {
+      const { result, unmount } = mount();
+      act(() => result.current[1]([]));
+      unmount();
+      expect(mount().result.current[0]).toEqual([]);
+    });
+
+    test("a stored value the deserializer rejects returns to the default", () => {
+      localStorage.setItem("list", '["a","b"]');
+      const { result } = mount(() => null);
+      expect(result.current[0]).toBe(defaults);
+      expect(localStorage.getItem("list")).toBeNull();
+    });
+  });
 });

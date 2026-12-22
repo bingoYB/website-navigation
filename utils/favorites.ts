@@ -45,6 +45,34 @@ export function parseFavorites(value: unknown): Favorite[] {
   });
 }
 
+// Former default favorites that are no longer in the catalog. Every visitor used
+// to get a stored copy of the defaults, so taking a site out of the hidden
+// "often" category left it behind as a private entry. Add the old url, name and
+// desc here when retiring a default.
+const retiredDefaults: Pick<Favorite, "url" | "name" | "desc">[] = [
+  {
+    url: "https://www.dmxq.fun/",
+    name: "大米星球",
+    desc: "大米星球-最新Netflix新剧_韩国电影免费在线观看",
+  },
+];
+
+const sameEntry = (
+  a: Pick<Favorite, "url" | "name" | "desc">,
+  b: Pick<Favorite, "url" | "name" | "desc">,
+) => a.url === b.url && a.name === b.name && a.desc === b.desc;
+
+/** Drops retired defaults. Entries the user added or edited differ in name or desc and stay. */
+export const dropRetired = (list: Favorite[]) =>
+  list.filter((item) => !retiredDefaults.some((old) => sameEntry(item, old)));
+
+/** Whether a stored list is just the default one, never changed by the user. */
+export const isDefaultList = (list: Favorite[], defaults: Site[]) =>
+  list.length === defaults.length &&
+  list.every(
+    (item, i) => item.category === undefined && sameEntry(item, defaults[i]),
+  );
+
 export const hostname = (url: string) => {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
