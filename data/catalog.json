@@ -161,6 +161,11 @@
             "url": "https://matrix.tencent.com/ai-detect/",
             "desc": "腾讯朱雀实验室推出的 AI 内容检测工具，可判断一段文字或一张图片是否由 AI 生成。",
             "name": "朱雀 AI 检测"
+          },
+          {
+            "url": "https://grok.com/",
+            "desc": "能联网获取实时信息的 AI 助手，可聊天、生成图片和写代码。",
+            "name": "Grok"
           }
         ],
         "slug": "ai",
@@ -258,6 +263,26 @@
             "url": "https://shimo.im/",
             "desc": "在线协作文档，支持多人实时编辑文档、表格、幻灯片和白板。",
             "name": "石墨文档"
+          },
+          {
+            "url": "https://www.processon.com/",
+            "desc": "在线画流程图、思维导图、UML 和甘特图，支持多人协作和 AI 生成。",
+            "name": "ProcessOn"
+          },
+          {
+            "url": "https://xiumi.us/",
+            "desc": "公众号图文排版和 H5 制作工具，模板多，布局灵活。",
+            "name": "秀米"
+          },
+          {
+            "url": "https://cli.im/",
+            "desc": "二维码生成与解码，内容可随时修改的活码可用于巡检、登记和资料展示。",
+            "name": "草料二维码"
+          },
+          {
+            "url": "https://www.ypppt.com/",
+            "desc": "免费下载 PPT 模板、背景、图表和素材。",
+            "name": "优品PPT"
           }
         ],
         "slug": "office",
@@ -318,6 +343,16 @@
             "url": "https://www.aconvert.com/cn/",
             "desc": "在线转换文档、图片、电子书、音频和视频格式，支持批量转换。",
             "name": "AConvert"
+          },
+          {
+            "url": "https://lensup.ai/",
+            "desc": "把手机拍的文件变成清晰的 PDF 扫描件，也能压缩到指定大小、排版证件复印件。免费无水印，文件在浏览器本地处理。",
+            "name": "LensUp"
+          },
+          {
+            "url": "https://resizepdf.net/",
+            "desc": "把 PDF 页面改成 A4、Letter 或自定义尺寸，免注册，文件在浏览器本地处理。英文界面，表单、链接和签名会被移除。",
+            "name": "Resize PDF"
           }
         ],
         "slug": "convert",
@@ -379,6 +414,11 @@
             "url": "https://photokit.com/",
             "desc": "在线图片编辑器，提供 AI 抠图、去背景、修图和批量处理等功能。",
             "name": "PhotoKit"
+          },
+          {
+            "url": "https://www.iloveimg.com/zh-cn",
+            "desc": "在线压缩、裁剪、调整尺寸和转换图片格式，支持批量处理。",
+            "name": "iLoveIMG"
           }
         ],
         "slug": "image",
@@ -417,6 +457,11 @@
             "url": "https://www.screentogif.com/",
             "desc": "Windows 上的免费开源录屏工具，可录制屏幕、摄像头或画板并编辑成 GIF。",
             "name": "ScreenToGif"
+          },
+          {
+            "url": "https://123apps.com/cn/",
+            "desc": "浏览器里的音视频工具箱：剪辑、合并、录屏、录音、变速变调，也能处理 PDF。",
+            "name": "123apps"
           }
         ],
         "slug": "media",
@@ -469,6 +514,16 @@
             "url": "https://www.shenyandayi.com/",
             "desc": "根据模糊的意思描述查找合适的词语和句子，适合写作时找不到准确表达的时候使用。",
             "name": "深言达意"
+          },
+          {
+            "url": "https://igtrackr.com/",
+            "desc": "查看 Instagram 公开账号的粉丝变化、近期关注和互动率。英文界面，需注册，免费版每天可分析 1 次，持续跟踪需付费。",
+            "name": "igtrackr"
+          },
+          {
+            "url": "https://tableconvert.com/zh-cn/",
+            "desc": "表格格式互转：Excel、CSV、JSON、Markdown、LaTeX、SQL 等 30 多种。",
+            "name": "TableConvert"
           }
         ],
         "slug": "text",
@@ -539,6 +594,31 @@
             "url": "https://archive.md/",
             "desc": "网页存档工具，可为网页保存快照并生成永久链接，原页面删改后仍能查看。",
             "name": "archive.today"
+          },
+          {
+            "url": "https://filehelper.weixin.qq.com/",
+            "desc": "微信官方网页版文件传输助手，不装客户端也能在手机和电脑之间传文件。",
+            "name": "微信文件传输助手"
+          },
+          {
+            "url": "https://www.airportal.cn/",
+            "desc": "上传文件后凭取件码或二维码在另一台设备下载，无需注册。",
+            "name": "AirPortal 空投快传"
+          },
+          {
+            "url": "https://fanpanba.com/",
+            "desc": "搜索夸克、UC、百度、迅雷网盘的公开分享，以学习资料和工具为主，会标注链接是否有效。",
+            "name": "翻盘吧"
+          },
+          {
+            "url": "https://haisou.cc/",
+            "desc": "支持十多种网盘的公开分享搜索，可按文件名、大小和网盘类型筛选。",
+            "name": "海搜"
+          },
+          {
+            "url": "https://www.wansou.cc/",
+            "desc": "网盘公开分享聚合搜索，无需注册，结果显示文件数和大小。",
+            "name": "万搜"
           }
         ],
         "slug": "files",
@@ -596,6 +676,16 @@
             "url": "https://radar.cloudflare.com/",
             "desc": "Cloudflare 的互联网数据平台，展示全球流量趋势、网络攻击和互联网中断情况。",
             "name": "Cloudflare Radar"
+          },
+          {
+            "url": "https://www.virustotal.com/",
+            "desc": "用多家杀毒引擎检测可疑文件和网址。上传的文件会共享给安全厂商，不要传私密文件。",
+            "name": "VirusTotal"
+          },
+          {
+            "url": "https://ipinfo.io/",
+            "desc": "查询 IP 地址的归属地、运营商和 ASN，也提供 API。英文界面。",
+            "name": "IPinfo"
           }
         ],
         "slug": "network",
@@ -677,6 +767,41 @@
             "url": "https://etcher.io/",
             "desc": "跨平台的镜像烧录工具，把系统镜像安全地写入 U 盘或 SD 卡。",
             "name": "balenaEtcher"
+          },
+          {
+            "url": "https://zh.snipaste.com/",
+            "desc": "截图并把图片贴在屏幕上的桌面工具。",
+            "name": "Snipaste"
+          },
+          {
+            "url": "https://ninite.com/",
+            "desc": "勾选常用软件后一次装好或更新，不夹带工具栏，适合新装的 Windows。英文界面。",
+            "name": "Ninite"
+          },
+          {
+            "url": "https://www.tbtool.cn/",
+            "desc": "开源免费的 Windows 硬件检测工具合集，装机、验机和跑分常用。",
+            "name": "图吧工具箱"
+          },
+          {
+            "url": "https://www.iplaysoft.com/",
+            "desc": "推荐实用软件和互联网资源的老牌博客，每篇都有图文评测。",
+            "name": "异次元软件世界"
+          },
+          {
+            "url": "https://fossnest.org/",
+            "desc": "整理 3000 多个 GitHub 开源软件的官方安装包，附 SHA256 校验，可用镜像加速下载。",
+            "name": "FossNest"
+          },
+          {
+            "url": "https://apps.microsoft.com/",
+            "desc": "微软官方应用商店网页版，可下载 Windows 应用和游戏。",
+            "name": "微软应用商店"
+          },
+          {
+            "url": "https://pc.qq.com/",
+            "desc": "腾讯的电脑软件下载站，按分类查找常用软件。",
+            "name": "腾讯软件中心"
           }
         ],
         "slug": "software",
@@ -839,6 +964,11 @@
             "url": "https://dev.to/",
             "desc": "面向开发者的写作社区，可发布和讨论编程、职业发展和工具使用的文章。",
             "name": "DEV Community"
+          },
+          {
+            "url": "https://linux.do/",
+            "desc": "中文技术社区，讨论开发、AI 和各类资源分享。",
+            "name": "LINUX DO"
           }
         ],
         "slug": "community",
@@ -1041,6 +1171,21 @@
             "url": "https://21st.dev/",
             "desc": "社区贡献的 React UI 组件市场，组件可一键复制，也能用自然语言生成新组件。",
             "name": "21st.dev"
+          },
+          {
+            "url": "https://anriku-ventures.github.io/webgpu-storm-clouds/",
+            "desc": "在线阅读和下载绘制云层与闪电的 WGSL 着色器源码，开源项目，适合学习 WebGPU。播放动画需要浏览器支持 WebGPU。",
+            "name": "WebGPU storm clouds"
+          },
+          {
+            "url": "https://cssgrid-generator.netlify.app/",
+            "desc": "可视化拖出 CSS Grid 布局并复制代码。",
+            "name": "CSS Grid Generator"
+          },
+          {
+            "url": "https://chokcoco.github.io/CSS-Inspiration/",
+            "desc": "按布局、阴影、动画等分类整理的 CSS 效果实现，附源码。",
+            "name": "CSS 灵感"
           }
         ],
         "slug": "frontend",
@@ -1105,6 +1250,16 @@
             "url": "https://rust-lang.org/zh-CN/",
             "desc": "Rust 语言官网，提供工具链安装方法、官方书籍和社区学习资源。",
             "name": "Rust"
+          },
+          {
+            "url": "https://zerossl.com/",
+            "desc": "免费申请 SSL 证书，支持 ACME 自动续期。英文界面。",
+            "name": "ZeroSSL"
+          },
+          {
+            "url": "https://mirrors.cernet.edu.cn/",
+            "desc": "汇总各高校开源镜像站，帮你找到较快的软件源和系统镜像下载入口。",
+            "name": "教育网联合镜像站"
           }
         ],
         "slug": "backend",
@@ -1202,6 +1357,16 @@
             "url": "https://lmstudio.ai/",
             "desc": "图形界面的本地大模型工具，下载模型后即可离线对话，也能提供本地 API。",
             "name": "LM Studio"
+          },
+          {
+            "url": "https://www.codebuddy.cn/",
+            "desc": "腾讯的 AI 编程工具（CodeBuddy，现名 WorkBuddy Code），提供 IDE、插件和命令行三种形式。",
+            "name": "腾讯云代码助手"
+          },
+          {
+            "url": "https://qoder.com/",
+            "desc": "面向真实项目的智能体编程平台，可把整段开发任务交给 AI 完成。",
+            "name": "Qoder"
           }
         ],
         "slug": "ai",
@@ -1309,6 +1474,11 @@
             "url": "https://wangchujiang.com/reference/",
             "desc": "开发者速查手册，收录常用编程语言、命令行工具和框架的语法速查表。",
             "name": "Quick Reference"
+          },
+          {
+            "url": "https://docschina.org/",
+            "desc": "前端技术文档的中文翻译社区。",
+            "name": "印记中文"
           }
         ],
         "slug": "docs",
@@ -1498,6 +1668,11 @@
             "url": "https://javaguide.cn/",
             "desc": "Java 学习与面试指南，涵盖 Java 基础、并发、JVM、数据库和分布式等常见考点。",
             "name": "JavaGuide"
+          },
+          {
+            "url": "https://exercism.org/",
+            "desc": "免费练习 50 多种编程语言，可获得导师点评。英文界面。",
+            "name": "Exercism"
           }
         ],
         "slug": "interview",
@@ -1688,6 +1863,21 @@
             "url": "https://transform.tools/",
             "desc": "在线代码转换工具，可把 JSON 转 TypeScript、SVG 转 JSX、HTML 转 JSX 等。",
             "name": "Transform"
+          },
+          {
+            "url": "https://stackblitz.com/",
+            "desc": "在浏览器里直接运行前端和 Node.js 项目的在线 IDE。",
+            "name": "StackBlitz"
+          },
+          {
+            "url": "https://grep.app/",
+            "desc": "在上百万个 GitHub 仓库里搜索代码，支持正则表达式。",
+            "name": "grep.app"
+          },
+          {
+            "url": "https://it-tools.tech/",
+            "desc": "开源的开发者在线工具箱：编码转换、哈希、UUID、JSON、网络换算等。",
+            "name": "IT-Tools"
           }
         ],
         "slug": "devtools",
@@ -1717,14 +1907,6 @@
             "desc": "设计导航",
             "icon": "http://hao.shejidaren.com/favicon.png",
             "name": "设计导航"
-          },
-          {
-            "tag": "导航",
-            "url": "https://idesign.qq.com/#!index/feed",
-            "desc": "腾讯设计导航云集高质量设计网站的内容，云集大量设计素材，随时随地访问收藏为设计灵感保驾护航。每天定时更新，网罗全网高逼格的设计站点，是最优秀的设计资讯网站。",
-            "icon": "https://idesign.qq.com/favicon.png",
-            "name": "设计订阅 - 腾讯设计导航",
-            "disabled": true
           },
           {
             "tag": "平台",
@@ -1792,6 +1974,11 @@
             "url": "https://www.artstation.com/",
             "desc": "全球 CG 艺术家作品展示平台，汇集游戏、影视概念设计和插画作品。",
             "name": "ArtStation"
+          },
+          {
+            "url": "https://film-grab.com/",
+            "desc": "高清电影剧照库，可按导演、摄影师、年代和画幅浏览。",
+            "name": "FILMGRAB"
           }
         ],
         "slug": "inspiration",
@@ -1895,6 +2082,11 @@
             "url": "https://remixicon.com/",
             "desc": "开源中性风格图标库，提供数千个线性和面性图标，可免费商用。",
             "name": "Remix Icon"
+          },
+          {
+            "url": "https://storyset.com/",
+            "desc": "可在线改色、加动画再下载的免费插画。",
+            "name": "Storyset"
           }
         ],
         "slug": "icons",
@@ -1922,6 +2114,16 @@
             "url": "https://github.com/lxgw/LxgwWenKai",
             "desc": "开源的中文楷体字体，字形清晰适合长文阅读，可免费商用。",
             "name": "霞鹜文楷"
+          },
+          {
+            "url": "https://www.maoken.com/",
+            "desc": "收集可免费商用的中文字体，注明授权情况。",
+            "name": "猫啃网"
+          },
+          {
+            "url": "https://transfonter.org/",
+            "desc": "把字体文件转换成网页用的 woff、woff2，并生成 @font-face 代码。",
+            "name": "Transfonter"
           }
         ],
         "slug": "fonts",
@@ -1996,6 +2198,11 @@
             "url": "https://www.realtimecolors.com/",
             "desc": "在真实网页布局上实时预览配色和字体搭配，便于检查文字对比度。",
             "name": "Realtime Colors"
+          },
+          {
+            "url": "https://www.happyhues.co/",
+            "desc": "把配色方案直接套用在真实网页上展示，点色块即可复制色值。",
+            "name": "Happy Hues"
           }
         ],
         "slug": "color",
@@ -2065,6 +2272,21 @@
             "url": "https://dotown.maeda-design-room.net/",
             "desc": "日本设计师制作的免费像素画素材站，人物、食物和动物等图片可商用。",
             "name": "DOTOWN"
+          },
+          {
+            "url": "https://wallhaven.cc/",
+            "desc": "高清壁纸社区，可按分辨率、颜色和标签筛选。",
+            "name": "Wallhaven"
+          },
+          {
+            "url": "https://www.aigei.com/",
+            "desc": "音效、配乐、3D 模型和视频素材下载，可筛选免费商用（CC 协议）内容。",
+            "name": "爱给网"
+          },
+          {
+            "url": "https://bing.wdbyte.com/",
+            "desc": "按月归档必应每日壁纸，提供 4K 下载。",
+            "name": "必应壁纸存档"
           }
         ],
         "slug": "assets",
@@ -2147,6 +2369,11 @@
             "url": "https://www.lalal.ai/",
             "desc": "AI 音频分离工具，可从歌曲或视频中提取人声、伴奏、鼓和贝斯等音轨。",
             "name": "LALAL.AI"
+          },
+          {
+            "url": "https://3d.hunyuan.tencent.com/",
+            "desc": "用文字、图片或草图生成 3D 模型，需登录。",
+            "name": "腾讯混元 3D"
           }
         ],
         "slug": "ai",
@@ -2217,6 +2444,16 @@
             "url": "https://modao.cc/",
             "desc": "在线原型设计与协作平台，可快速制作可交互的 App 和网页原型。",
             "name": "墨刀"
+          },
+          {
+            "url": "https://www.framer.com/",
+            "desc": "在画布上设计并直接发布网站，动效能力强。英文界面。",
+            "name": "Framer"
+          },
+          {
+            "url": "https://fffuel.co/",
+            "desc": "免费的 SVG 生成器合集：渐变、纹理、图案、波浪和形状。",
+            "name": "fffuel"
           }
         ],
         "slug": "design-tools",
@@ -2325,6 +2562,16 @@
             "url": "https://www.scratchapixel.com/",
             "desc": "免费的计算机图形学教程，从数学基础讲到光线追踪和渲染管线，附示例代码。",
             "name": "Scratchapixel"
+          },
+          {
+            "url": "https://jc.pep.com.cn/",
+            "desc": "人民教育出版社官方的中小学教材电子版，免费在线阅读。",
+            "name": "人教版电子教材"
+          },
+          {
+            "url": "https://www.lanrenexcel.com/",
+            "desc": "Excel 函数、操作技巧、图表和 VBA 教程。",
+            "name": "懒人Excel"
           }
         ],
         "slug": "courses",
@@ -2424,6 +2671,16 @@
             "url": "https://www.bookstack.cn/",
             "desc": "收录大量开源技术文档和电子书的在线阅读站，涵盖前端、后端和数据库等方向。",
             "name": "书栈网"
+          },
+          {
+            "url": "https://openstax.org/",
+            "desc": "免费的大学和高中教材，可在线阅读。英文。",
+            "name": "OpenStax"
+          },
+          {
+            "url": "https://www.nlc.cn/web/index.shtml",
+            "desc": "国家图书馆官网，可检索馆藏、阅读数字资源和古籍。",
+            "name": "中国国家图书馆"
           }
         ],
         "slug": "books",
@@ -2481,6 +2738,11 @@
             "url": "https://linggle.com/",
             "desc": "英语写作搭配搜索工具，输入带通配符的短语即可查看常见用法和出现频率。",
             "name": "Linggle"
+          },
+          {
+            "url": "https://www.bbc.co.uk/learningenglish/",
+            "desc": "BBC 的免费英语课程，有音频、视频、语法和词汇练习。",
+            "name": "BBC Learning English"
           }
         ],
         "slug": "language",
@@ -2537,6 +2799,21 @@
             "url": "https://www.talbica.com/",
             "desc": "交互式元素周期表，可查元素性质和同位素，并检索化学反应方程式。",
             "name": "Talbica 元素周期表"
+          },
+          {
+            "url": "https://www.ncpssd.cn/",
+            "desc": "中国社会科学院图书馆承建的公益文献库，收录期刊、古籍和外文图书。",
+            "name": "国家哲学社会科学文献中心"
+          },
+          {
+            "url": "https://pubscholar.cn/",
+            "desc": "中国科学院的公益学术平台，可检索论文、专利和科学数据。",
+            "name": "PubScholar"
+          },
+          {
+            "url": "https://www.envisioningchemistry.cn/",
+            "desc": "用微距和特种摄影拍下化学反应之美的科普影片。",
+            "name": "重现化学"
           }
         ],
         "slug": "science",
@@ -2596,6 +2873,51 @@
             "url": "https://ctext.org/zh/",
             "desc": "中国古典文献数字图书馆，收录先秦两汉等经典原文，可检索并对照阅读。",
             "name": "中国哲学书电子化计划"
+          },
+          {
+            "url": "https://www.zgbk.com/",
+            "desc": "《中国大百科全书》第三版网络版，由专业学者编写。",
+            "name": "中国大百科全书"
+          },
+          {
+            "url": "https://ltfc.net/",
+            "desc": "高清欣赏历代书画，可放大看细节。首次打开可能要过安全验证。",
+            "name": "中华珍宝馆"
+          },
+          {
+            "url": "https://digicol.dpm.org.cn/",
+            "desc": "故宫博物院的藏品图库，公开 15 万余件文物影像。",
+            "name": "故宫数字文物库"
+          },
+          {
+            "url": "https://www.wikiart.org/zh",
+            "desc": "按艺术家、流派和年代浏览世界各地的绘画作品。",
+            "name": "WikiArt"
+          },
+          {
+            "url": "https://www.cbaigui.com/",
+            "desc": "收录古籍里的中国妖怪，注明出处（原名知妖）。",
+            "name": "纪妖"
+          },
+          {
+            "url": "https://wiki.mbalib.com/",
+            "desc": "经济管理领域的中文百科。",
+            "name": "MBA 智库百科"
+          },
+          {
+            "url": "https://openstd.samr.gov.cn/bzgk/std/",
+            "desc": "官方渠道查询国家标准，强制性标准可在线阅读全文。",
+            "name": "国家标准全文公开系统"
+          },
+          {
+            "url": "https://hpcbristol.net/",
+            "desc": "布里斯托大学的中国老照片档案（Historical Photographs of China）。英文界面。",
+            "name": "中国历史影像"
+          },
+          {
+            "url": "https://apolloinrealtime.org/",
+            "desc": "按真实时间轴重温阿波罗登月任务，同步播放通话录音、影片和照片。英文。",
+            "name": "Apollo in Real Time"
           }
         ],
         "slug": "knowledge",
@@ -2750,6 +3072,21 @@
             "url": "https://www.guancha.cn/",
             "desc": "新闻资讯网站，提供国际、军事、财经和科技新闻以及评论文章。",
             "name": "观察者网"
+          },
+          {
+            "url": "http://www.people.com.cn/",
+            "desc": "《人民日报》主办的综合新闻网站。",
+            "name": "人民网"
+          },
+          {
+            "url": "https://www.bjnews.com.cn/",
+            "desc": "时事、财经、文娱报道与评论。",
+            "name": "新京报"
+          },
+          {
+            "url": "https://www.lifeweek.com.cn/",
+            "desc": "社会、文化与生活方式的深度报道。",
+            "name": "三联生活周刊"
           }
         ],
         "slug": "general",
@@ -2822,17 +3159,29 @@
           {
             "url": "https://news.miracleplus.com/",
             "desc": "奇绩创坛旗下的科技资讯社区，聚合前沿 AI 和创业相关的新闻、论文与讨论。",
-            "name": "齐思"
+            "name": "齐思",
+            "disabled": true
           },
           {
             "url": "https://linux.cn/",
             "desc": "开源技术中文社区，翻译和发布 Linux、开源软件与技术相关的资讯和文章。",
-            "name": "Linux 中国"
+            "name": "Linux 中国",
+            "disabled": true
           },
           {
             "url": "https://medium.com/",
             "desc": "英文写作与阅读平台，聚集大量科技、编程、设计和创业相关的长文。",
             "name": "Medium"
+          },
+          {
+            "url": "https://www.landian.news/",
+            "desc": "科技资讯、软件更新和系统教程。",
+            "name": "蓝点网"
+          },
+          {
+            "url": "https://www.woshipm.com/",
+            "desc": "产品、运营和交互设计的文章与案例。",
+            "name": "人人都是产品经理"
           }
         ],
         "slug": "tech",
@@ -2938,11 +3287,43 @@
             "url": "https://www.tradingview.com/",
             "desc": "全球行情图表与交易社区，可查看股票、外汇和期货图表并使用技术指标。",
             "name": "TradingView"
+          },
+          {
+            "url": "https://52etf.site/",
+            "desc": "用热力图看 A 股、港股和美股各板块的涨跌。",
+            "name": "大盘云图"
           }
         ],
         "slug": "finance",
         "title": "财经",
         "description": "财经新闻、实时快讯、股票社区和指数估值工具。"
+      },
+      {
+        "item": [
+          {
+            "url": "https://tieba.baidu.com/",
+            "desc": "按兴趣划分的中文论坛。",
+            "name": "百度贴吧"
+          },
+          {
+            "url": "https://nga.cn/",
+            "desc": "以游戏讨论为主的老牌玩家论坛。",
+            "name": "NGA 玩家社区"
+          },
+          {
+            "url": "https://bbs.hupu.com/",
+            "desc": "篮球、足球、电竞和步行街话题社区。",
+            "name": "虎扑"
+          },
+          {
+            "url": "https://jandan.net/",
+            "desc": "译介网络趣闻，附热闹的评论区。",
+            "name": "煎蛋"
+          }
+        ],
+        "slug": "community",
+        "title": "社区论坛",
+        "description": "综合讨论社区和兴趣论坛：贴吧、游戏、体育和网络趣闻。"
       },
       {
         "item": [
@@ -2998,6 +3379,16 @@
             "url": "https://www.taobao.com/",
             "desc": "国内最大的网购平台之一，商品种类齐全，可货比三家后下单。",
             "name": "淘宝"
+          },
+          {
+            "url": "https://www.dangdang.com/",
+            "desc": "以图书为主的网上商城。",
+            "name": "当当网"
+          },
+          {
+            "url": "https://www.pinduoduo.com/",
+            "desc": "主打拼单低价和农产品的购物平台。",
+            "name": "拼多多"
           }
         ],
         "slug": "shopping",
@@ -3040,6 +3431,21 @@
             "url": "https://www.earthcam.com/",
             "desc": "全球景点实时摄像头直播网站，可在线观看纽约时代广场等地标的实时画面。",
             "name": "EarthCam"
+          },
+          {
+            "url": "https://map.baidu.com/",
+            "desc": "查地点、公交驾车路线和实时路况。",
+            "name": "百度地图"
+          },
+          {
+            "url": "https://www.qunar.com/",
+            "desc": "比较和预订机票、酒店、火车票。",
+            "name": "去哪儿"
+          },
+          {
+            "url": "https://www.qyer.com/",
+            "desc": "出境自由行攻略、游记和行程规划。",
+            "name": "穷游网"
           }
         ],
         "slug": "travel",
@@ -3079,6 +3485,16 @@
             "url": "https://www.boohee.com/",
             "desc": "食物热量与营养成分查询，适合记录饮食和管理体重。",
             "name": "薄荷健康"
+          },
+          {
+            "url": "https://drugs.dxy.cn/",
+            "desc": "查药品说明书和临床指南，主要面向医生，用药请遵医嘱。",
+            "name": "丁香园用药助手"
+          },
+          {
+            "url": "https://musclewiki.com/zh-cn",
+            "desc": "点击人体肌肉图，查看对应的健身动作演示。",
+            "name": "MuscleWiki"
           }
         ],
         "slug": "health",
@@ -3134,6 +3550,46 @@
             "url": "https://www.dianping.com/",
             "desc": "查找本地餐厅、景点和生活服务的用户评价与优惠信息。",
             "name": "大众点评"
+          },
+          {
+            "url": "https://pkuhanchao-lgtm.github.io/LifeWindows/",
+            "desc": "填写年龄和近况，从 108 条人生提醒里找出眼下值得先做的几件事，附资料和故事对照，免注册。",
+            "name": "人生窗口期"
+          },
+          {
+            "url": "https://www.ke.com/",
+            "desc": "查二手房、新房和租房房源。",
+            "name": "贝壳找房"
+          },
+          {
+            "url": "https://zh.ifixit.com/",
+            "desc": "手机、电脑和家电的免费图文拆修教程。",
+            "name": "iFixit 维修手册"
+          },
+          {
+            "url": "https://www.12348.gov.cn/",
+            "desc": "司法部的公共法律服务平台，可在线咨询，查找律师、公证和法律援助。",
+            "name": "中国法律服务网"
+          },
+          {
+            "url": "https://typhoon.slt.zj.gov.cn/",
+            "desc": "浙江省水利厅发布的台风路径、风圈和各国预报。",
+            "name": "实时台风路径"
+          },
+          {
+            "url": "https://www.windy.com/",
+            "desc": "全球风场、降雨、海浪和雷达天气图。",
+            "name": "Windy"
+          },
+          {
+            "url": "https://www.shixiseng.com/",
+            "desc": "大学生实习和校园招聘信息。",
+            "name": "实习僧"
+          },
+          {
+            "url": "https://www.51job.com/",
+            "desc": "综合招聘网站。",
+            "name": "前程无忧"
           }
         ],
         "slug": "services",
@@ -3227,6 +3683,36 @@
             "url": "https://vimeo.com/",
             "desc": "高质量视频分享平台，聚集大量短片、动画和创意作品，画质好且无贴片广告。",
             "name": "Vimeo"
+          },
+          {
+            "url": "https://www.douyin.com/",
+            "desc": "抖音网页版。",
+            "name": "抖音"
+          },
+          {
+            "url": "https://piaofang.maoyan.com/",
+            "desc": "实时电影票房、排片和上座率。",
+            "name": "猫眼专业版"
+          },
+          {
+            "url": "https://watch.plex.tv/zh",
+            "desc": "正版免费的电影、剧集和电视直播，无需注册，带广告，部分内容有地区限制。",
+            "name": "Plex"
+          },
+          {
+            "url": "https://tv.cctv.com/",
+            "desc": "央视各频道的直播、栏目回看、电视剧和纪录片点播。",
+            "name": "CCTV 节目官网"
+          },
+          {
+            "url": "https://www.1905.com/",
+            "desc": "电影频道旗下的正版电影网站，部分影片需会员。",
+            "name": "1905 电影网"
+          },
+          {
+            "url": "https://zhaotaici.cn/",
+            "desc": "输入中文或英文台词，查出自哪部影片和出现的时间点。",
+            "name": "找台词"
           }
         ],
         "slug": "video",
@@ -3259,6 +3745,21 @@
             "url": "https://bgmlist.com/",
             "desc": "按星期整理每季新番的播出时间表，并标出各番剧的正版播放平台。",
             "name": "番组放送"
+          },
+          {
+            "url": "https://vivyv.com/",
+            "desc": "在线浏览和观看动漫番剧。",
+            "name": "vivyTV"
+          },
+          {
+            "url": "https://zh.moegirl.org.cn/",
+            "desc": "动画、漫画、游戏和相关流行语的中文百科。",
+            "name": "萌娘百科"
+          },
+          {
+            "url": "https://www.kuaikanmanhua.com/",
+            "desc": "国产条漫为主的正版漫画平台。",
+            "name": "快看漫画"
           }
         ],
         "slug": "anime",
@@ -3313,6 +3814,36 @@
             "url": "https://open.spotify.com/",
             "desc": "全球流媒体音乐平台，曲库庞大，网页播放器可以直接收听。",
             "name": "Spotify"
+          },
+          {
+            "url": "https://mynoise.net/",
+            "desc": "350 多种可调节的背景声，适合专注、放松和助眠。英文界面。",
+            "name": "myNoise"
+          },
+          {
+            "url": "https://asoftmurmur.com/",
+            "desc": "自由混合雨声、海浪、篝火和咖啡馆的白噪音。",
+            "name": "A Soft Murmur"
+          },
+          {
+            "url": "https://www.rainymood.com/",
+            "desc": "打开就是雨声和雷声。",
+            "name": "Rainy Mood"
+          },
+          {
+            "url": "https://tree.fm/",
+            "desc": "随机收听世界各地森林里的声音。",
+            "name": "tree.fm"
+          },
+          {
+            "url": "https://soundcloud.com/",
+            "desc": "独立音乐人和 DJ 作品的分享平台。英文界面。",
+            "name": "SoundCloud"
+          },
+          {
+            "url": "https://www.radio.cn/",
+            "desc": "中央广播电视总台的音频平台，可听广播直播和有声书。",
+            "name": "云听"
           }
         ],
         "slug": "music",
@@ -3365,6 +3896,36 @@
             "url": "https://garticphone.com/zh-CN/",
             "desc": "多人在线传话游戏，轮流写句子和画画，看信息一路传下去变成什么样。",
             "name": "Gartic Phone"
+          },
+          {
+            "url": "https://online-go.com/",
+            "desc": "在浏览器里与全球棋手下围棋，免费，有中文界面。",
+            "name": "OGS 在线围棋"
+          },
+          {
+            "url": "https://skribbl.io/",
+            "desc": "多人你画我猜，可开私人房间和朋友玩。",
+            "name": "skribbl.io"
+          },
+          {
+            "url": "https://www.4399.com/",
+            "desc": "老牌网页小游戏合集。",
+            "name": "4399 小游戏"
+          },
+          {
+            "url": "https://store.epicgames.com/zh-CN/",
+            "desc": "PC 游戏商店，定期免费送游戏。",
+            "name": "Epic 游戏商城"
+          },
+          {
+            "url": "https://sandspiel.club/",
+            "desc": "落沙沙盒：撒沙子、水、火和种子，看它们相互作用。",
+            "name": "Sandspiel"
+          },
+          {
+            "url": "https://www.yystv.cn/",
+            "desc": "游戏文化文章、视频和资讯。",
+            "name": "游研社"
           }
         ],
         "slug": "games",
@@ -3422,6 +3983,41 @@
             "url": "http://www.windows93.net/",
             "desc": "恶搞风格的网页版复古操作系统，内置各种奇怪的小程序和彩蛋。",
             "name": "Windows 93"
+          },
+          {
+            "url": "https://hidaydream.com/",
+            "desc": "中文 AI 互动小说，扮演主角推动剧情。首页三本故事前 10 回免注册试玩，之后续写按轮数计费。",
+            "name": "白日梦想家"
+          },
+          {
+            "url": "https://humanbenchmark.com/",
+            "desc": "测反应速度、记忆力和打字速度。英文界面。",
+            "name": "Human Benchmark"
+          },
+          {
+            "url": "https://weavesilk.com/",
+            "desc": "拖动鼠标就能画出对称的丝绸光影。",
+            "name": "Silk"
+          },
+          {
+            "url": "https://dccxi.com/trust/",
+            "desc": "用互动小游戏讲清楚博弈论里的信任问题。",
+            "name": "信任的进化"
+          },
+          {
+            "url": "https://emojimix.app/",
+            "desc": "把两个 emoji 合成一个新表情。",
+            "name": "Emojimix"
+          },
+          {
+            "url": "https://explore.org/livecams",
+            "desc": "世界各地的野生动物直播镜头。英文界面。",
+            "name": "Explore.org"
+          },
+          {
+            "url": "https://www.16personalities.com/ch",
+            "desc": "免费的 16 型人格测试，结果仅供参考。",
+            "name": "16Personalities"
           }
         ],
         "slug": "fun",
