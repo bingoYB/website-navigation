@@ -2,7 +2,36 @@
 
 本文说明网站收集哪些统计数据，以及登录、收藏和推荐网站涉及的个人数据。广告相关的隐私规则见「[广告位 · 隐私](ads.md#隐私)」。面向访客的版本是 `/about#privacy`（[app/about/page.tsx](../app/about/page.tsx)），修改数据处理方式时两处一起更新。
 
-沿用百度统计。浏览器启用 DNT 或 GPC 时不加载统计脚本。新增的 navigation 事件仅使用固定标签，记录页面类型、搜索提交、提交时无本地结果和出站点击，不附带搜索文本、目标 URL 或用户标识。页面类型标签由 [utils/events.ts](../utils/events.ts) 的 `pageLabel()` 按路由给出：`home`、`category`、`detail`（指南页）、`topic`、`article`、`personal`（`/me`）、`about`。百度统计自身的访问数据由其脚本处理。搜索引擎、天色和侧栏等偏好保存在本地，原有 Bing 联想会将输入内容发送到 Bing，失败或超时不影响本地检索。
+## 百度统计
+
+沿用百度统计。浏览器启用 DNT 或 GPC 时不加载统计脚本。新增的 navigation 事件仅使用固定标签，记录页面类型、搜索提交、提交时无本地结果和出站点击，不附带搜索文本、目标 URL 或用户标识。页面类型标签由 [utils/events.ts](../utils/events.ts) 的 `pageLabel()` 按路由给出：`home`、`category`、`detail`（指南页）、`topic`、`article`、`personal`（`/me`）、`about`、`start`。百度统计自身的访问数据由其脚本处理。搜索引擎、天色和侧栏等偏好保存在本地，原有 Bing 联想会将输入内容发送到 Bing，失败或超时不影响本地检索。
+
+## 站内计数
+
+百度统计需要登录后台查看，也常被浏览器拦截，所以网站另外保存一份匿名的每日计数，用 SQL 或 `/admin?tab=stats` 查看。它与百度统计共用 [utils/events.ts](../utils/events.ts) 的 `track()`，由 [utils/stats.ts](../utils/stats.ts) 发送到 Supabase 的 `count_events()`。
+
+数据库表 `daily_counts` 每行只有日期、指标、固定标签和当天的总数，没有单次访问的记录。日期按北京时间。
+
+| 指标 | 标签 |
+| --- | --- |
+| `visitor` | `day`、`month`、`new`：本浏览器当天、当月、有史以来第一次访问；`active`、`active_month`、`active_new`：同样三种范围内第一次真正使用（打开网站、提交搜索或改动收藏） |
+| `source` | 每次会话记一次来源类别，如 `direct`、`google`、`social`、`ai`、`other`。地址带 `?ref=` 或 `?utm_source=`（2 到 24 位小写字母、数字、连字符）时记为 `ref:<值>`。从本站链接打开的新标签页不算新会话 |
+| `landing` | 每次会话记一次最先打开的本站页面，如 `/nav/dev`，其他地址记为 `other` |
+| `page`、`click` | 页面浏览和出站点击，标签是页面类型 |
+| `search`、`search_empty` | 提交搜索（`local` 或 `engine`）和无本地结果 |
+| `ad_view`、`ad_click` | 广告位 id |
+| `action` | `favorite_add`、`signup`、`submit_open`、`submit_done`、`install`、`start_open` |
+
+- 不发送、不保存：搜索文本、目标网址、来源网址，以及任何用户、设备或会话标识。
+- 「第一次」由浏览器判断：localStorage 的 `stats.v1` 只存最近一次访问和最近一次使用的日期，sessionStorage 的 `stats.session` 只标记本次会话已经记过来源。清除浏览器数据后会重新算作新访客。
+- 只统计真人：自动化浏览器不计；出现指针、触摸、按键、滚动，或页面连续可见 5 秒之后，才写入日期并发送。
+- 不统计：启用 DNT 或 GPC 的浏览器、本机和预览域名（`*.workers.dev`、`*.pages.dev`）、存有 `stats.off` 的浏览器。`/admin` 确认管理员身份后会写入 `stats.off`；想恢复统计，删除这一项。
+- 发送失败时丢弃，不重试，页面不受影响。迁移执行前接口返回 404，属于这种情况。
+- 请求和其他 Supabase 请求一样，会让 Supabase 看到访客的 IP；计数函数不读取、不保存 IP。
+- 接口对匿名访客开放，数字可能被人为刷高，只适合看趋势。函数只接受白名单里的标签；`landing` 的详情页和 `source` 的 `ref:` 每天各最多约 200 种，超出的记为 `other`。
+- 新增页面类型、动作或广告位时，要用新的迁移更新 `count_events()` 的白名单，否则数据库会忽略新标签。
+
+## 本地保存与账号
 
 「最近访问」记录从本站打开的最近 12 个网站的网址和名称，只写入本浏览器的 localStorage（`recent.v1`），登录后也不会上传，不产生统计事件，可以在搜索框下方、`⌘K` 面板或 `/me` 里清空。实现在 [utils/recent.ts](../utils/recent.ts)。
 

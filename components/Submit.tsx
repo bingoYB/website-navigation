@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { X, ArrowUpRight, Star } from "lucide-react";
 import { apiBase, repoUrl } from "@/utils/config";
+import { track } from "@/utils/events";
 import { categoryOptions, parseSubmission } from "@/utils/submission";
 import { topCategories } from "@/data/taxonomy";
 import { Field, Form } from "./form";
@@ -66,7 +67,9 @@ export default function Submit({ request }: { request: SubmitRequest }) {
     setOpen(true);
   }
   useEffect(() => {
-    if (!dialog.current?.open) dialog.current?.showModal();
+    if (!dialog.current || dialog.current.open) return;
+    dialog.current.showModal();
+    track("action", "submit_open");
   }, [request]);
 
   useEffect(() => {
@@ -123,8 +126,10 @@ export default function Submit({ request }: { request: SubmitRequest }) {
         body: JSON.stringify({ ...parsed.value, website: form.website, token }),
       });
       const result = await response.json();
-      if (response.ok) setStatus({ kind: "done", issue: result.issue });
-      else {
+      if (response.ok) {
+        setStatus({ kind: "done", issue: result.issue });
+        track("action", "submit_done");
+      } else {
         setStatus({ kind: "error", message: result.error || "提交失败", issue: result.issue });
         if (widgetId.current) window.turnstile?.reset(widgetId.current);
         setToken("");

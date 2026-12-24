@@ -291,7 +291,8 @@ The database is the source of truth for listed sites. Please don't edit `data/ca
 
 This is how nav.imbingo.top handles data:
 
-- It uses Baidu Analytics. The script is not loaded when the browser has DNT or GPC enabled. Events on the site use fixed labels only and never include search text, target URLs or user identifiers.
+- It uses Baidu Analytics and also keeps anonymous daily totals in Supabase (visitors, type of source, first page opened, clicks, searches and similar), with no record of single visits. Events use fixed labels only and never include search text, target URLs or user identifiers.
+- To opt out, enable DNT or GPC in the browser. Both kinds of analytics then stay off.
 - Visitors who are not signed in only request public directory data from Supabase. For signed-in users, the account email and favorites are stored in Supabase, and only the owner can read or change their favorites.
 - Recently visited sites stay in the browser and are never uploaded.
 - Search suggestions send what you type to Bing. Recommended sites are published as GitHub issues.
