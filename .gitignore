@@ -10,7 +10,6 @@ docs/
 .env
 .env.*
 !.env.example
-functions/.env
 *.pem
 
 # Private planning notes, candidate lists and other non-public material.

@@ -160,7 +160,7 @@ npx supabase db push --remote --include-seed
 | 部署命令 | `npx wrangler deploy` |
 | 构建变量 `SITE_URL` | 你的站点地址，例如 `https://nav.example.com` |
 
-静态目录、404 页面和 `/api/submit` 接口都写在 [wrangler.jsonc](wrangler.jsonc)，不需要在控制台设置。部署后先得到一个 `workers.dev` 地址；要用自己的域名，在 Worker 的 Settings → Domains & Routes 添加，域名的 DNS 必须托管在 Cloudflare。
+静态目录、404 页面和 `/api/submit` 接口都写在 [wrangler.jsonc](wrangler.jsonc)，不需要在控制台设置。部署后先得到一个 `workers.dev` 地址；要用自己的域名，在 Worker 的 Settings → Domains & Routes 添加，域名的 DNS 必须托管在 Cloudflare；已有同名 DNS 记录时要先删除。
 
 ### 4. 启用推荐网站（可选）
 
@@ -257,7 +257,7 @@ flowchart LR
 
 | 文档 | 内容 |
 | --- | --- |
-| [发布与构建](handbook/deployment.md) | 发布分支，Cloudflare 的设置与切换步骤，本地构建与校验 |
+| [发布与构建](handbook/deployment.md) | 发布分支，Cloudflare 的设置，本地构建与校验 |
 | [导航目录](handbook/catalog.md) | 导航数据与快照，两级分类的结构和约定，网站图标，失效巡检 |
 | [后端](handbook/backend.md) | Supabase 与 Cloudflare Worker，收藏上限，推荐网站，管理后台，数据库变更 |
 | [路由、搜索引擎与内容](handbook/seo-and-content.md) | 路由与收录，答案引擎优化，专题与文章的字段、写作规范和校验 |

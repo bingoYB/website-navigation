@@ -162,7 +162,7 @@ In the Cloudflare dashboard, open Workers & Pages, create a Worker by importing 
 | Deploy command | `npx wrangler deploy` |
 | Build variable `SITE_URL` | Your site's address, such as `https://nav.example.com` |
 
-The static directory, the 404 page and the `/api/submit` endpoint are configured in [wrangler.jsonc](wrangler.jsonc), so there is nothing to set for them in the dashboard. The first deployment gives you a `workers.dev` address. To use your own domain, add it under Settings → Domains & Routes; its DNS must be hosted on Cloudflare.
+The static directory, the 404 page and the `/api/submit` endpoint are configured in [wrangler.jsonc](wrangler.jsonc), so there is nothing to set for them in the dashboard. The first deployment gives you a `workers.dev` address. To use your own domain, add it under Settings → Domains & Routes; its DNS must be hosted on Cloudflare, and an existing DNS record for the same name has to be deleted first.
 
 ### 4. Enable site recommendations (optional)
 
@@ -261,7 +261,7 @@ These documents are in Chinese.
 
 | Document | Contents |
 | --- | --- |
-| [Release and build](handbook/deployment.md) | Release branch, Cloudflare settings and cutover steps, local build and verification |
+| [Release and build](handbook/deployment.md) | Release branch, Cloudflare settings, local build and verification |
 | [Directory](handbook/catalog.md) | Data and snapshots, category structure and conventions, site icons, link checks |
 | [Backend](handbook/backend.md) | Supabase and the Cloudflare Worker, favorite limits, recommendations, admin console, database changes |
 | [Routes, search engines and content](handbook/seo-and-content.md) | Routes and indexing, answer-engine optimization, fields, writing rules and validation for topics and articles |

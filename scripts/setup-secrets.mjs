@@ -2,10 +2,12 @@
 // One-time setup for the "recommend a site" endpoint (worker/submit.ts).
 // Run it yourself after the first deployment: node scripts/setup-secrets.mjs
 //
-// It asks for a GitHub fine-grained token (hidden input), creates or reuses a
-// Cloudflare Turnstile widget, and stores both as secrets of the Worker named
-// in wrangler.jsonc. No secret is printed or written to disk. Requires
-// `wrangler login` with the account that owns the Worker.
+// It creates or reuses a Cloudflare Turnstile widget, asks for a GitHub
+// fine-grained token (hidden input), and stores both as secrets of the Worker
+// named in wrangler.jsonc. The token comes second, so that a failed connection
+// to Cloudflare shows up before anything is pasted. No secret is printed or
+// written to disk. Requires `wrangler login` with the account that owns the
+// Worker.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
@@ -23,10 +25,34 @@ const widgetName = "website-navigation-submit";
 // Where the form may be used. The Worker's workers.dev address is added below.
 const domains = ["nav.imbingo.top", "localhost"];
 
-function cloudflareToken() {
+// The connection to Cloudflare can fail now and then, so try a few times.
+async function retry(label, run, attempts = 5) {
+  for (let i = 1; ; i++) {
+    try {
+      return await run();
+    } catch (error) {
+      if (i === attempts) throw error;
+      console.log(`   ${label}失败，重试 ${i}/${attempts - 1}…`);
+      await new Promise((resolve) => setTimeout(resolve, 1000 * i));
+    }
+  }
+}
+
+// Input goes through stdin, so secrets never appear in the process list.
+const wrangler = (args, input = "") =>
+  retry("wrangler " + args[0] + " ", () =>
+    execFileSync("npx", ["--yes", "wrangler", ...args], {
+      input,
+      stdio: "pipe",
+      timeout: 45_000,
+      env: { ...process.env, CLOUDFLARE_ACCOUNT_ID: accountId, WRANGLER_HIDE_BANNER: "true" },
+    }),
+  );
+
+async function cloudflareToken() {
   if (process.env.CLOUDFLARE_API_TOKEN) return process.env.CLOUDFLARE_API_TOKEN;
   // Refresh the OAuth token that `wrangler login` stored.
-  execFileSync("npx", ["--yes", "wrangler", "whoami"], { stdio: "ignore" });
+  await wrangler(["whoami"]);
   const candidates = [
     join(homedir(), "Library/Preferences/.wrangler/config/default.toml"),
     join(homedir(), ".config/.wrangler/config/default.toml"),
@@ -39,17 +65,22 @@ function cloudflareToken() {
 }
 
 async function cf(token, path, init = {}) {
-  const response = await fetch(
-    `https://api.cloudflare.com/client/v4/accounts/${accountId}${path}`,
-    {
-      ...init,
-      headers: {
-        Authorization: "Bearer " + token,
-        "Content-Type": "application/json",
+  const request = async () => {
+    const response = await fetch(
+      `https://api.cloudflare.com/client/v4/accounts/${accountId}${path}`,
+      {
+        ...init,
+        headers: {
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json",
+        },
+        signal: AbortSignal.timeout(15_000),
       },
-    },
-  );
-  const body = await response.json();
+    );
+    return response.json();
+  };
+  // A repeated POST could create a second widget.
+  const body = await (init.method === "POST" ? request() : retry("连接 Cloudflare ", request));
   if (!body.success) throw new Error(path + ": " + JSON.stringify(body.errors));
   return body.result;
 }
@@ -68,25 +99,10 @@ function askHidden(question) {
   });
 }
 
-const token = cloudflareToken();
+console.log("正在检查 Cloudflare 登录…");
+const token = await cloudflareToken();
 
-console.log("1/3 GitHub token");
-console.log(
-  "   在浏览器中创建 fine-grained token：仓库只选 " + repo + "，权限 Issues: Read and write。",
-);
-console.log("   https://github.com/settings/personal-access-tokens/new");
-const githubToken = await askHidden("   粘贴 token（输入不会显示）：");
-const check = await fetch("https://api.github.com/repos/" + repo, {
-  headers: {
-    Authorization: "Bearer " + githubToken,
-    "User-Agent": "website-navigation-setup",
-    Accept: "application/vnd.github+json",
-  },
-});
-if (!check.ok) throw new Error("GitHub token 无法访问 " + repo + "（HTTP " + check.status + "）");
-console.log("   ✓ token 可以访问仓库");
-
-console.log("2/3 Cloudflare Turnstile");
+console.log("1/3 Cloudflare Turnstile");
 const { subdomain } = await cf(token, "/workers/subdomain");
 domains.push(`${worker}.${subdomain}.workers.dev`);
 const widgets = await cf(token, "/challenges/widgets?per_page=100");
@@ -109,17 +125,31 @@ if (!widget) {
 }
 const detail = await cf(token, "/challenges/widgets/" + widget.sitekey);
 
+console.log("2/3 GitHub token");
+console.log(
+  "   在浏览器中创建 fine-grained token：仓库只选 " + repo + "，权限 Issues: Read and write。",
+);
+console.log("   https://github.com/settings/personal-access-tokens/new");
+const githubToken = await askHidden("   粘贴 token（输入不会显示）：");
+const check = await retry("连接 GitHub ", () =>
+  fetch("https://api.github.com/repos/" + repo, {
+    headers: {
+      Authorization: "Bearer " + githubToken,
+      "User-Agent": "website-navigation-setup",
+      Accept: "application/vnd.github+json",
+    },
+    signal: AbortSignal.timeout(15_000),
+  }),
+);
+if (!check.ok) throw new Error("GitHub token 无法访问 " + repo + "（HTTP " + check.status + "）");
+console.log("   ✓ token 可以访问仓库");
+
 console.log("3/3 Worker 密钥");
 const secrets = {
   GITHUB_TOKEN: githubToken,
   TURNSTILE_SECRET_KEY: detail.secret,
   TURNSTILE_SITE_KEY: detail.sitekey,
 };
-// Sent through stdin, so the values never appear in the process list.
-execFileSync("npx", ["wrangler", "secret", "bulk", "--name", worker], {
-  input: JSON.stringify(secrets),
-  stdio: ["pipe", "inherit", "inherit"],
-  env: { ...process.env, CLOUDFLARE_ACCOUNT_ID: accountId },
-});
+await wrangler(["secret", "bulk", "--name", worker], JSON.stringify(secrets));
 console.log("   ✓ 已写入 " + Object.keys(secrets).join(", ") + "，立即生效");
 console.log("完成。");
