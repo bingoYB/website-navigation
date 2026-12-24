@@ -24,8 +24,13 @@ export default function Analytics() {
         track("outbound_click");
       }
     }
+    const installed = () => track("action", "install");
     document.addEventListener("click", click);
-    return () => document.removeEventListener("click", click);
+    window.addEventListener("appinstalled", installed);
+    return () => {
+      document.removeEventListener("click", click);
+      window.removeEventListener("appinstalled", installed);
+    };
   }, []);
   useEffect(() => {
     track("page_view", pageLabel(pathname));
