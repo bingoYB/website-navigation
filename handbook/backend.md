@@ -8,6 +8,7 @@
 | 登录 | Supabase Auth 邮箱 + 密码（已关闭邮件验证，注册即登录） | [components/Account.tsx](../components/Account.tsx) |
 | 私人收藏 | favorites 表 + RLS，仅本人可读写；数据库触发器限制条数，默认 30；`/me` 页面管理（不公开、不收录） | [components/Favorites.tsx](../components/Favorites.tsx)、[components/PersonalSpace.tsx](../components/PersonalSpace.tsx) |
 | 推荐网站 | Pages Function 校验 Turnstile 后创建 GitHub Issue（标签 site-submission），GitHub 发邮件通知 | [functions/api/submit.ts](../functions/api/submit.ts) |
+| 收录感谢 | 推荐 Issue 以「已完成」关闭后，GitHub Actions 回复收录位置和 Star 邀请 | [scripts/thank-submitter.mjs](../scripts/thank-submitter.mjs) |
 | 失效巡检 | GitHub Actions 每天检查所有网址，每次「无法访问」失败次数加 1，「需复核」不计数也不清零，只有「正常」清零；累计 3 次自动标记失效，恢复后自动取消 | [scripts/check-sites.mjs](../scripts/check-sites.mjs) |
 | 网站图标 | GitHub Actions 每天为新网站抓取图标，重新编码为 WebP 后随站点发布，页面不加载外部图片 | [scripts/fetch-icons.mjs](../scripts/fetch-icons.mjs) |
 | 管理后台 | `/admin`（不公开、不收录）：网站搜索、多维筛选、批量删除；用户套餐、上限、封禁、删除 | [components/Admin.tsx](../components/Admin.tsx) |
@@ -48,6 +49,15 @@ node scripts/setup-secrets.mjs
 ~~~
 
 脚本会提示你粘贴一个 fine-grained token（仓库只选本仓库，权限 Issues: Read and write），自动创建 Turnstile 组件，并把变量写入 Cloudflare Pages 的生产和预览环境，不在屏幕或磁盘上留下密钥。
+
+### 收录感谢
+
+审核通过时，先在管理后台添加网站，再把 Issue 以「已完成」（Close as completed）关闭。[submission-thanks.yml](../.github/workflows/submission-thanks.yml) 会确认网站已在目录里，然后回复收录位置和 Star 邀请，每个 Issue 只回复一次。
+
+- 不回复：以「未计划」（Close as not planned）关闭的 Issue、不是推荐网站的 Issue、机器人创建的 Issue，以及站内提交的 Issue。站内提交都由站长的 token 创建，回复通知不到推荐人，Star 入口放在提交成功页。
+- 先关闭后添加网站的，添加后在 Actions 页面手动运行「Thank submitters」，填写 Issue 编号。
+- 本地预览回复内容，不会发布：`node scripts/thank-submitter.mjs <Issue 编号> --dry-run`。
+- 回复文案在 [scripts/thanks-lib.cjs](../scripts/thanks-lib.cjs)。给 AI agent 的提示要保持公开可见，并要求先征得用户同意：GitHub 禁止自动刷 Star。
 
 ## 管理后台
 
