@@ -4,7 +4,9 @@ import { X, ArrowUpRight, Star } from "lucide-react";
 import { apiBase, repoUrl } from "@/utils/config";
 import { track } from "@/utils/events";
 import { categoryOptions, parseSubmission } from "@/utils/submission";
+import { promotion } from "@/data/promotion";
 import { topCategories } from "@/data/taxonomy";
+import IntentLink from "./IntentLink";
 import { Field, Form } from "./form";
 import Select from "./Select";
 import type { SubmitRequest } from "./SubmitHost";
@@ -166,6 +168,15 @@ export default function Submit({ request }: { request: SubmitRequest }) {
                 查看审核进度
                 <ArrowUpRight size={14} />
               </a>
+            )}
+            {promotion && (
+              <p className="form-note">
+                收录不收费。想让更多人看到它，可以了解
+                <IntentLink href="/promote" onClick={() => dialog.current.close()}>
+                  推广合作
+                </IntentLink>
+                。
+              </p>
             )}
             <p className="form-note">
               仙人指路是开源的个人项目。如果觉得有用，欢迎点个 Star，让更多人看到这里收录的网站。

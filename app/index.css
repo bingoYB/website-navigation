@@ -881,7 +881,8 @@ html[data-motion="reduce"] * {
   color: #d1435b;
   font-size: 13px;
 }
-.form-error a {
+.form-error a,
+.form-note a {
   text-decoration: underline;
 }
 .form-note {

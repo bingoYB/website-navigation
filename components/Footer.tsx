@@ -2,6 +2,7 @@
 import IntentLink from "./IntentLink";
 import { ArrowUpRight, Send } from "lucide-react";
 import { authorUrl, friends, issuesUrl, since } from "@/data/links";
+import { promotion } from "@/data/promotion";
 import { repoUrl } from "@/utils/config";
 import AdSlot from "./AdSlot";
 import Brand from "./Brand";
@@ -106,6 +107,11 @@ export default function Footer({
           <li>
             <IntentLink href="/about#privacy">隐私说明</IntentLink>
           </li>
+          {promotion && (
+            <li>
+              <IntentLink href="/promote">推广合作</IntentLink>
+            </li>
+          )}
           <li>
             <Outside href={issuesUrl}>反馈问题</Outside>
           </li>

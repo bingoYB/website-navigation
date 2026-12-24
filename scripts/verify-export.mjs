@@ -271,6 +271,20 @@ function verifyPage(source, canonical, route) {
     });
     return;
   }
+  if (route === "promote") {
+    verifyCrumbs(doc, page, route);
+    verifyFaq(doc, page, route);
+    assert.equal(entity["@type"], "OfferCatalog");
+    const places = doc.querySelectorAll(".offers > li");
+    assert.equal(entity.itemListElement.length, places.length, route);
+    places.forEach((place, i) => {
+      const { name, price } = entity.itemListElement[i];
+      assert.equal(name, place.querySelector("h3").textContent, route);
+      assert.ok(price > 0, "Missing price of " + name);
+      assert.equal("¥" + price, place.querySelector(".price b").textContent);
+    });
+    return;
+  }
   if (route.startsWith("tools/")) {
     assert.equal(entity["@type"], "WebApplication");
     assert.equal(entity.url, doc.querySelector(".guide > a").href);
@@ -346,6 +360,8 @@ function verifyPage(source, canonical, route) {
   }
 }
 const titles = new Set();
+// Paid promotion (data/promotion.ts): the sitemap lists its page once it is open.
+const promotionOpen = urls.has(canonicalOrigin + "/promote");
 for (const route of [
   "index",
   "nav/study",
@@ -357,6 +373,7 @@ for (const route of [
   "articles",
   "start",
   "about",
+  "promote",
 ]) {
   assert.ok(
     fs.existsSync(path.join(root, route + ".html")),
@@ -373,9 +390,13 @@ for (const filename of htmlFiles) {
   if (["admin", "me"].includes(route)) {
     // Private pages (admin console, personal favorites): keep them out of search engines.
     assert.match(source, /<meta name="robots" content="noindex, nofollow"/);
-  } else if (/^(topics|articles|tools)\/_none$/.test(route)) {
-    // Placeholder for an empty collection (staticParams in data/content.ts):
-    // a 404 page. Guides drop out when their site leaves the catalog.
+  } else if (
+    /^(topics|articles|tools)\/_none$/.test(route) ||
+    (route === "promote" && !promotionOpen)
+  ) {
+    // Placeholder for an empty collection (staticParams in data/content.ts), or
+    // the closed promotion page: a 404 page. Guides drop out when their site
+    // leaves the catalog.
     assert.match(source, /<meta name="robots" content="noindex/);
   } else if (!["404", "_not-found"].includes(route)) {
     const canonical = canonicalOrigin + "/" + (route === "index" ? "" : route);
@@ -405,6 +426,10 @@ for (const filename of htmlFiles) {
     /\b(?:src|href)=["']([^"']+)["']/g,
   )) {
     verifyReference(reference, filename);
+    assert.ok(
+      promotionOpen || reference !== basePath + "/promote",
+      "Link to the closed promotion page on " + route,
+    );
   }
   for (const [, reference] of source.matchAll(
     /<meta property="og:image" content="([^"]+)"/g,

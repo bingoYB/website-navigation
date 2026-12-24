@@ -3,7 +3,7 @@
  * @jest-environment-options {"url": "https://nav.example.org/tools/doc2x?ref=v2ex-post"}
  */
 
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { placementIds } from "../../data/placements";
 import { chinaDay, countedHost, landingLabel, sourceLabel } from "../../utils/stats";
 
@@ -110,6 +110,7 @@ test("landing pages are the site's own routes", () => {
     "/me",
     "/about",
     "/start",
+    "/promote",
     "/topics",
     "/articles",
     "/nav/dev",
@@ -351,10 +352,12 @@ test("a failed batch is silent, not retried, and the visit stays due", async () 
 });
 
 test("the database accepts every label the site can send", () => {
-  const sql = readFileSync(
-    "supabase/migrations/20261224140000_daily_counts.sql",
-    "utf8",
-  );
+  // The newest migration that defines count_events() is the one in force.
+  const folder = "supabase/migrations/";
+  const sql = readdirSync(folder)
+    .sort()
+    .map((file) => readFileSync(folder + file, "utf8"))
+    .findLast((text) => text.includes("function public.count_events("));
   const allowed = (metric: string) =>
     [
       ...sql
@@ -380,6 +383,18 @@ test("the database accepts every label the site can send", () => {
     "/me",
     "/about",
     "/start",
+    "/promote",
   ])
     expect(allowed("page")).toContain(pageLabel(path));
+  const actions = readdirSync("components", { recursive: true })
+    .map(String)
+    .filter((file) => file.endsWith(".tsx"))
+    .flatMap((file) => [
+      ...readFileSync("components/" + file, "utf8").matchAll(
+        /track\("action", "([^"]+)"/g,
+      ),
+    ])
+    .map((match) => match[1]);
+  expect(actions).toContain("promote_mail");
+  for (const action of actions) expect(allowed("action")).toContain(action);
 });

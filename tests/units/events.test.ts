@@ -66,5 +66,6 @@ test("page views use one fixed label per page type", () => {
   expect(pageLabel("/me")).toBe("personal");
   expect(pageLabel("/about")).toBe("about");
   expect(pageLabel("/start")).toBe("start");
+  expect(pageLabel("/promote")).toBe("promote");
   expect(pageLabel("/media")).toBe("home");
 });
