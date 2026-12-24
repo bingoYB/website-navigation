@@ -25,12 +25,22 @@ const poemText =
   "子丑寅卯辰巳午未申酉戌亥时";
 const poems = [...unique(poemText)].filter((c) => !titles.includes(c)).join("");
 
+// Wrapped at 80 columns, so that a rebuild shows a readable diff.
 const range = (text) =>
   [...text]
     .map((c) => c.codePointAt(0))
     .sort((a, b) => a - b)
-    .map((c) => "U+" + c.toString(16))
-    .join(",");
+    .map((c) => " U+" + c.toString(16))
+    .reduce(
+      (lines, code) => {
+        if (lines.at(-1).length + code.length + 1 > 80) lines.push("   ");
+        lines.push(lines.pop() + code + ",");
+        return lines;
+      },
+      ["  unicode-range:"],
+    )
+    .join("\n")
+    .replace(/,$/, ";");
 const faces = [];
 async function build(name, folder, weight, text) {
   const ttf = fs.readFileSync(
@@ -44,7 +54,7 @@ async function build(name, folder, weight, text) {
   src: url("../public/fonts/${name}.woff2") format("woff2");
   font-weight: ${weight};
   font-display: swap;
-  unicode-range: ${range(text)};
+${range(text)}
 }`);
   console.log(name, [...text].length + " glyphs", woff2.length + " bytes");
 }

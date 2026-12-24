@@ -4,7 +4,7 @@
 
 ## 百度统计
 
-沿用百度统计。浏览器启用 DNT 或 GPC 时不加载统计脚本。新增的 navigation 事件仅使用固定标签，记录页面类型、搜索提交、提交时无本地结果和出站点击，不附带搜索文本、目标 URL 或用户标识。页面类型标签由 [utils/events.ts](../utils/events.ts) 的 `pageLabel()` 按路由给出：`home`、`category`、`detail`（指南页）、`topic`、`article`、`personal`（`/me`）、`about`、`start`。百度统计自身的访问数据由其脚本处理。搜索引擎、天色和侧栏等偏好保存在本地，原有 Bing 联想会将输入内容发送到 Bing，失败或超时不影响本地检索。
+沿用百度统计。浏览器启用 DNT 或 GPC 时不加载统计脚本。新增的 navigation 事件仅使用固定标签，记录页面类型、搜索提交、提交时无本地结果和出站点击，不附带搜索文本、目标 URL 或用户标识。页面类型标签由 [utils/events.ts](../utils/events.ts) 的 `pageLabel()` 按路由给出：`home`、`category`、`detail`（指南页）、`topic`、`article`、`personal`（`/me`）、`about`、`start`、`promote`。百度统计自身的访问数据由其脚本处理。搜索引擎、天色和侧栏等偏好保存在本地，原有 Bing 联想会将输入内容发送到 Bing，失败或超时不影响本地检索。
 
 ## 站内计数
 
@@ -20,7 +20,7 @@
 | `page`、`click` | 页面浏览和出站点击，标签是页面类型 |
 | `search`、`search_empty` | 提交搜索（`local` 或 `engine`）和无本地结果 |
 | `ad_view`、`ad_click` | 广告位 id |
-| `action` | `favorite_add`、`signup`、`submit_open`、`submit_done`、`install`、`start_open` |
+| `action` | `favorite_add`、`signup`、`submit_open`、`submit_done`、`install`、`start_open`、`promote_mail`（在 `/promote` 复制邮箱或打开邮件应用） |
 
 - 不发送、不保存：搜索文本、目标网址、来源网址，以及任何用户、设备或会话标识。
 - 「第一次」由浏览器判断：localStorage 的 `stats.v1` 只存最近一次访问和最近一次使用的日期，sessionStorage 的 `stats.session` 只标记本次会话已经记过来源。清除浏览器数据后会重新算作新访客。

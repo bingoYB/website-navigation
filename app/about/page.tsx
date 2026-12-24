@@ -8,6 +8,7 @@ import { Crumbs } from "@/components/content/shared";
 import { categories, sites } from "@/data";
 import { articles, topics } from "@/data/content";
 import { contactEmail, friends, issuesUrl, since } from "@/data/links";
+import { promotion } from "@/data/promotion";
 import { repoUrl } from "@/utils/config";
 import { metadataFor, publisher } from "@/utils/seo";
 
@@ -108,10 +109,17 @@ export default function About() {
           </p>
 
           <h2 id="ads">广告</h2>
-          <p>
-            收录不收费，目前也没有投放广告。页面预留了广告位置，以后如果启用，会在旁边标明「广告」「推广」或「赞助」。想谈合作，请写信到{" "}
-            <a href={"mailto:" + contactEmail}>{contactEmail}</a>。
-          </p>
+          {promotion ? (
+            <p>
+              收录不收费。页面上有付费推广的位置，旁边会标明「广告」或「推广」，不影响收录结果和网站排序。位置、价格和要求见
+              <IntentLink href="/promote">推广合作</IntentLink>。
+            </p>
+          ) : (
+            <p>
+              收录不收费，目前也没有投放广告。页面预留了广告位置，以后如果启用，会在旁边标明「广告」「推广」或「赞助」。想谈合作，请写信到{" "}
+              <a href={"mailto:" + contactEmail}>{contactEmail}</a>。
+            </p>
+          )}
 
           <h2 id="privacy">隐私说明</h2>
           <ul>

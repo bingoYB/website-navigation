@@ -1,6 +1,6 @@
 # 广告位
 
-本文说明预留的广告位置、素材配置、预览方法、标注规范、隐私规则和变现路径。
+本文说明预留的广告位置、素材配置、预览方法、标注规范、隐私规则、推广合作页和变现路径。
 
 为以后的广告和付费推广预留了位置与接入点。[data/ads.json](../data/ads.json) 默认是空数组，此时页面不渲染任何广告标记，也不加载广告样式和渲染代码，导出的 HTML 与未接入时一致；`npm run verify:export` 会检查导出页面中没有 `data-ad-slot`。
 
@@ -88,6 +88,19 @@ NEXT_PUBLIC_ADS_DEMO=1 npm run dev
 - 只记录两个固定事件：`ad_view`（位置一半进入视口，每次挂载记一次）和 `ad_click`，标签只有位置 id，不含素材、网址或用户信息。与其他统计一样，浏览器启用 DNT 或 GPC 时不发送。
 - 不向广告主或第三方发送用户标识：链接不追加任何用户参数，跳转和外部图片请求都不带 Referer。UTM 等参数由广告主固定写在 `url` 里。
 - `kind: "network"` 只预留了类型和加载入口（[utils/adNetworks.ts](../utils/adNetworks.ts)），目前没有接入任何广告联盟，也不加载第三方脚本；没有加载器的 network 素材会被跳过。接入联盟前需要补充隐私说明（Cookie、个性化广告和数据去向），按法规征得同意并遵守 DNT/GPC，并在网站根目录提供 `ads.txt`（放在 `public/ads.txt`）。
+
+## 推广合作页
+
+`/promote`（[app/promote/page.tsx](../app/promote/page.tsx)）写给想投放的人：在售的三个位置、价格、素材要求、不接的内容和联系邮箱。它由 [data/promotion.ts](../data/promotion.ts) 的 `promotion` 一个值控制：
+
+- 值为 `undefined` 时页面关闭：`/promote` 显示 404 页并带 `noindex`，站内没有指向它的链接，sitemap 也不列出。
+- 填入 `prices`（每个位置一期的价格，单位元）和 `audience`（访客数，并写明是哪段时间）后页面打开，同时出现页脚的「推广合作」、`/about#ads` 的说明、投稿成功后的一句提示和 sitemap 条目。访客数取 `daily_counts` 里 `visitor` / `month` 的合计。
+
+一期的天数、位置说明、可售数量、不接的内容和常见问题在 [data/offers.ts](../data/offers.ts)，字数上限直接读取 `data/placements.ts`。增加在售位置时，还要在 [components/PlaceSketch.tsx](../components/PlaceSketch.tsx) 画出示意图。
+
+谈妥之后，把素材写进 data/ads.json（见「[配置素材](#配置素材)」）：`label` 用「推广」，图片放在 `public/sponsors/`，`start` 和 `end` 填约定的日期。
+
+`npm run verify:export` 会检查两种状态：关闭时没有页面链接到它；打开时价格、问答与结构化数据一致。
 
 ## 变现路径
 

@@ -2,8 +2,8 @@ import { supabaseKey, supabaseUrl } from "./config";
 
 // First-party daily counters: fixed labels in, one total per day and label in
 // the database. Called by track() in utils/events.ts, which checks DNT and GPC.
-// The labels must match the whitelist in
-// supabase/migrations/20261224140000_daily_counts.sql.
+// The labels must match the whitelist in the newest migration that defines
+// count_events().
 
 type Count = { m: string; l: string; undo?: () => void };
 /** Days (YYYY-MM-DD) of the last visit and the last real use, nothing else. */
@@ -33,7 +33,7 @@ export function chinaDay(now = Date.now()) {
 /** Label of the first page of a session: one of the site's own routes. */
 export function landingLabel(pathname: string) {
   const path = pathname.replace(/(.)\/$/, "$1") || "/";
-  return /^\/((me|about|start|topics|articles)?|(nav|topics|articles|tools)\/[a-z0-9-]{1,64})$/.test(
+  return /^\/((me|about|start|promote|topics|articles)?|(nav|topics|articles|tools)\/[a-z0-9-]{1,64})$/.test(
     path,
   )
     ? path
