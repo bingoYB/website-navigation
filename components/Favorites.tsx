@@ -18,6 +18,7 @@ import {
   parseFavorites,
   type Favorite,
 } from "@/utils/favorites";
+import { track } from "@/utils/events";
 import { friendlyError } from "@/utils/supabase";
 import { useCatalogStore } from "@/state/catalog";
 import { useAuth } from "./Account";
@@ -45,6 +46,11 @@ const toItem = ({ url, name, desc, icon, category }: Favorite) => ({
   icon,
   category: category ?? null,
 });
+
+function trackSave(added: boolean) {
+  track("favorite_change");
+  if (added) track("action", "favorite_add");
+}
 
 type State = {
   items: Favorite[];
@@ -176,8 +182,12 @@ export function Favorites({
         : deriveCategories(requested, latest.current.items, (url) =>
             categoryOf(url, tree),
           );
+      // Undoing a removal adds nothing new.
+      const added =
+        !options?.restore && next.length > latest.current.items.length;
       if (!cloud) {
         saveLocal(next);
+        trackSave(added);
         return Promise.resolve(true);
       }
       if (syncing) {
@@ -212,6 +222,7 @@ export function Favorites({
           return false;
         }
         confirmed.current = (data as Row[]).map(toFavorite);
+        trackSave(added);
         return true;
       });
       queue.current = run.catch(() => false);

@@ -1191,6 +1191,35 @@ html[data-motion="reduce"] * {
   background: #d1435b1f;
   color: #d1435b;
 }
+.admin-span {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.admin-tops {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  align-items: start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.admin-tops td:first-child {
+  word-break: break-all;
+}
+.admin-tops :is(th, td):last-child {
+  width: 40%;
+}
+.admin-bar {
+  display: block;
+  min-width: 56px;
+  font-variant-numeric: tabular-nums;
+}
+.admin-bar i {
+  display: block;
+  height: 4px;
+  margin-top: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
 .icon-button {
   width: 32px;
   height: 32px;

@@ -1,4 +1,5 @@
 import type { PlacementId } from "../data/placements";
+import { count } from "./stats";
 
 declare global {
   interface Window {
@@ -22,7 +23,16 @@ export type PageLabel =
   | "topic"
   | "article"
   | "personal"
-  | "about";
+  | "about"
+  | "start";
+
+export type Action =
+  | "favorite_add"
+  | "signup"
+  | "submit_open"
+  | "submit_done"
+  | "install"
+  | "start_open";
 
 /** Fixed page_view label for a route (pathname without the base path). */
 export function pageLabel(pathname: string): PageLabel {
@@ -32,6 +42,7 @@ export function pageLabel(pathname: string): PageLabel {
   if (/^\/articles(\/|$)/.test(pathname)) return "article";
   if (/^\/me\/?$/.test(pathname)) return "personal";
   if (/^\/about\/?$/.test(pathname)) return "about";
+  if (/^\/start\/?$/.test(pathname)) return "start";
   return "home";
 }
 
@@ -41,8 +52,15 @@ export function track(
   event: "page_view" | "search" | "search_no_result" | "outbound_click",
   label?: PageLabel | "local" | "engine",
 ): void;
+// First-party counters only, not sent to Baidu. A favorite_change has no total
+// of its own: it marks the visitor as active.
+export function track(event: "action", label: Action): void;
+export function track(event: "favorite_change"): void;
 export function track(event: string, label = "local") {
-  const category = event.startsWith("ad_") ? "ad" : "navigation";
-  if (trackingAllowed())
+  if (!trackingAllowed()) return;
+  if (event !== "action" && event !== "favorite_change") {
+    const category = event.startsWith("ad_") ? "ad" : "navigation";
     window._hmt?.push(["_trackEvent", category, event, label]);
+  }
+  count(event, label);
 }
