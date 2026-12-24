@@ -21,6 +21,20 @@ test("leaves everything but the endpoint to the static files", async () => {
   expect(assets).toHaveBeenCalledTimes(2);
 });
 
+test("a missing file is not kept by browsers", async () => {
+  assets.mockResolvedValueOnce(
+    new Response("asset", {
+      status: 404,
+      headers: { "Cache-Control": "public, max-age=31536000, immutable", ETag: "x" },
+    }),
+  );
+  const response = await call("/_next/static/chunks/next-version.js");
+  expect(response.status).toBe(404);
+  expect(response.headers.get("Cache-Control")).toBe("no-store");
+  expect(response.headers.get("ETag")).toBe("x");
+  expect(await response.text()).toBe("asset");
+});
+
 test("reports the form as disabled until every secret is set", async () => {
   expect(await (await call("/api/submit")).json()).toEqual({ enabled: false, siteKey: null });
   expect(await (await call("/api/submit", {}, secrets)).json()).toEqual({

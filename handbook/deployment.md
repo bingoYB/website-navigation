@@ -10,7 +10,7 @@ GitHub Actions 在 PR 和 main 更新时运行检查、测试和完整构建（[
 
 ### Cloudflare Workers 设置
 
-运行时配置在 [wrangler.jsonc](../wrangler.jsonc)：静态目录 `docs`、404 页面、公开变量和日志。静态文件直接由 Cloudflare 返回；[worker/index.ts](../worker/index.ts) 只处理 `/api/submit`，以及没有匹配文件的地址。
+运行时配置在 [wrangler.jsonc](../wrangler.jsonc)：静态目录 `docs`、404 页面、公开变量和日志。静态文件直接由 Cloudflare 返回；[worker/index.ts](../worker/index.ts) 只处理 `/api/submit`，以及没有匹配文件的地址。在地址栏直接打开不存在的地址（包括 `/api/submit`）时，由 Cloudflare 直接返回 404 页面。
 
 控制台里的构建设置：
 
@@ -24,6 +24,8 @@ GitHub Actions 在 PR 和 main 更新时运行检查、测试和完整构建（[
 - 发布出错时，用 `npx wrangler rollback` 退回上一个版本
 
 响应头在 [public/_headers](../public/_headers)，只作用于静态文件。`/_next/static/` 下的文件名带内容哈希，浏览器长期缓存；图标缓存 7 天；站内跳转用的 `.txt` 数据加 `X-Robots-Tag: noindex`，避免和网页重复收录。`X-Content-Type-Options` 和 `Referrer-Policy` 也在这里设置，Workers 不会自动添加。
+
+发布切换的瞬间，新页面引用的脚本可能还取不到。`_headers` 的缓存规则对 404 同样生效，浏览器会把这个 404 保存一年，页面一直没有反应，所以 Worker 把 404 改成 `no-store`。页面头部的 [utils/retryScript.ts](../utils/retryScript.ts) 会重新获取没有加载成功的脚本和样式，成功后刷新页面，同一个标签页最多刷新三次；网络不稳定时也靠它恢复。
 
 ## 本地开发与验证
 
