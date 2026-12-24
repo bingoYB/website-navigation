@@ -91,7 +91,7 @@ where category_id = 'tools' and slug = 'network';
 - [data/icons.json](../data/icons.json) 列出有图标文件的域名，页面据此决定是否显示图片；[data/icon-sources.json](../data/icon-sources.json) 记录每个域名选用的来源、尺寸、日期，或未命中的原因，页面不读取。
 - [catalog-sync.yml](../.github/workflows/catalog-sync.yml) 每天同步快照后，为还没有图标的新网站抓取图标，和快照一起提交；未命中的网站 7 天后重试。图标步骤失败不影响快照提交。
 - 后台「图标」字段可选，填写后作为首选来源（太小或打不开时自动换下一个来源）；修改后次日同步时重新抓取。
-- 浏览器缓存图标文件一周（[public/_headers](../public/_headers)，Cloudflare Pages 读取），重新抓取的图标最晚一周后对老访客生效。
+- 浏览器缓存图标文件一周（[public/_headers](../public/_headers)，由 Cloudflare 读取），重新抓取的图标最晚一周后对老访客生效。
 
 单独重新抓取某个网站（域名小写、不带 `www.`，可重复 `--host`），或全部重新抓取：
 

@@ -23,7 +23,7 @@
   <img alt="仙人指路首页：左侧是分类导航，山水背景上是时钟、搜索框和常用网站，下面是按分类排列的全站目录" src=".github/readme/home-light.webp">
 </picture>
 
-仙人指路是一个中文网址导航站，按 7 个分类收录 500 多个实用网站，带站内搜索、个人收藏、管理后台和失效巡检。页面是静态导出的，数据和账号放在 Supabase，可以部署到自己的 Cloudflare Pages。
+仙人指路是一个中文网址导航站，按 7 个分类收录 500 多个实用网站，带站内搜索、个人收藏、管理后台和失效巡检。页面是静态导出的，数据和账号放在 Supabase，可以部署到自己的 Cloudflare Workers。
 
 ## 目录
 
@@ -79,7 +79,7 @@
 | --- | --- |
 | 前端 | Next.js 16（App Router，静态导出）、React 19、Zustand 5、TypeScript |
 | 数据与账号 | Supabase（Postgres、Auth、行级安全策略） |
-| 托管与接口 | Cloudflare Pages、Pages Functions、Turnstile |
+| 托管与接口 | Cloudflare Workers（静态资源 + 接口）、Turnstile |
 | 自动化 | GitHub Actions：目录同步、失效巡检、构建校验 |
 | 测试 | Jest、Testing Library |
 
@@ -109,6 +109,7 @@ npm run dev
 | `npm run build` | 拉取最新目录快照（有变化时更新 `data/catalog.json`），再静态导出到 `docs/` |
 | `npm start` | 在 3009 端口预览 `docs/` |
 | `npm run verify:export` | 离线检查导出产物 |
+| `npm run worker:dev` | 在本地 Workers 运行时里预览构建产物和推荐接口，先执行 `npm run build` |
 | `npm run lint` | ESLint 检查 |
 | `npm run typecheck` | TypeScript 类型检查 |
 | `npm test` | Jest 单元测试 |
@@ -141,26 +142,25 @@ npx supabase db push --remote --include-seed
 | 文件 | 修改内容 | 不改的后果 |
 | --- | --- | --- |
 | [utils/config.ts](utils/config.ts) | Supabase 地址、publishable key、`repoUrl` | 页面、目录同步和巡检仍连接原站的数据库 |
-| [functions/api/submit.ts](functions/api/submit.ts) | `allowedOrigins` 中的域名 | 推荐网站表单返回 403 |
+| [wrangler.jsonc](wrangler.jsonc) | `vars` 中接收推荐的仓库、Supabase 地址和 publishable key | 推荐会提交到原站仓库，查重查的是原站目录 |
 | [components/Analytics.tsx](components/Analytics.tsx) | 百度统计 ID；不需要统计就从 [app/layout.tsx](app/layout.tsx) 移除 `<Analytics />` | 访问数据计入原站的统计 |
-| [scripts/setup-secrets.mjs](scripts/setup-secrets.mjs) | `domains` 和 `publicVars` | 人机验证不认你的域名，查重查的是原站目录 |
+| [scripts/setup-secrets.mjs](scripts/setup-secrets.mjs) | `domains` 中的域名 | 人机验证不认你的域名 |
 | [data/links.ts](data/links.ts)、[components/Layout/index.tsx](components/Layout/index.tsx)、[.github/ISSUE_TEMPLATE/config.yml](.github/ISSUE_TEMPLATE/config.yml) | 友情链接、作者、仓库和站点链接 | 链接指向原站 |
 
 站名「仙人指路」出现在 `app/`、`components/`、`utils/seo.ts` 等处，Logo 和分享图在 [public/brand](public/brand)，请换成自己的。`/about` 页的隐私说明也要按你的实际情况修改。
 
-### 3. 部署到 Cloudflare Pages
+### 3. 部署到 Cloudflare Workers
 
-在 Cloudflare Pages 连接你的 fork：
+在 Cloudflare 控制台的 Workers & Pages 新建 Worker，选择导入 Git 仓库，连接你的 fork：
 
 | 设置 | 值 |
 | --- | --- |
 | 生产分支 | `main` |
 | 构建命令 | `npm run build && npm run verify:export` |
-| 构建输出目录 | `docs` |
-| 变量 `SITE_URL` | 你的站点地址，例如 `https://nav.example.com` |
-| 变量 `GITHUB_REPO` | 接收推荐的仓库，例如 `you/website-navigation` |
+| 部署命令 | `npx wrangler deploy` |
+| 构建变量 `SITE_URL` | 你的站点地址，例如 `https://nav.example.com` |
 
-`functions/` 会自动部署为 Pages Functions。
+静态目录、404 页面和 `/api/submit` 接口都写在 [wrangler.jsonc](wrangler.jsonc)，不需要在控制台设置。部署后先得到一个 `workers.dev` 地址；要用自己的域名，在 Worker 的 Settings → Domains & Routes 添加，域名的 DNS 必须托管在 Cloudflare。
 
 ### 4. 启用推荐网站（可选）
 
@@ -168,10 +168,7 @@ fork 默认关闭 Issues，先在仓库的 Settings 中打开，再运行：
 
 ~~~sh
 npx wrangler login
-CLOUDFLARE_ACCOUNT_ID=your-account-id \
-PAGES_PROJECT=your-pages-project \
-GITHUB_REPO=you/website-navigation \
-node scripts/setup-secrets.mjs
+CLOUDFLARE_ACCOUNT_ID=your-account-id node scripts/setup-secrets.mjs
 ~~~
 
 脚本会提示粘贴一个 GitHub fine-grained token，创建 Turnstile 组件，并把密钥写入 Cloudflare。跳过这一步时，站内表单停用，访客仍可通过 GitHub Issue 推荐。
@@ -194,7 +191,7 @@ fork 的定时工作流默认不运行，在仓库的 Actions 页启用「Sync c
 
 ### 部署到其他平台
 
-`docs/` 是纯静态文件，可以放到任何静态托管。没有 Pages Functions 时，站内推荐表单不可用，其余功能照常。部署在子路径下时，构建和校验都要设置 `NEXT_PUBLIC_BASE_PATH`，例如 `/website-navigation`。
+`docs/` 是纯静态文件，可以放到任何静态托管。没有 Worker 时，站内推荐表单不可用，其余功能照常。部署在子路径下时，构建和校验都要设置 `NEXT_PUBLIC_BASE_PATH`，例如 `/website-navigation`。
 
 ## 配置
 
@@ -210,7 +207,7 @@ fork 的定时工作流默认不运行，在仓库的 Actions 页启用「Sync c
 
 GitHub Actions 的工作流只读取 `utils/config.ts`，所以自部署时请直接改这个文件；环境变量适合在本地临时切换数据库。
 
-Pages Functions 变量，第 4 步的脚本会写入除 `GITHUB_REPO` 以外的全部：
+Worker 变量。前三个由第 4 步的脚本写入，后三个在 [wrangler.jsonc](wrangler.jsonc) 的 `vars` 里修改；在控制台修改的普通变量会被下次部署覆盖：
 
 | 变量 | 说明 |
 | --- | --- |
@@ -222,13 +219,13 @@ Pages Functions 变量，第 4 步的脚本会写入除 `GITHUB_REPO` 以外的�
 
 ## 工作原理
 
-导航数据以 Supabase 为准，管理员在后台增删改。访客打开页面时先看到构建时的快照，浏览器随后从公开只读接口 `nav_tree()` 拉取最新目录，所以后台的修改不用等重新构建。GitHub Actions 每天把数据库快照和新网站的图标提交到 `main`，Cloudflare Pages 随之重新发布。数据库连不上时，构建沿用仓库里的快照。
+导航数据以 Supabase 为准，管理员在后台增删改。访客打开页面时先看到构建时的快照，浏览器随后从公开只读接口 `nav_tree()` 拉取最新目录，所以后台的修改不用等重新构建。GitHub Actions 每天把数据库快照和新网站的图标提交到 `main`，Cloudflare 随之重新构建并发布。数据库连不上时，构建沿用仓库里的快照。
 
 ~~~mermaid
 flowchart LR
   admin["管理后台"] -->|增删改网站| db[("Supabase<br/>导航数据")]
   db -->|"每天同步<br/>catalog-sync.yml"| snap["data/catalog.json<br/>public/icons"]
-  snap -->|提交到 main| build["Cloudflare Pages 构建<br/>Next.js 静态导出"]
+  snap -->|提交到 main| build["Cloudflare 构建<br/>Next.js 静态导出"]
   build --> site["静态站点"]
   site --> browser["访客浏览器"]
   db -->|"nav_tree() 公开只读<br/>刷新最新目录"| browser
@@ -243,7 +240,6 @@ flowchart LR
 | `components/` | 页面组件：侧栏布局、搜索、收藏、推荐表单、管理后台、广告位和共用表单组件 |
 | `content/` | 专题和文章的 Markdown 源文件 |
 | `data/` | 目录快照、两级分类表、工具指南、广告配置、友情链接、图标清单 |
-| `functions/` | Cloudflare Pages Functions：推荐网站接口 `/api/submit` |
 | `handbook/` | 维护文档 |
 | `public/` | 静态资源，包括网站图标和标题字体 |
 | `scripts/` | 快照拉取、图标抓取、失效巡检、导出校验和初始化脚本 |
@@ -253,6 +249,7 @@ flowchart LR
 | `supabase/` | 数据库迁移、种子数据和本地栈配置 |
 | `tests/` | Jest 单元测试 |
 | `utils/` | 公共函数：配置、搜索、收藏、统计事件、SEO、广告校验等 |
+| `worker/` | Cloudflare Worker：推荐网站接口 `/api/submit` |
 
 `docs/` 是构建输出目录，不提交；项目文档在 `handbook/`。
 
@@ -260,9 +257,9 @@ flowchart LR
 
 | 文档 | 内容 |
 | --- | --- |
-| [发布与构建](handbook/deployment.md) | 发布分支，Cloudflare Pages 的设置，本地构建与校验 |
+| [发布与构建](handbook/deployment.md) | 发布分支，Cloudflare 的设置与切换步骤，本地构建与校验 |
 | [导航目录](handbook/catalog.md) | 导航数据与快照，两级分类的结构和约定，网站图标，失效巡检 |
-| [后端](handbook/backend.md) | Supabase 与 Pages Functions，收藏上限，推荐网站，管理后台，数据库变更 |
+| [后端](handbook/backend.md) | Supabase 与 Cloudflare Worker，收藏上限，推荐网站，管理后台，数据库变更 |
 | [路由、搜索引擎与内容](handbook/seo-and-content.md) | 路由与收录，答案引擎优化，专题与文章的字段、写作规范和校验 |
 | [广告位](handbook/ads.md) | 位置清单，素材配置，预览，标注规范，隐私 |
 | [统计与隐私](handbook/privacy.md) | 统计事件和个人数据的完整说明 |

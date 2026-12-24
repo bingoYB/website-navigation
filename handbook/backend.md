@@ -1,4 +1,4 @@
-# 后端：Supabase + Cloudflare Pages Functions
+# 后端：Supabase + Cloudflare Worker
 
 本文说明后端各部分的实现位置，以及收藏、推荐网站、管理后台和数据库变更的维护方法。导航数据、网站图标和失效巡检见「[导航目录](catalog.md)」。
 
@@ -7,7 +7,7 @@
 | 导航数据 | Supabase Postgres（categories → site_groups → sites），匿名只读 | [supabase/migrations](../supabase/migrations) |
 | 登录 | Supabase Auth 邮箱 + 密码（已关闭邮件验证，注册即登录） | [components/Account.tsx](../components/Account.tsx) |
 | 私人收藏 | favorites 表 + RLS，仅本人可读写；数据库触发器限制条数，默认 30；`/me` 页面管理（不公开、不收录） | [components/Favorites.tsx](../components/Favorites.tsx)、[components/PersonalSpace.tsx](../components/PersonalSpace.tsx) |
-| 推荐网站 | Pages Function 校验 Turnstile 后创建 GitHub Issue（标签 site-submission），GitHub 发邮件通知 | [functions/api/submit.ts](../functions/api/submit.ts) |
+| 推荐网站 | Worker 校验 Turnstile 后创建 GitHub Issue（标签 site-submission），GitHub 发邮件通知 | [worker/submit.ts](../worker/submit.ts) |
 | 收录感谢 | 推荐 Issue 以「已完成」关闭后，GitHub Actions 回复收录位置和 Star 邀请 | [scripts/thank-submitter.mjs](../scripts/thank-submitter.mjs) |
 | 失效巡检 | GitHub Actions 每天检查所有网址，每次「无法访问」失败次数加 1，「需复核」不计数也不清零，只有「正常」清零；累计 3 次自动标记失效，恢复后自动取消 | [scripts/check-sites.mjs](../scripts/check-sites.mjs) |
 | 网站图标 | GitHub Actions 每天为新网站抓取图标，重新编码为 WebP 后随站点发布，页面不加载外部图片 | [scripts/fetch-icons.mjs](../scripts/fetch-icons.mjs) |
@@ -40,15 +40,15 @@ where id = (select id from auth.users where email = 'user@example.com');
 
 ## 推荐网站
 
-站内「推荐网站」提交后，Pages Function 会：校验 Turnstile → 检查是否已收录或已有人推荐 → 按 IP 每小时限 5 次 → 以「网站自荐｜名称」创建 Issue。也可以直接用 [Issue 表单](../.github/ISSUE_TEMPLATE/site-submission.yml)。两种方式的 Issue 正文结构相同。
+站内「推荐网站」提交后，Worker 会：校验 Turnstile → 检查是否已收录或已有人推荐 → 按 IP 每小时限 5 次 → 以「网站自荐｜名称」创建 Issue。也可以直接用 [Issue 表单](../.github/ISSUE_TEMPLATE/site-submission.yml)。两种方式的 Issue 正文结构相同。
 
-首次启用需要写入密钥（GitHub token 与 Turnstile），在本机运行：
+首次启用需要写入密钥（GitHub token 与 Turnstile）。Worker 部署过一次之后，在本机运行：
 
 ~~~sh
 node scripts/setup-secrets.mjs
 ~~~
 
-脚本会提示你粘贴一个 fine-grained token（仓库只选本仓库，权限 Issues: Read and write），自动创建 Turnstile 组件，并把变量写入 Cloudflare Pages 的生产和预览环境，不在屏幕或磁盘上留下密钥。
+脚本会提示你粘贴一个 fine-grained token（仓库只选本仓库，权限 Issues: Read and write），创建或复用 Turnstile 组件，并把 `GITHUB_TOKEN`、`TURNSTILE_SECRET_KEY`、`TURNSTILE_SITE_KEY` 写入 Worker，不在屏幕或磁盘上留下密钥。仓库和 Supabase 地址是公开变量，写在 [wrangler.jsonc](../wrangler.jsonc)。分支预览不带密钥，预览站上的推荐表单是停用状态。
 
 ### 收录感谢
 
@@ -97,4 +97,4 @@ NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54321 \
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<本地 publishable key> npm run dev
 ~~~
 
-Pages Function 需用 `npx wrangler pages dev docs` 在构建产物上运行，本地变量写在被忽略的 `.dev.vars`。Turnstile 可用官方测试密钥。
+推荐接口用 `npm run worker:dev` 在构建产物上运行（先 `npm run build`），本地密钥写在被忽略的 `.dev.vars`。Turnstile 可用官方测试密钥。
