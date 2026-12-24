@@ -85,8 +85,7 @@
     "kind": "service",
     "format": "png",
     "size": 32,
-    "date": "2026-12-20",
-    "catalogIcon": "https://36kr.com/favicon.ico"
+    "date": "2026-12-24"
   },
   "3d.hunyuan.tencent.com": {
     "source": "https://cdn-3d-prod.hunyuan.tencent.com/public/static/favicon/apple-touch-icon.png",
@@ -557,6 +556,13 @@
     "format": "ico",
     "size": 48,
     "date": "2026-12-20"
+  },
+  "bopbop.toys": {
+    "source": "https://www.bopbop.toys/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-24"
   },
   "brew.sh": {
     "source": "https://brew.sh/assets/img/apple-touch-icon.png",
@@ -1290,6 +1296,13 @@
     "date": "2026-12-20",
     "catalogIcon": "http://es6.ruanyifeng.com/favicon.ico"
   },
+  "esim.feivora.com": {
+    "source": "https://esim.feivora.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-24"
+  },
   "etcher.io": {
     "source": "https://etcher.io/apple-touch-icon.png",
     "kind": "touch-icon",
@@ -1583,8 +1596,7 @@
     "kind": "link-icon",
     "format": "svg",
     "size": 256,
-    "date": "2026-12-20",
-    "catalogIcon": "https://github.githubassets.com/favicon.ico"
+    "date": "2026-12-24"
   },
   "github1s.com": {
     "source": "https://github1s.com/favicon-light.svg",
@@ -2027,6 +2039,13 @@
     "format": "png",
     "size": 180,
     "date": "2026-12-20"
+  },
+  "instaseer.com": {
+    "source": "https://www.instaseer.com/favicon.svg?v=glimpse-lilac",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-24"
   },
   "iosicongallery.com": {
     "source": "https://www.iosicongallery.com/favicon.ico",
@@ -4738,8 +4757,7 @@
     "kind": "touch-icon",
     "format": "png",
     "size": 152,
-    "date": "2026-12-20",
-    "catalogIcon": "https://uploads.moulem.com/id0siteimg/z204.png"
+    "date": "2026-12-24"
   },
   "zty.pe": {
     "source": "https://zty.pe/media/favicon.png",
