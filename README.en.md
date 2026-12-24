@@ -73,6 +73,7 @@ The interface, the directory content and the maintainer docs in `handbook/` are 
 **Appearance**
 
 - **Changing sky**: the landscape shifts between dawn, day, dusk and night with local time, or stays on the one you pick. Night doubles as the dark theme. The home page also shows the moon phase, solar-term poems and seasonal effects, and motion can be reduced.
+- **Start page**: [/start](https://nav.imbingo.top/start) (in Chinese) shows how to make the site your browser's start page. It can also be installed as an app.
 - **Mobile**: navigation collapses into a slide-out menu on narrow screens.
 
 ## Tech stack
