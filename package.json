@@ -10,7 +10,6 @@
     "worker:dev": "wrangler dev",
     "lint": "eslint .",
     "test": "jest",
-    "export": "npm run verify:export",
     "verify:export": "node scripts/verify-export.mjs",
     "typecheck": "tsc --noEmit",
     "check:links": "node scripts/check-links.mjs",

@@ -1,5 +1,5 @@
 # Response headers for static files on Cloudflare. They do not apply to /api/*.
-# Pages adds these two by itself, Workers does not.
+# Workers does not add these two by itself.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
