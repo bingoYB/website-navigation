@@ -1,0 +1,38 @@
+name: Thank submitters
+
+# When a recommended site is accepted (issue closed as completed), reply with
+# where it is listed and an invitation to star the project. Run by hand with an
+# issue number when the site was added only after its issue was closed.
+on:
+  issues:
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Issue number
+        required: true
+        type: number
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: submission-thanks-${{ github.event.issue.number || inputs.issue }}
+  cancel-in-progress: false
+
+jobs:
+  thank:
+    if: github.event_name == 'workflow_dispatch' || github.event.issue.state_reason == 'completed'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Reply to the submitter
+        run: node scripts/thank-submitter.mjs "$ISSUE"
+        env:
+          ISSUE: ${{ github.event.issue.number || inputs.issue }}
+          GITHUB_TOKEN: ${{ github.token }}

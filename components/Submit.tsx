@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { X, ArrowUpRight } from "lucide-react";
+import { X, ArrowUpRight, Star } from "lucide-react";
 import { apiBase, repoUrl } from "@/utils/config";
 import { categoryOptions, parseSubmission } from "@/utils/submission";
 import { topCategories } from "@/data/taxonomy";
@@ -162,6 +162,13 @@ export default function Submit({ request }: { request: SubmitRequest }) {
                 <ArrowUpRight size={14} />
               </a>
             )}
+            <p className="form-note">
+              仙人指路是开源的个人项目。如果觉得有用，欢迎点个 Star，让更多人看到这里收录的网站。
+            </p>
+            <a className="outline submit-star" href={repoUrl} target="_blank" rel="noreferrer">
+              <Star size={16} aria-hidden="true" />
+              去 GitHub 点个 Star
+            </a>
             <button className="primary" onClick={() => dialog.current.close()}>
               完成
             </button>

@@ -23,6 +23,13 @@
   flex: none;
   border-radius: 13px;
 }
+/* Beside the full-width primary button once a recommendation is sent. */
+.form > .submit-star {
+  height: 46px;
+  flex: none;
+  justify-content: center;
+  border-radius: 13px;
+}
 .field {
   display: flex;
   flex-direction: column;
