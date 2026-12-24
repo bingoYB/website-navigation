@@ -7,7 +7,7 @@ import Toc from "@/components/content/Toc";
 import { Crumbs } from "@/components/content/shared";
 import { categories, sites } from "@/data";
 import { articles, topics } from "@/data/content";
-import { friends, issuesUrl, since } from "@/data/links";
+import { contactEmail, friends, issuesUrl, since } from "@/data/links";
 import { repoUrl } from "@/utils/config";
 import { metadataFor, publisher } from "@/utils/seo";
 
@@ -109,7 +109,8 @@ export default function About() {
 
           <h2 id="ads">广告</h2>
           <p>
-            目前没有投放广告。页面预留了广告位置，以后如果启用，会在旁边标明「广告」「推广」或「赞助」。
+            收录不收费，目前也没有投放广告。页面预留了广告位置，以后如果启用，会在旁边标明「广告」「推广」或「赞助」。想谈合作，请写信到{" "}
+            <a href={"mailto:" + contactEmail}>{contactEmail}</a>。
           </p>
 
           <h2 id="privacy">隐私说明</h2>

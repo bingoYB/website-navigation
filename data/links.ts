@@ -38,6 +38,8 @@ export const friends: FriendLink[] = [
 ];
 
 export const issuesUrl = repoUrl + "/issues/new";
+/** For business enquiries, shown on /about. */
+export const contactEmail = "binhdu@foxmail.com";
 export const authorUrl = "https://github.com/bingoYB";
 /** Year of the first commit. */
 export const since = 2019;

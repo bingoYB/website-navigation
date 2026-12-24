@@ -88,6 +88,9 @@ export default function Footer({
             <IntentLink href="/me">我的收藏</IntentLink>
           </li>
           <li>
+            <IntentLink href="/start">设为起始页</IntentLink>
+          </li>
+          <li>
             <button type="button" onClick={openPalette}>
               快速查找
             </button>

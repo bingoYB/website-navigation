@@ -1,6 +1,7 @@
 "use client";
 import { Command } from "cmdk";
 import {
+  AppWindow,
   Clock3,
   FileText,
   Folder,
@@ -136,6 +137,7 @@ export default function Palette({
     { title: "专题", href: "/topics", Icon: Layers, cat: undefined },
     { title: "文章", href: "/articles", Icon: FileText, cat: undefined },
     { title: "我的收藏", href: "/me", Icon: Star, cat: undefined },
+    { title: "设为起始页", href: "/start", Icon: AppWindow, cat: undefined },
     { title: "关于本站", href: "/about", Icon: Info, cat: undefined },
   ].filter(({ title }) => matches(title));
   const actions = [

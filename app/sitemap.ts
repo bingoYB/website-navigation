@@ -6,7 +6,7 @@ import { origin } from "@/utils/seo";
 
 export const dynamic = "force-static";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["/", ...categories.map((tab) => "/nav/" + tab.id), "/about"]
+  return ["/", ...categories.map((tab) => "/nav/" + tab.id), "/start", "/about"]
     .map((path) => ({ url: origin + path }))
     .concat(
       [

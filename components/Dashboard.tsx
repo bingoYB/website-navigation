@@ -25,6 +25,7 @@ import FavoriteDialog, {
   type FavoriteTarget,
 } from "./FavoriteDialog";
 import { displayName, summary } from "@/utils/display";
+import { track } from "@/utils/events";
 import SiteIcon from "./SiteIcon";
 import type { Site } from "@/data/schema";
 import { createSearch } from "@/utils/search";
@@ -284,6 +285,14 @@ export default function Dashboard({
       <div className="dock-foot">
         <SyncNote />
         <div className="fav-actions">
+          <Link
+            className="edit start-link"
+            href="/start"
+            prefetch={false}
+            onClick={() => track("action", "start_open")}
+          >
+            设为起始页
+          </Link>
           {items.length > shortcuts && (
             <Link className="edit" href="/me" prefetch={false}>
               全部 {items.length} 个
