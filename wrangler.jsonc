@@ -8,9 +8,9 @@
   "assets": {
     "directory": "docs",
     "binding": "ASSETS",
-    "not_found_handling": "404-page",
-    // Without this, opening an /api address in the browser returns the 404 page.
-    "run_worker_first": ["/api/*"]
+    // No run_worker_first here: with a list of paths, missing files are answered
+    // without the Worker, which has to keep them out of the browser's cache.
+    "not_found_handling": "404-page"
   },
   // Public values only. Secrets are stored by scripts/setup-secrets.mjs.
   // The production domain is attached in the dashboard, so forks deploy as is.

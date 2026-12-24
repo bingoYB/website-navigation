@@ -6,6 +6,7 @@ import { assetPath } from "@/utils/assetPath";
 import painting from "@/public/img/shanshui.webp";
 import smallPainting from "@/public/img/shanshui-small.webp";
 import { bootScript } from "@/utils/sky";
+import { retryScript } from "@/utils/retryScript";
 import "./index.css";
 import "@/styles/shell.css";
 import "@/styles/scene.css";
@@ -47,6 +48,7 @@ export default function RootLayout({
             __html: bootScript,
           }}
         />
+        <script dangerouslySetInnerHTML={{ __html: retryScript }} />
       </head>
       <body>
         <Layout menu={menu} favorites={often.flatMap((group) => group.item)}>
