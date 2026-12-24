@@ -635,6 +635,12 @@ main {
 .dock-foot :is(.sync-note, .edit) {
   font-size: 12.5px;
 }
+/* Installed as an app: there is no start page left to set. */
+@media (display-mode: standalone), (display-mode: minimal-ui) {
+  .start-link {
+    display: none;
+  }
+}
 
 .hero-tile {
   --corner: 22px;
@@ -1016,5 +1022,8 @@ main {
   }
   .dock-foot .sync-note {
     font-size: 12px;
+  }
+  .start-link {
+    display: none;
   }
 }

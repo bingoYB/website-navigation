@@ -10,6 +10,9 @@ export default {
   },
   transformIgnorePatterns: ['/node_modules/(?!marked/)'],
   testMatch: ['**/*.(test|spec).(ts|tsx|js|jsx)'],
+  // Worktrees of parallel sessions: checkouts with tests of their own.
+  testPathIgnorePatterns: ['/node_modules/', '<rootDir>/.claude/'],
+  modulePathIgnorePatterns: ['<rootDir>/.claude/'],
 //   globals: {
 //     'ts-jest': {
 //       babelConfig: true,

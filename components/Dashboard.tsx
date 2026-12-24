@@ -284,6 +284,9 @@ export default function Dashboard({
       <div className="dock-foot">
         <SyncNote />
         <div className="fav-actions">
+          <Link className="edit start-link" href="/start" prefetch={false}>
+            设为起始页
+          </Link>
           {items.length > shortcuts && (
             <Link className="edit" href="/me" prefetch={false}>
               全部 {items.length} 个

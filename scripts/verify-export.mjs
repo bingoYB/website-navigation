@@ -251,6 +251,26 @@ function verifyPage(source, canonical, route) {
     return;
   }
   const entity = page.mainEntity;
+  if (route === "start") {
+    verifyCrumbs(doc, page, route);
+    assert.equal(entity["@type"], "HowTo");
+    const sections = doc.querySelectorAll(".content-body section");
+    assert.equal(entity.step.length, sections.length, route);
+    sections.forEach((section, i) => {
+      const guide = entity.step[i];
+      const heading = section.querySelector("h2");
+      assert.equal(guide.name, heading.textContent, route);
+      assert.equal(guide.url, canonical + "#" + heading.id, route);
+      assert.deepEqual(
+        guide.itemListElement.map(({ text }) => text),
+        Array.from(section.querySelectorAll(".steps li"), textOf),
+        route,
+      );
+      const source = section.querySelector(".start-source a");
+      assert.equal(source.getAttribute("href"), page.citation[i], route);
+    });
+    return;
+  }
   if (route.startsWith("tools/")) {
     assert.equal(entity["@type"], "WebApplication");
     assert.equal(entity.url, doc.querySelector(".guide > a").href);
@@ -335,6 +355,7 @@ for (const route of [
   ...listed.map((category) => "nav/" + category.id),
   "topics",
   "articles",
+  "start",
   "about",
 ]) {
   assert.ok(
@@ -404,6 +425,9 @@ for (const filename of stylesheets) {
     verifyReference(reference.trim(), filename);
   }
 }
+const manifestFile = path.join(root, "manifest.webmanifest");
+const manifest = JSON.parse(fs.readFileSync(manifestFile, "utf8"));
+for (const { src } of manifest.icons) verifyReference(src, manifestFile);
 // Ad slots leave no trace until data/ads.json has creatives, and the demo
 // creatives (NEXT_PUBLIC_ADS_DEMO=1) never ship in a normal build.
 const ads = JSON.parse(

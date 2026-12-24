@@ -12,10 +12,11 @@
 | `/topics`、`/topics/[slug]` | 专题（见「[专题与文章](#专题与文章)」） | 是 |
 | `/articles`、`/articles/[slug]` | 文章 | 是 |
 | `/about` | 关于本站：收录方式、巡检、广告、隐私说明、友情链接、反馈。页脚链接到它的 `#listing` 和 `#privacy` 两节，改动这两个锚点时同步修改 [components/Footer.tsx](../components/Footer.tsx) | 是 |
+| `/start` | 设置起始页：各浏览器和手机的设置步骤，在 [data/start.ts](../data/start.ts) 维护，菜单名称以每节链接的官方说明为准。入口在首页常用网站下方、页脚和快速查找 | 是 |
 | `/me` | 我的收藏（见「[我的收藏](backend.md#我的收藏)」） | 否，`noindex` |
 | `/admin` | 管理后台 | 否，`noindex` |
 
-分类页内的分组锚点是 `/nav/<分类>#<分组标识>`，旧的 `#<分类>-<序号>` 锚点会在浏览器里跳到对应分组的新位置（见「[两级分类](catalog.md#两级分类)」）。侧栏按路由高亮（[utils/railCurrent.ts](../utils/railCurrent.ts)）：指南页高亮「工具」，`/about` 和 `/admin` 不高亮任何项。
+分类页内的分组锚点是 `/nav/<分类>#<分组标识>`，旧的 `#<分类>-<序号>` 锚点会在浏览器里跳到对应分组的新位置（见「[两级分类](catalog.md#两级分类)」）。侧栏按路由高亮（[utils/railCurrent.ts](../utils/railCurrent.ts)）：指南页高亮「工具」，`/start`、`/about` 和 `/admin` 不高亮任何项。
 
 卡片仍直达官网，带「指南」的条目还可以打开 `/tools/[slug]`。在 [data/guides.ts](../data/guides.ts) 维护稳定的 slug、匹配域名、主题和使用建议。已发布的 slug 请保持不变。指南按域名在全部分类（含隐藏的 often）里找网站；网站被删除或标记失效时，构建跳过这条指南并输出 `[guides]` 警告，不会失败。全部指南都失效时，`/tools/` 下只导出一个 404 占位页 `_none`（与专题、文章的空集合做法相同），`verify:export` 照常通过。
 
@@ -28,6 +29,13 @@ canonical、Open Graph、sitemap 和 robots 默认使用 `https://nav.imbingo.to
 - 分类页的标题是「分类名 + 导航：关键词」，关键词在 [data/taxonomy.ts](../data/taxonomy.ts) 的 `categoryKeywords` 维护。分组有较大变化时同步修改，只写分类里确实有的内容。
 - 专题和文章各有一张 1200×630 的分享图，由 [scripts/make-share.mjs](../scripts/make-share.mjs) 生成到 `public/brand/share/`，图上的标题记录在 [data/share.json](../data/share.json)。新增内容或改标题后重新运行脚本（用法见文件开头，需要字体包）；没有运行时，页面自动改用品牌图，不会显示旧标题。
 - 其他页面使用 `public/brand/share.png`。
+
+### 安装到桌面
+
+[app/manifest.ts](../app/manifest.ts) 让 Chrome 和 Edge 可以把网站安装成应用，没有 Service Worker，不提供离线访问。
+
+- `display` 用 `minimal-ui`：应用窗口保留返回和刷新按钮。iOS 不支持这个值，26 之前的版本会用 Safari 打开图标，收藏不会分成两份；从 iOS 26 起由访客在添加时选择。
+- 图标在 `public/brand/`：`icon-192.png` 和 `icon-512.png` 是圆形标志；`apple-touch-icon.png` 和 `icon-maskable-512.png` 铺满整个方形，由系统裁成圆角或圆形，留透明角在 iPhone 上会变成黑色。换标志时四张一起换。
 
 ### 首屏加载
 

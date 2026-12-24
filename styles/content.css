@@ -891,3 +891,42 @@
     left: 18px;
   }
 }
+
+/* Start page guide: the address to paste, and where each step comes from. */
+.start-address {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  padding: 18px 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+.start-address code {
+  font-size: 16px;
+  user-select: all;
+}
+.start-address .primary {
+  font-size: 15px;
+}
+.start-address [role="status"] {
+  flex: 1 1 100px;
+  font-size: 14.5px;
+}
+.content-body .start-address p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+.content-body .start-source {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.start-source svg {
+  display: inline;
+  vertical-align: -2px;
+}
