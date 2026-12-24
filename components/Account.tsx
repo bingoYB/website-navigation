@@ -12,6 +12,7 @@ import type { SupabaseClient, User } from "@supabase/supabase-js";
 import Link from "next/link";
 import { Shield, X } from "lucide-react";
 import { Field, Form, PasswordInput } from "./form";
+import { track } from "@/utils/events";
 import { friendlyError, getSupabase, mayHaveSession } from "@/utils/supabase";
 import { assetPath } from "@/utils/assetPath";
 
@@ -200,6 +201,7 @@ function AccountPanel({
           options: { emailRedirectTo: location.origin + assetPath("/") },
         });
         if (error) throw error;
+        track("action", "signup");
         if (data.session) close();
         else setMessage("注册成功，请查收验证邮件后登录。");
       } else if (mode === "forgot") {

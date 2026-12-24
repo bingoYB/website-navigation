@@ -5,9 +5,11 @@ import { ExternalLink, FolderPen, FolderPlus, Pencil, Plus, RefreshCw, X } from 
 import { useAuth } from "./Account";
 import { useConfirm } from "./Confirm";
 import { Checkbox, Field, Form, NumberInput, SearchField, Switch } from "./form";
+import AdminStats from "./AdminStats";
 import Segmented from "./Segmented";
 import Select from "./Select";
 import { friendlyError } from "@/utils/supabase";
+import { stopCounting } from "@/utils/stats";
 import { refreshCatalog } from "@/state/catalog";
 
 type Health = "ok" | "warn" | "down";
@@ -98,19 +100,24 @@ function host(url: string) {
   }
 }
 
+type Tab = "sites" | "users" | "stats";
+
 export default function Admin() {
   const { ready, user, client, openAccount } = useAuth();
   const [access, setAccess] = useState<{ uid: string; admin: boolean }>();
-  const [tab, setTab] = useState<"sites" | "users">(() =>
-    param("tab") === "users" ? "users" : "sites",
-  );
+  const [tab, setTab] = useState<Tab>(() => {
+    const asked = param("tab");
+    return asked === "users" || asked === "stats" ? asked : "sites";
+  });
   const uid = user?.id;
 
   useEffect(() => {
     if (!client || !uid) return;
     let stale = false;
     client.rpc("is_admin").then(({ data }) => {
-      if (!stale) setAccess({ uid, admin: data === true });
+      if (stale) return;
+      setAccess({ uid, admin: data === true });
+      if (data === true) stopCounting();
     });
     return () => {
       stale = true;
@@ -132,7 +139,7 @@ export default function Admin() {
 
   return (
     <>
-      <Segmented<"sites" | "users">
+      <Segmented<Tab>
         className="admin-tabs"
         label="管理内容"
         value={tab}
@@ -140,13 +147,12 @@ export default function Admin() {
         options={[
           { value: "sites", label: "网站管理" },
           { value: "users", label: "用户管理" },
+          { value: "stats", label: "数据" },
         ]}
       />
-      {tab === "sites" ? (
-        <SitesPanel client={client} />
-      ) : (
-        <UsersPanel client={client} me={user.id} />
-      )}
+      {tab === "sites" && <SitesPanel client={client} />}
+      {tab === "users" && <UsersPanel client={client} me={user.id} />}
+      {tab === "stats" && <AdminStats client={client} />}
     </>
   );
 }

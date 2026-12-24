@@ -9,6 +9,7 @@
 | 私人收藏 | favorites 表 + RLS，仅本人可读写；数据库触发器限制条数，默认 30；`/me` 页面管理（不公开、不收录） | [components/Favorites.tsx](../components/Favorites.tsx)、[components/PersonalSpace.tsx](../components/PersonalSpace.tsx) |
 | 推荐网站 | Worker 校验 Turnstile 后创建 GitHub Issue（标签 site-submission），GitHub 发邮件通知 | [worker/submit.ts](../worker/submit.ts) |
 | 收录感谢 | 推荐 Issue 以「已完成」关闭后，GitHub Actions 回复收录位置和 Star 邀请 | [scripts/thank-submitter.mjs](../scripts/thank-submitter.mjs) |
+| 站内计数 | `daily_counts` 表按天保存匿名总数，浏览器只能通过 `count_events()` 写入，仅管理员可读；口径见「[站内计数](privacy.md#站内计数)」 | [utils/stats.ts](../utils/stats.ts)、[components/AdminStats.tsx](../components/AdminStats.tsx) |
 | 失效巡检 | GitHub Actions 每天检查所有网址，每次「无法访问」失败次数加 1，「需复核」不计数也不清零，只有「正常」清零；累计 3 次自动标记失效，恢复后自动取消 | [scripts/check-sites.mjs](../scripts/check-sites.mjs) |
 | 网站图标 | GitHub Actions 每天为新网站抓取图标，重新编码为 WebP 后随站点发布，页面不加载外部图片 | [scripts/fetch-icons.mjs](../scripts/fetch-icons.mjs) |
 | 管理后台 | `/admin`（不公开、不收录）：网站搜索、多维筛选、批量删除；用户套餐、上限、封禁、删除 | [components/Admin.tsx](../components/Admin.tsx) |
