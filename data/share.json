@@ -1,6 +1,14 @@
 {
+  "topics/ai-tools": "AI 工具怎么选：问答、搜索、配图、编程与本地模型",
+  "topics/english-learning": "英语学习网站推荐：查词、发音、搭配与听力",
+  "topics/free-design-assets": "可免费商用的素材网站：图片、图标、插画与中文字体",
   "topics/frontend-docs": "前端开发文档与速查网站推荐",
+  "topics/image-tools": "在线图片处理工具推荐：压缩、抠图、放大与 GIF 制作",
   "topics/pdf-tools": "免费在线 PDF 与文档转换工具合集",
   "articles/doc2x": "Doc2X 是什么？把带公式和表格的 PDF 转成 Markdown、Word",
-  "articles/photopea": "Photopea 是什么？在浏览器里编辑 PSD 的免费在线修图工具"
+  "articles/excalidraw": "Excalidraw 是什么？免注册的手绘风格在线白板",
+  "articles/localsend": "LocalSend 是什么？手机和电脑局域网互传文件的开源工具",
+  "articles/notebooklm": "NotebookLM 是什么？资料问答笔记，现名 Gemini Notebook",
+  "articles/photopea": "Photopea 是什么？在浏览器里编辑 PSD 的免费在线修图工具",
+  "articles/squoosh": "Squoosh 是什么？在浏览器本地压缩图片的开源工具"
 }

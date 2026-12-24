@@ -283,6 +283,16 @@
             "url": "https://www.ypppt.com/",
             "desc": "免费下载 PPT 模板、背景、图表和素材。",
             "name": "优品PPT"
+          },
+          {
+            "url": "https://www.officeplus.cn/",
+            "desc": "按工作汇报、教育培训等场景查找中文 PPT 模板。",
+            "name": "微软OfficePLUS"
+          },
+          {
+            "url": "https://slidesgo.com/",
+            "desc": "按主题和风格筛选适用于 Google Slides 和 PowerPoint 的演示模板。",
+            "name": "Slidesgo"
           }
         ],
         "slug": "office",
@@ -419,6 +429,16 @@
             "url": "https://www.iloveimg.com/zh-cn",
             "desc": "在线压缩、裁剪、调整尺寸和转换图片格式，支持批量处理。",
             "name": "iLoveIMG"
+          },
+          {
+            "url": "https://imagestool.com/zh_CN/",
+            "desc": "批量裁剪、压缩图片或转换格式，文件在浏览器本地处理。",
+            "name": "ImagesTool"
+          },
+          {
+            "url": "https://bgsub.cn/",
+            "desc": "自动抠除或替换图片背景，原图无需上传。",
+            "name": "BgSub"
           }
         ],
         "slug": "image",
@@ -802,6 +822,36 @@
             "url": "https://pc.qq.com/",
             "desc": "腾讯的电脑软件下载站，按分类查找常用软件。",
             "name": "腾讯软件中心"
+          },
+          {
+            "url": "https://www.ghxi.com/",
+            "desc": "分享 Windows 和安卓软件，涵盖系统工具、办公应用和第三方修改版。",
+            "name": "果核剥壳"
+          },
+          {
+            "url": "https://www.fy6b.com/",
+            "desc": "按平台和用途整理手机与电脑软件，包含绿色版、汉化版和破解补丁。",
+            "name": "枫音应用"
+          },
+          {
+            "url": "https://www.rjshe.com/",
+            "desc": "以安卓应用为主，收录开源工具、影音应用和第三方去广告修改版。",
+            "name": "软件社"
+          },
+          {
+            "url": "https://www.iapps.me/",
+            "desc": "分类整理安卓、iOS 和电脑应用，另有电视盒子软件和破解补丁专区。",
+            "name": "翻应用"
+          },
+          {
+            "url": "https://macwk.cn/",
+            "desc": "提供 Mac 设计、办公和开发软件下载，包含破解版及安装教程。",
+            "name": "MacWk"
+          },
+          {
+            "url": "https://www.imacso.com/",
+            "desc": "按用途查找 Mac 应用、图形设计插件和影音工具，部分为第三方破解版。",
+            "name": "麦氪搜"
           }
         ],
         "slug": "software",
@@ -1878,6 +1928,26 @@
             "url": "https://it-tools.tech/",
             "desc": "开源的开发者在线工具箱：编码转换、哈希、UUID、JSON、网络换算等。",
             "name": "IT-Tools"
+          },
+          {
+            "url": "https://jsfiddle.net/",
+            "desc": "在线运行 HTML、CSS 和 JavaScript，分享可复现的前端示例。",
+            "name": "JSFiddle"
+          },
+          {
+            "url": "https://github1s.com/",
+            "desc": "在浏览器里用类似 VS Code 的界面阅读 GitHub 仓库源码。",
+            "name": "GitHub1s"
+          },
+          {
+            "url": "https://snippet-generator.app/",
+            "desc": "把常用代码转换为 VS Code、Sublime Text 或 Atom 的代码片段配置。",
+            "name": "Snippet Generator"
+          },
+          {
+            "url": "https://regexper.com/",
+            "desc": "将正则表达式画成路径图，查看分支、分组和重复匹配规则。",
+            "name": "Regexper"
           }
         ],
         "slug": "devtools",
@@ -1979,6 +2049,11 @@
             "url": "https://film-grab.com/",
             "desc": "高清电影剧照库，可按导演、摄影师、年代和画幅浏览。",
             "name": "FILMGRAB"
+          },
+          {
+            "url": "https://logopond.com/",
+            "desc": "按作品或设计师浏览标志设计，参考图形与字标的组合方式。",
+            "name": "Logopond"
           }
         ],
         "slug": "inspiration",
@@ -2203,6 +2278,16 @@
             "url": "https://www.happyhues.co/",
             "desc": "把配色方案直接套用在真实网页上展示，点色块即可复制色值。",
             "name": "Happy Hues"
+          },
+          {
+            "url": "https://www.picular.co/",
+            "desc": "输入海洋、森林等关键词，从搜索图片中提取主色并复制色值。",
+            "name": "Picular"
+          },
+          {
+            "url": "https://uigradients.com/",
+            "desc": "浏览渐变配色，调整方向后复制 CSS 代码。",
+            "name": "uiGradients"
           }
         ],
         "slug": "color",
@@ -2287,6 +2372,11 @@
             "url": "https://bing.wdbyte.com/",
             "desc": "按月归档必应每日壁纸，提供 4K 下载。",
             "name": "必应壁纸存档"
+          },
+          {
+            "url": "https://picjumbo.com/",
+            "desc": "按主题浏览摄影图片，为网页、文章和演示文稿挑选配图。",
+            "name": "picjumbo"
           }
         ],
         "slug": "assets",
@@ -2681,6 +2771,16 @@
             "url": "https://www.nlc.cn/web/index.shtml",
             "desc": "国家图书馆官网，可检索馆藏、阅读数字资源和古籍。",
             "name": "中国国家图书馆"
+          },
+          {
+            "url": "https://standardebooks.org/",
+            "desc": "下载经过校对和重新排版的英文公版电子书，支持 EPUB 等格式。",
+            "name": "Standard Ebooks"
+          },
+          {
+            "url": "https://read.douban.com/",
+            "desc": "阅读中文原创小说，按题材查找连载和已完结作品。",
+            "name": "豆瓣阅读"
           }
         ],
         "slug": "books",
@@ -3590,6 +3690,11 @@
             "url": "https://www.51job.com/",
             "desc": "综合招聘网站。",
             "name": "前程无忧"
+          },
+          {
+            "url": "https://yz.chsi.com.cn/",
+            "desc": "查询考研专业目录、招生简章和调剂信息，办理网上报名。",
+            "name": "中国研究生招生信息网"
           }
         ],
         "slug": "services",
@@ -3713,6 +3818,36 @@
             "url": "https://zhaotaici.cn/",
             "desc": "输入中文或英文台词，查出自哪部影片和出现的时间点。",
             "name": "找台词"
+          },
+          {
+            "url": "https://4kzaixian.top/",
+            "desc": "按添加时间查看电影、电视剧、综艺、动漫和短剧的更新。",
+            "name": "光速影视"
+          },
+          {
+            "url": "https://gaze.red/",
+            "desc": "按精选片单找电影和剧集，也可浏览云盘资源和专剧资料。",
+            "name": "注视影视"
+          },
+          {
+            "url": "https://www.dbku.tv/",
+            "desc": "按地区浏览陆剧、日韩剧和台泰剧，查看剧集评分与更新进度。",
+            "name": "独播库"
+          },
+          {
+            "url": "https://www.guaziys.net/",
+            "desc": "按热搜和排行榜找电影、剧集、动漫与短剧，支持在线点播。",
+            "name": "瓜子影视"
+          },
+          {
+            "url": "https://4kzn.com/",
+            "desc": "整理 4K 电影和蓝光原盘资源，提供系列片单、字幕和播放教程。",
+            "name": "4K指南"
+          },
+          {
+            "url": "https://yinghezhinan.com/",
+            "desc": "按在线点播、下载、网盘和字幕分类整理影视入口，也收录电视端应用。",
+            "name": "硬核指南"
           }
         ],
         "slug": "video",
@@ -3760,6 +3895,11 @@
             "url": "https://www.kuaikanmanhua.com/",
             "desc": "国产条漫为主的正版漫画平台。",
             "name": "快看漫画"
+          },
+          {
+            "url": "https://yuc.wiki/",
+            "desc": "按季度查看日本动画新番列表，回查历年播出作品。",
+            "name": "长门番堂"
           }
         ],
         "slug": "anime",
@@ -3844,6 +3984,11 @@
             "url": "https://www.radio.cn/",
             "desc": "中央广播电视总台的音频平台，可听广播直播和有声书。",
             "name": "云听"
+          },
+          {
+            "url": "https://www.qtfm.cn/",
+            "desc": "在线收听各地广播电台、有声小说和评书。",
+            "name": "蜻蜓FM"
           }
         ],
         "slug": "music",
@@ -3926,6 +4071,16 @@
             "url": "https://www.yystv.cn/",
             "desc": "游戏文化文章、视频和资讯。",
             "name": "游研社"
+          },
+          {
+            "url": "https://narrow.one/",
+            "desc": "在中世纪城堡里用弓箭对战，与队友配合夺取对方旗帜。",
+            "name": "Narrow One"
+          },
+          {
+            "url": "https://armorgames.com/",
+            "desc": "按策略、解谜、冒险等类型挑选网页游戏。",
+            "name": "Armor Games"
           }
         ],
         "slug": "games",
@@ -4018,6 +4173,11 @@
             "url": "https://www.16personalities.com/ch",
             "desc": "免费的 16 型人格测试，结果仅供参考。",
             "name": "16Personalities"
+          },
+          {
+            "url": "https://hammyhome.com/",
+            "desc": "给虚拟仓鼠布置小屋，搭建管道并照料它们的日常生活。",
+            "name": "HammyHome"
           }
         ],
         "slug": "fun",

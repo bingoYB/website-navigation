@@ -66,18 +66,6 @@ export const guideEntries = [
     updated: "2026-12-18",
   },
   {
-    slug: "remove-bg",
-    host: "www.remove.bg",
-    topic: "图片处理",
-    tip: "选择主体轮廓清晰的照片。抠图后分别放在深浅背景上查看边缘，保留透明区域时选 PNG。",
-    question: "怎么把照片背景变透明？",
-    answer:
-      "remove.bg 可以自动把主体从背景中分离。上传照片后下载透明背景的 PNG，再把它放进海报或演示文稿中。",
-    source: "https://www.remove.bg/zh",
-    sourceTitle: "remove.bg 背景移除工具",
-    updated: "2026-12-18",
-  },
-  {
     slug: "tinyjpg",
     host: "tinyjpg.com",
     topic: "图片处理",
