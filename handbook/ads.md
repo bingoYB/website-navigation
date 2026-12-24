@@ -29,7 +29,7 @@
 
 `<AdSlot id="…" fallback={…} />` 的 `fallback` 在没有广告可显示时出现：没有配置素材、素材不在投放期，或访客是 pro 用户。目前只有 `home-hero` 使用，内容是“今日指路”（[components/DailySite.tsx](../components/DailySite.tsx)）：
 
-- 每天从站内目录推荐一个网站，跳过失效的和访客已经收藏的，点“换一个”看下一个。同一天、同一份目录下，所有访客看到的顺序相同（[utils/dailySites.ts](../utils/dailySites.ts)）。
+- 每天从站内目录推荐一个网站，跳过失效的和访客已经收藏的，点“换一个”看下一个。有自己图标、简介不少于 12 个字的网站排在前面。同一天、同一份目录下，所有访客看到的顺序相同（[utils/dailySites.ts](../utils/dailySites.ts)）。
 - 它是普通的站内网站链接，不是广告：没有广告标记，不带 `data-ad-slot`，点击记为 `outbound_click`，不记 `ad_view` 和 `ad_click`。
 - 投放广告时，登录用户的套餐读取完成前只显示空白画框，不会先闪出“今日指路”再换成广告。
 

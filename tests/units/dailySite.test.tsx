@@ -35,6 +35,7 @@ jest.mock("../../components/Luminary", () => {
 jest.mock("../../components/SiteIcon", () => ({
   __esModule: true,
   default: () => null,
+  iconPath: (url: string) => (url.includes("no-icon") ? undefined : url),
 }));
 
 import DailySite from "../../components/DailySite";
@@ -64,6 +65,12 @@ describe("dailySites", () => {
   test("lists each open site once", () => {
     const order = dailySites([...sites, sites[0], site("x", true)], "d");
     expect(urls(order).sort()).toEqual(urls(sites));
+  });
+
+  test("sites that are not ready come last, in the same order", () => {
+    const late = [deck[0], deck[2]];
+    const order = dailySites(sites, "2026-12-22", (s) => !late.includes(s.url));
+    expect(urls(order)).toEqual([deck[1], deck[3], ...late]);
   });
 
   test("a year of picks spreads over the catalog", () => {
@@ -105,6 +112,14 @@ describe("DailySite", () => {
     });
     expect(seen).toEqual([...deck.slice(1), deck[0]]);
     expect(getByRole("status").textContent).toBeTruthy();
+  });
+
+  test("starts with a site that has an icon and a real description", () => {
+    const desc = "在线压缩图片，可以对比压缩前后的画质。";
+    const complete = { ...site("complete"), desc };
+    const list = [...sites, { ...site("no-icon"), desc }, complete];
+    const { container } = render(<DailySite sites={list} />);
+    expect(shown(container)).toBe(complete.url);
   });
 
   test("skips favorites unless everything is a favorite", () => {

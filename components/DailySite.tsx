@@ -7,7 +7,11 @@ import { dailySites, dayKey } from "@/utils/dailySites";
 import { displayName, summary } from "@/utils/display";
 import { useFavorites } from "./Favorites";
 import { useNow } from "./Luminary";
-import SiteIcon from "./SiteIcon";
+import SiteIcon, { iconPath } from "./SiteIcon";
+
+/** The tile is an icon and one sentence, so both should say something. */
+const ready = ({ url, desc }: Site) =>
+  Boolean(iconPath(url)) && desc.trim().length >= 12;
 
 /**
  * 今日指路: one catalog site a day that is not among the favorites next to it.
@@ -19,7 +23,10 @@ export default function DailySite({ sites: snapshot }: { sites: Site[] }) {
   const now = useNow();
   const day = now && dayKey(now);
   const [skipped, setSkipped] = useState(0);
-  const deck = useMemo(() => (day ? dailySites(sites, day) : []), [sites, day]);
+  const deck = useMemo(
+    () => (day ? dailySites(sites, day, ready) : []),
+    [sites, day],
+  );
   const fresh = useMemo(() => {
     const saved = new Set(items.map((item) => item.url));
     const rest = deck.filter((site) => !saved.has(site.url));
