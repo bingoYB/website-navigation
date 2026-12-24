@@ -26,7 +26,6 @@ faq:
   - q: 改完 PSD 怎么保留图层？
     a: 用菜单 File → Save as PSD 保存完整文档；需要发给别人预览时，再用 File → Export As 另存 PNG 或 JPG。
 alternatives:
-  - https://www.remove.bg/zh
   - https://tinyjpg.com/
 ---
 
