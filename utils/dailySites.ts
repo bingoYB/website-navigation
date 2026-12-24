@@ -11,14 +11,23 @@ export const dayKey = (date: Date) =>
  * Sites in the order they are recommended on a day (components/DailySite.tsx).
  * Each site is ranked by a hash of the day and its URL rather than shuffled by
  * position, so the pick stays the same when the live catalog replaces the
- * snapshot with a few sites added or removed.
+ * snapshot with a few sites added or removed. Sites that are not `ready` to be
+ * recommended come after all others.
  */
-export function dailySites(sites: readonly Site[], day: string): Site[] {
+export function dailySites(
+  sites: readonly Site[],
+  day: string,
+  ready: (site: Site) => boolean = () => true,
+): Site[] {
   const open = new Map<string, Site>();
   for (const site of sites)
     if (!site.disabled && !open.has(site.url)) open.set(site.url, site);
   return [...open.values()]
-    .map((site) => ({ site, rank: hashSeed(day + site.url) }))
-    .sort((a, b) => a.rank - b.rank)
+    .map((site) => ({
+      site,
+      late: ready(site) ? 0 : 1,
+      rank: hashSeed(day + site.url),
+    }))
+    .sort((a, b) => a.late - b.late || a.rank - b.rank)
     .map(({ site }) => site);
 }
