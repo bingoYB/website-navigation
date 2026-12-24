@@ -1,4 +1,4 @@
-// Shared by the submit dialog and the Cloudflare Pages Function.
+// Shared by the submit dialog and the Cloudflare Worker.
 // Keep this file free of browser- or Node-only APIs.
 import { topCategories } from "../data/taxonomy";
 

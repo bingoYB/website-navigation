@@ -7,6 +7,7 @@
     "prebuild": "node scripts/pull-catalog.mjs --optional",
     "build": "next build",
     "start": "serve docs -l 3009",
+    "worker:dev": "wrangler dev",
     "lint": "eslint .",
     "test": "jest",
     "export": "npm run verify:export",
@@ -48,6 +49,7 @@
     "sharp": "^0.35.6",
     "supabase": "^3.7.0",
     "ts-jest": "^29.4",
-    "typescript": "^5.9"
+    "typescript": "^5.9",
+    "wrangler": "^4.177.0"
   }
 }

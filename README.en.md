@@ -23,7 +23,7 @@ An open-source, self-hostable web directory
   <img alt="The 仙人指路 home page: category navigation on the left; a clock, search box and favorite sites over a landscape painting; the full directory by category below" src=".github/readme/home-light.webp">
 </picture>
 
-仙人指路 is a Chinese-language web directory. It lists more than 500 useful websites in 7 categories, with search, personal favorites, an admin console and automatic dead-link checks. Pages are exported as static files, data and accounts live in Supabase, and you can deploy your own copy to Cloudflare Pages.
+仙人指路 is a Chinese-language web directory. It lists more than 500 useful websites in 7 categories, with search, personal favorites, an admin console and automatic dead-link checks. Pages are exported as static files, data and accounts live in Supabase, and you can deploy your own copy to Cloudflare Workers.
 
 The interface, the directory content and the maintainer docs in `handbook/` are in Chinese.
 
@@ -81,7 +81,7 @@ The interface, the directory content and the maintainer docs in `handbook/` are 
 | --- | --- |
 | Frontend | Next.js 16 (App Router, static export), React 19, Zustand 5, TypeScript |
 | Data and accounts | Supabase (Postgres, Auth, row-level security) |
-| Hosting and API | Cloudflare Pages, Pages Functions, Turnstile |
+| Hosting and API | Cloudflare Workers (static assets and API), Turnstile |
 | Automation | GitHub Actions: catalog sync, link checks, build validation |
 | Tests | Jest, Testing Library |
 
@@ -111,6 +111,7 @@ Open http://localhost:3000. No configuration is needed.
 | `npm run build` | Pull the latest catalog snapshot (updates `data/catalog.json` if it changed), then export the static site to `docs/` |
 | `npm start` | Preview `docs/` on port 3009 |
 | `npm run verify:export` | Check the exported site offline |
+| `npm run worker:dev` | Preview the build and the recommendation endpoint in the local Workers runtime; run `npm run build` first |
 | `npm run lint` | Run ESLint |
 | `npm run typecheck` | Run the TypeScript type check |
 | `npm test` | Run the Jest unit tests |
@@ -143,26 +144,25 @@ Some values are written in the source, so change them in your fork:
 | File | What to change | If you don't |
 | --- | --- | --- |
 | [utils/config.ts](utils/config.ts) | Supabase URL, publishable key and `repoUrl` | Pages, catalog sync and link checks keep using the original site's database |
-| [functions/api/submit.ts](functions/api/submit.ts) | The domains in `allowedOrigins` | The recommendation form returns 403 |
+| [wrangler.jsonc](wrangler.jsonc) | In `vars`: the repository that receives recommendations, the Supabase URL and the publishable key | Recommendations go to the original repository, and duplicate checks look at the original directory |
 | [components/Analytics.tsx](components/Analytics.tsx) | The Baidu Analytics ID, or remove `<Analytics />` from [app/layout.tsx](app/layout.tsx) if you don't want analytics | Your visits are counted in the original site's analytics |
-| [scripts/setup-secrets.mjs](scripts/setup-secrets.mjs) | `domains` and `publicVars` | Turnstile rejects your domain, and duplicate checks look at the original directory |
+| [scripts/setup-secrets.mjs](scripts/setup-secrets.mjs) | The domains in `domains` | Turnstile rejects your domain |
 | [data/links.ts](data/links.ts), [components/Layout/index.tsx](components/Layout/index.tsx), [.github/ISSUE_TEMPLATE/config.yml](.github/ISSUE_TEMPLATE/config.yml) | Footer links, author, repository and site links | Links point to the original site |
 
 The site name 仙人指路 appears in `app/`, `components/`, `utils/seo.ts` and a few other places, and the logo and share images are in [public/brand](public/brand). Please replace them with your own, and update the privacy section of the `/about` page to match how you run the site.
 
-### 3. Deploy to Cloudflare Pages
+### 3. Deploy to Cloudflare Workers
 
-Connect your fork in Cloudflare Pages:
+In the Cloudflare dashboard, open Workers & Pages, create a Worker by importing a Git repository, and connect your fork:
 
 | Setting | Value |
 | --- | --- |
 | Production branch | `main` |
 | Build command | `npm run build && npm run verify:export` |
-| Build output directory | `docs` |
-| Variable `SITE_URL` | Your site's address, such as `https://nav.example.com` |
-| Variable `GITHUB_REPO` | The repository that receives recommendations, such as `you/website-navigation` |
+| Deploy command | `npx wrangler deploy` |
+| Build variable `SITE_URL` | Your site's address, such as `https://nav.example.com` |
 
-`functions/` is deployed automatically as Pages Functions.
+The static directory, the 404 page and the `/api/submit` endpoint are configured in [wrangler.jsonc](wrangler.jsonc), so there is nothing to set for them in the dashboard. The first deployment gives you a `workers.dev` address. To use your own domain, add it under Settings → Domains & Routes; its DNS must be hosted on Cloudflare.
 
 ### 4. Enable site recommendations (optional)
 
@@ -170,10 +170,7 @@ Issues are off by default in forks, so turn them on in the repository settings f
 
 ~~~sh
 npx wrangler login
-CLOUDFLARE_ACCOUNT_ID=your-account-id \
-PAGES_PROJECT=your-pages-project \
-GITHUB_REPO=you/website-navigation \
-node scripts/setup-secrets.mjs
+CLOUDFLARE_ACCOUNT_ID=your-account-id node scripts/setup-secrets.mjs
 ~~~
 
 The script asks for a GitHub fine-grained token, creates a Turnstile widget and stores the secrets in Cloudflare. If you skip this step, the form on the site is disabled and visitors can still recommend sites through GitHub issues.
@@ -196,7 +193,7 @@ Scheduled workflows don't run in forks by default. Enable "Sync catalog snapshot
 
 ### Deploying elsewhere
 
-`docs/` contains only static files, so any static host works. Without Pages Functions the on-site recommendation form is unavailable; everything else works as usual. To deploy under a subpath, set `NEXT_PUBLIC_BASE_PATH` (for example `/website-navigation`) for both the build and the export check.
+`docs/` contains only static files, so any static host works. Without the Worker the on-site recommendation form is unavailable; everything else works as usual. To deploy under a subpath, set `NEXT_PUBLIC_BASE_PATH` (for example `/website-navigation`) for both the build and the export check.
 
 ## Configuration
 
@@ -212,7 +209,7 @@ Build variables:
 
 The GitHub Actions workflows only read `utils/config.ts`, so edit that file when you self-host. The environment variables are handy for switching databases locally.
 
-Pages Functions variables. The script in step 4 sets all of them except `GITHUB_REPO`:
+Worker variables. The script in step 4 sets the first three; edit the other three under `vars` in [wrangler.jsonc](wrangler.jsonc). Plain variables changed in the dashboard are overwritten by the next deployment:
 
 | Variable | Description |
 | --- | --- |
@@ -224,13 +221,13 @@ Pages Functions variables. The script in step 4 sets all of them except `GITHUB_
 
 ## How it works
 
-Supabase is the source of truth for the directory, and admins edit it in the admin console. Visitors first see the snapshot taken at build time; the browser then loads the latest directory from the public read-only function `nav_tree()`, so edits appear without a rebuild. Every day GitHub Actions commits the database snapshot and any new site icons to `main`, and Cloudflare Pages publishes them. If the database is unreachable, the build uses the snapshot in the repository.
+Supabase is the source of truth for the directory, and admins edit it in the admin console. Visitors first see the snapshot taken at build time; the browser then loads the latest directory from the public read-only function `nav_tree()`, so edits appear without a rebuild. Every day GitHub Actions commits the database snapshot and any new site icons to `main`, and Cloudflare rebuilds and publishes the site. If the database is unreachable, the build uses the snapshot in the repository.
 
 ~~~mermaid
 flowchart LR
   admin["Admin console"] -->|edit sites| db[("Supabase<br/>directory data")]
   db -->|"daily sync<br/>catalog-sync.yml"| snap["data/catalog.json<br/>public/icons"]
-  snap -->|commit to main| build["Cloudflare Pages build<br/>Next.js static export"]
+  snap -->|commit to main| build["Cloudflare build<br/>Next.js static export"]
   build --> site["Static site"]
   site --> browser["Visitor's browser"]
   db -->|"nav_tree(), public read-only<br/>latest directory"| browser
@@ -245,7 +242,6 @@ flowchart LR
 | `components/` | UI components: sidebar layout, search, favorites, recommendation form, admin console, ad slots and shared form controls |
 | `content/` | Markdown sources for topics and articles |
 | `data/` | Catalog snapshot, category tables, tool guides, ad configuration, footer links, icon list |
-| `functions/` | Cloudflare Pages Functions: the recommendation endpoint `/api/submit` |
 | `handbook/` | Maintainer docs |
 | `public/` | Static assets, including site icons and the title fonts |
 | `scripts/` | Catalog pull, icon fetching, link checks, export verification and setup scripts |
@@ -255,6 +251,7 @@ flowchart LR
 | `supabase/` | Database migrations, seed data and local stack configuration |
 | `tests/` | Jest unit tests |
 | `utils/` | Shared helpers: configuration, search, favorites, analytics events, SEO, ad validation and more |
+| `worker/` | Cloudflare Worker: the recommendation endpoint `/api/submit` |
 
 `docs/` is the build output and is not committed; the project docs are in `handbook/`.
 
@@ -264,9 +261,9 @@ These documents are in Chinese.
 
 | Document | Contents |
 | --- | --- |
-| [Release and build](handbook/deployment.md) | Release branch, Cloudflare Pages settings, local build and verification |
+| [Release and build](handbook/deployment.md) | Release branch, Cloudflare settings and cutover steps, local build and verification |
 | [Directory](handbook/catalog.md) | Data and snapshots, category structure and conventions, site icons, link checks |
-| [Backend](handbook/backend.md) | Supabase and Pages Functions, favorite limits, recommendations, admin console, database changes |
+| [Backend](handbook/backend.md) | Supabase and the Cloudflare Worker, favorite limits, recommendations, admin console, database changes |
 | [Routes, search engines and content](handbook/seo-and-content.md) | Routes and indexing, answer-engine optimization, fields, writing rules and validation for topics and articles |
 | [Ad slots](handbook/ads.md) | Placements, creative configuration, preview, labeling rules, privacy |
 | [Analytics and privacy](handbook/privacy.md) | Full description of analytics events and personal data |

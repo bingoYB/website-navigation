@@ -1,0 +1,27 @@
+// Cloudflare Workers configuration: static export in docs/ plus the
+// recommendation endpoint. Settings and release steps: handbook/deployment.md
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "website-navigation",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "docs",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Without this, opening an /api address in the browser returns the 404 page.
+    "run_worker_first": ["/api/*"]
+  },
+  // Public values only. Secrets are stored by scripts/setup-secrets.mjs.
+  // The production domain is attached in the dashboard, so forks deploy as is.
+  "vars": {
+    "GITHUB_REPO": "bingoYB/website-navigation",
+    "SUPABASE_URL": "https://krrmxshtpajvvpuxddvw.supabase.co",
+    "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_dQscRtRhDPpVgLjbS4T88g_L1ra3dkC"
+  },
+  "workers_dev": true,
+  "preview_urls": true,
+  // Branch previews get no variables or secrets: their form stays disabled.
+  "previews": {},
+  "observability": { "enabled": true }
+}

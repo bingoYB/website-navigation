@@ -1,30 +1,27 @@
 #!/usr/bin/env node
-// One-time setup for the "recommend a site" endpoint (functions/api/submit.ts).
-// Run it yourself: node scripts/setup-secrets.mjs
+// One-time setup for the "recommend a site" endpoint (worker/submit.ts).
+// Run it yourself after the first deployment: node scripts/setup-secrets.mjs
 //
 // It asks for a GitHub fine-grained token (hidden input), creates or reuses a
-// Cloudflare Turnstile widget, and stores everything as Cloudflare Pages
-// variables for both production and preview. No secret is printed or written
-// to disk. Requires `wrangler login` with the account that owns the project.
+// Cloudflare Turnstile widget, and stores both as secrets of the Worker named
+// in wrangler.jsonc. No secret is printed or written to disk. Requires
+// `wrangler login` with the account that owns the Worker.
 import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import readline from "node:readline";
+import ts from "typescript";
 
 const accountId = process.env.CLOUDFLARE_ACCOUNT_ID || "b9fa89162190f811c65d656d14bb00f7";
-const project = process.env.PAGES_PROJECT || "website-navigation";
-const repo = process.env.GITHUB_REPO || "bingoYB/website-navigation";
+// TypeScript's reader accepts the comments in wrangler.jsonc.
+const { config, error } = ts.readConfigFile("wrangler.jsonc", ts.sys.readFile);
+if (error) throw new Error("无法读取 wrangler.jsonc，请在仓库根目录运行");
+const worker = config.name;
+const repo = config.vars.GITHUB_REPO;
 const widgetName = "website-navigation-submit";
-const domains = [
-  "nav.imbingo.top",
-  "website-navigation-e4h.pages.dev",
-  "localhost",
-];
-const publicVars = {
-  SUPABASE_URL: "https://krrmxshtpajvvpuxddvw.supabase.co",
-  SUPABASE_PUBLISHABLE_KEY: "sb_publishable_dQscRtRhDPpVgLjbS4T88g_L1ra3dkC",
-};
+// Where the form may be used. The Worker's workers.dev address is added below.
+const domains = ["nav.imbingo.top", "localhost"];
 
 function cloudflareToken() {
   if (process.env.CLOUDFLARE_API_TOKEN) return process.env.CLOUDFLARE_API_TOKEN;
@@ -90,6 +87,8 @@ if (!check.ok) throw new Error("GitHub token 无法访问 " + repo + "（HTTP " 
 console.log("   ✓ token 可以访问仓库");
 
 console.log("2/3 Cloudflare Turnstile");
+const { subdomain } = await cf(token, "/workers/subdomain");
+domains.push(`${worker}.${subdomain}.workers.dev`);
 const widgets = await cf(token, "/challenges/widgets?per_page=100");
 let widget = widgets.find((w) => w.name === widgetName);
 if (!widget) {
@@ -99,30 +98,28 @@ if (!widget) {
   });
   console.log("   ✓ 已创建人机验证组件");
 } else {
-  console.log("   ✓ 复用已有人机验证组件");
+  // Keep the domains it already serves, such as an earlier deployment.
+  const merged = [...new Set([...widget.domains, ...domains])];
+  if (merged.length > widget.domains.length)
+    await cf(token, "/challenges/widgets/" + widget.sitekey, {
+      method: "PUT",
+      body: JSON.stringify({ name: widget.name, mode: widget.mode, domains: merged }),
+    });
+  console.log("   ✓ 复用已有人机验证组件，允许的域名：" + merged.join(", "));
 }
 const detail = await cf(token, "/challenges/widgets/" + widget.sitekey);
 
-console.log("3/3 Cloudflare Pages 变量（生产 + 预览）");
-const vars = {
-  GITHUB_TOKEN: { type: "secret_text", value: githubToken },
-  TURNSTILE_SECRET_KEY: { type: "secret_text", value: detail.secret },
-  TURNSTILE_SITE_KEY: { type: "plain_text", value: detail.sitekey },
-  ...Object.fromEntries(
-    Object.entries(publicVars).map(([k, v]) => [k, { type: "plain_text", value: v }]),
-  ),
+console.log("3/3 Worker 密钥");
+const secrets = {
+  GITHUB_TOKEN: githubToken,
+  TURNSTILE_SECRET_KEY: detail.secret,
+  TURNSTILE_SITE_KEY: detail.sitekey,
 };
-await cf(token, "/pages/projects/" + project, {
-  method: "PATCH",
-  body: JSON.stringify({
-    deployment_configs: { production: { env_vars: vars }, preview: { env_vars: vars } },
-  }),
+// Sent through stdin, so the values never appear in the process list.
+execFileSync("npx", ["wrangler", "secret", "bulk", "--name", worker], {
+  input: JSON.stringify(secrets),
+  stdio: ["pipe", "inherit", "inherit"],
+  env: { ...process.env, CLOUDFLARE_ACCOUNT_ID: accountId },
 });
-console.log("   ✓ 已写入 " + Object.keys(vars).join(", "));
-
-const [latest] = await cf(token, "/pages/projects/" + project + "/deployments?env=production&per_page=1");
-if (latest) {
-  await cf(token, `/pages/projects/${project}/deployments/${latest.id}/retry`, { method: "POST" });
-  console.log("   ✓ 已重新部署生产环境，变量约 1–2 分钟后生效");
-}
+console.log("   ✓ 已写入 " + Object.keys(secrets).join(", ") + "，立即生效");
 console.log("完成。");

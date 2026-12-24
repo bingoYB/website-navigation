@@ -3,7 +3,7 @@ name: Sync catalog snapshot
 # Daily: pull the navigation catalog from Supabase into data/catalog.json and
 # fetch icons for sites that have none yet (scripts/fetch-icons.mjs).
 # The request also keeps the free Supabase project from pausing for inactivity,
-# and a changed snapshot triggers a fresh Cloudflare Pages build.
+# and a changed snapshot triggers a fresh Cloudflare build.
 on:
   schedule:
     - cron: "17 1 * * *"

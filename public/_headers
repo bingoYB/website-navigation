@@ -1,4 +1,9 @@
-# Cloudflare Pages response headers.
+# Response headers for static files on Cloudflare. They do not apply to /api/*.
+# Pages adds these two by itself, Workers does not.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
 /icons/*
   Cache-Control: public, max-age=604800
 
