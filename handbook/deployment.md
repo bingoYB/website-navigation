@@ -28,11 +28,11 @@ GitHub Actions 在 PR 和 main 更新时运行检查、测试和完整构建（[
 
 ### 从 Pages 切换
 
-1. 在控制台新建 Worker，导入本仓库，按上面的设置部署，得到 `workers.dev` 地址。
+1. 新建 Worker 并得到 `workers.dev` 地址：在控制台导入本仓库，或先在本机运行 `npm run build && npx wrangler deploy`，再到 Worker 的 Settings → Build 连接仓库。连接后要等 main 有新提交，才会开始第一次自动构建。
 2. 在本机运行 `node scripts/setup-secrets.mjs` 写入密钥。
 3. 在 `workers.dev` 地址上检查首页、分类页、404 页面，并提交一次推荐。
-4. 在 Pages 项目的 Custom domains 移除 nav.imbingo.top，确认它的 CNAME 记录已删除，随即在 Worker 上添加这个域名。Workers 不能绑定已有 CNAME 记录的域名，两步之间网站会短暂无法访问，请选访问少的时段。
-5. 稳定运行一段时间后，停用 Pages 的自动部署，删除 `functions/` 和本节，并在 wrangler.jsonc 把 `workers_dev` 改为 false，避免多一个可访问的副本。
+4. 在本机运行 `npm run build && npx wrangler deploy --domain nav.imbingo.top`，并确认替换现有的 DNS 记录。wrangler 会把指向 Pages 的 CNAME 记录换成 Worker 的，不需要先删除。在控制台操作则必须先删除这条记录，再给 Worker 添加域名，中间网站无法访问。
+5. 稳定运行一段时间后，在 Pages 项目移除这个域名并停用自动部署，删除 `functions/` 和本节，并在 wrangler.jsonc 把 `workers_dev` 改为 false，避免多一个可访问的副本。
 
 回滚：在 Worker 上移除域名，再到 Pages 项目重新添加。第 5 步之前 Pages 一直随 main 更新，切回去就是最新内容。
 
