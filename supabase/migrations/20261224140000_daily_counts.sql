@@ -58,13 +58,13 @@ begin
         ('direct', 'google', 'bing', 'baidu', 'so', 'sogou', 'github', 'v2ex',
          'zhihu', 'juejin', 'social', 'ai', 'other')
       when 'landing' then e.label in
-        ('/', '/me', '/about', '/start', '/promote', '/topics', '/articles', 'other')
+        ('/', '/me', '/about', '/start', '/topics', '/articles', 'other')
       when 'page' then e.label in
         ('home', 'category', 'detail', 'topic', 'article', 'personal', 'about',
-         'start', 'promote')
+         'start')
       when 'click' then e.label in
         ('home', 'category', 'detail', 'topic', 'article', 'personal', 'about',
-         'start', 'promote')
+         'start')
       when 'search' then e.label in ('local', 'engine')
       when 'search_empty' then e.label = 'local'
       -- Placement ids of data/placements.ts.
@@ -78,7 +78,7 @@ begin
          'article-inline', 'article-end')
       when 'action' then e.label in
         ('favorite_add', 'signup', 'submit_open', 'submit_done', 'install',
-         'start_open', 'promote_open', 'promote_contact')
+         'start_open')
       else false
     end
     group by e.metric, e.label, e.open

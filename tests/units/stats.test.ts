@@ -110,7 +110,6 @@ test("landing pages are the site's own routes", () => {
     "/me",
     "/about",
     "/start",
-    "/promote",
     "/topics",
     "/articles",
     "/nav/dev",
@@ -381,7 +380,6 @@ test("the database accepts every label the site can send", () => {
     "/me",
     "/about",
     "/start",
-    "/promote",
   ])
     expect(allowed("page")).toContain(pageLabel(path));
 });
