@@ -6,46 +6,39 @@
         "icon": "icon-router",
         "item": [
           {
-            "tag": "资讯",
-            "url": "https://tophub.today/",
-            "desc": "今日热榜提供各站热点聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、华尔街见闻...全网新闻热点排行榜服务。",
-            "icon": "https://tophub.today/favicon.ico",
-            "name": "今日热榜"
-          },
-          {
-            "url": "https://weibo.com/u/3816118370/home?topnav=1&wvr=6",
-            "desc": "随时随地发现新鲜事",
-            "icon": "https://weibo.com/favicon.ico",
-            "name": "微博"
-          },
-          {
-            "url": "https://github.com/",
-            "desc": "开源代码库",
-            "icon": "https://github.githubassets.com/favicon.ico",
-            "name": "github"
+            "url": "https://www.bilibili.com/",
+            "desc": "国内知名的视频弹幕网站，番剧、影视、直播和学习视频都有。",
+            "name": "哔哩哔哩"
           },
           {
             "url": "https://www.zhihu.com/",
             "desc": "有问题，上知乎",
-            "icon": "https://uploads.moulem.com/id0siteimg/z204.png",
             "name": "知乎"
           },
           {
-            "url": "https://36kr.com/",
-            "desc": "36氪通过全面，独家的视角为用户深度剖析最前沿的资讯，致力于让一部分人先看到未来，内容涵盖快讯，科技，金融，投资，房产，汽车，互联网，股市，教育，生活，职场等，秉承着新商业媒体人的使命砥砺前行",
-            "icon": "https://36kr.com/favicon.ico",
-            "name": "36氪"
+            "url": "https://weibo.com/",
+            "desc": "随时随地发现新鲜事",
+            "name": "微博"
           },
           {
-            "url": "https://juejin.im/timeline",
-            "desc": "前端社区",
-            "icon": "https://b-gold-cdn.xitu.io/favicons/v2/favicon.ico",
-            "name": "掘金"
+            "url": "https://www.taobao.com/",
+            "desc": "国内最大的网购平台之一，商品种类齐全，可货比三家后下单。",
+            "name": "淘宝"
           },
           {
-            "url": "https://www.qweather.com/",
-            "desc": "和风天气网",
-            "name": "和风天气网"
+            "url": "https://www.doubao.com/",
+            "desc": "字节跳动的 AI 助手，支持对话、写作、翻译、图像生成和实时语音通话。",
+            "name": "豆包"
+          },
+          {
+            "url": "https://www.amap.com/",
+            "desc": "在线地图与导航，可规划驾车、公交和步行路线并查看实时路况。",
+            "name": "高德地图"
+          },
+          {
+            "url": "https://music.163.com/",
+            "desc": "国内主流音乐平台，以个性化歌单推荐和热闹的评论区著称。",
+            "name": "网易云音乐"
           }
         ],
         "slug": "general",
@@ -544,6 +537,11 @@
             "url": "https://tableconvert.com/zh-cn/",
             "desc": "表格格式互转：Excel、CSV、JSON、Markdown、LaTeX、SQL 等 30 多种。",
             "name": "TableConvert"
+          },
+          {
+            "url": "https://www.instaseer.com/",
+            "desc": "分析 Instagram 公开账号的发帖频率、内容形式和点赞，结果都附原帖链接。英文界面，需注册，有免费额度。",
+            "name": "Instaseer"
           }
         ],
         "slug": "text",
@@ -1618,6 +1616,11 @@
             "url": "https://github.com/type-challenges/type-challenges",
             "desc": "TypeScript 类型体操题库，从简单到地狱难度，可以在线练习类型编程。",
             "name": "Type Challenges"
+          },
+          {
+            "url": "https://github.com/",
+            "desc": "全球最大的代码托管平台，可以查找开源项目、提交问题和参与协作。",
+            "name": "GitHub"
           }
         ],
         "slug": "opensource",
@@ -3101,7 +3104,7 @@
             "name": "anyknew"
           },
           {
-            "url": "https://weibo.com/u/3816118370/home?topnav=1&wvr=6",
+            "url": "https://weibo.com/",
             "desc": "随时随地发现新鲜事",
             "icon": "https://weibo.com/favicon.ico",
             "name": "微博"
@@ -3282,6 +3285,11 @@
             "url": "https://www.woshipm.com/",
             "desc": "产品、运营和交互设计的文章与案例。",
             "name": "人人都是产品经理"
+          },
+          {
+            "url": "https://36kr.com/",
+            "desc": "科技和创投媒体，提供快讯、公司报道和行业分析。",
+            "name": "36氪"
           }
         ],
         "slug": "tech",
@@ -3419,6 +3427,11 @@
             "url": "https://jandan.net/",
             "desc": "译介网络趣闻，附热闹的评论区。",
             "name": "煎蛋"
+          },
+          {
+            "url": "https://www.zhihu.com/",
+            "desc": "中文问答社区，可以搜索各行各业的经验、观点和专业解答。",
+            "name": "知乎"
           }
         ],
         "slug": "community",
@@ -3546,6 +3559,11 @@
             "url": "https://www.qyer.com/",
             "desc": "出境自由行攻略、游记和行程规划。",
             "name": "穷游网"
+          },
+          {
+            "url": "https://esim.feivora.com/globe/",
+            "desc": "把登机牌和旅行照片变成 3D 足迹地球，还能导出竖版路线视频。免费，不用注册，照片只在浏览器里处理。",
+            "name": "旅行地球"
           }
         ],
         "slug": "travel",
@@ -3695,6 +3713,11 @@
             "url": "https://yz.chsi.com.cn/",
             "desc": "查询考研专业目录、招生简章和调剂信息，办理网上报名。",
             "name": "中国研究生招生信息网"
+          },
+          {
+            "url": "https://www.qweather.com/",
+            "desc": "查看全球城市的 30 天预报、空气质量、分钟降水和灾害预警，也提供天气 API。",
+            "name": "和风天气"
           }
         ],
         "slug": "services",
@@ -4178,6 +4201,11 @@
             "url": "https://hammyhome.com/",
             "desc": "给虚拟仓鼠布置小屋，搭建管道并照料它们的日常生活。",
             "name": "HammyHome"
+          },
+          {
+            "url": "https://www.bopbop.toys/",
+            "desc": "十几款解压小游戏：戳泡泡、洗地毯、敲蛋壳，每个动作都有声音。免费，不用注册，英文界面，手机也能玩。",
+            "name": "Bopbop"
           }
         ],
         "slug": "fun",

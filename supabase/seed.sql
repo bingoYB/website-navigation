@@ -6,14 +6,13 @@ insert into public.categories (id, title, icon, description, listed, sort) value
 insert into public.site_groups (category_id, slug, title, icon, description, sort) values ('often', 'general', '综合', 'icon-router', null, 0);
 insert into public.sites (group_id, name, url, description, icon, tag, disabled, sort)
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
-  ('今日热榜', 'https://tophub.today/', '今日热榜提供各站热点聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、华尔街见闻...全网新闻热点排行榜服务。', 'https://tophub.today/favicon.ico', '资讯', false, 0),
-  ('微博', 'https://weibo.com/u/3816118370/home?topnav=1&wvr=6', '随时随地发现新鲜事', 'https://weibo.com/favicon.ico', null, false, 1),
-  ('github', 'https://github.com/', '开源代码库', 'https://github.githubassets.com/favicon.ico', null, false, 2),
-  ('知乎', 'https://www.zhihu.com/', '有问题，上知乎', 'https://uploads.moulem.com/id0siteimg/z204.png', null, false, 3),
-  ('36氪', 'https://36kr.com/', '36氪通过全面，独家的视角为用户深度剖析最前沿的资讯，致力于让一部分人先看到未来，内容涵盖快讯，科技，金融，投资，房产，汽车，互联网，股市，教育，生活，职场等，秉承着新商业媒体人的使命砥砺前行', 'https://36kr.com/favicon.ico', null, false, 4),
-  ('掘金', 'https://juejin.im/timeline', '前端社区', 'https://b-gold-cdn.xitu.io/favicons/v2/favicon.ico', null, false, 5),
-  ('大米星球', 'https://www.dmxq.fun/', '大米星球-最新Netflix新剧_韩国电影免费在线观看', null, null, false, 6),
-  ('和风天气网', 'https://www.qweather.com/', '和风天气网', null, null, false, 7)
+  ('哔哩哔哩', 'https://www.bilibili.com/', '国内知名的视频弹幕网站，番剧、影视、直播和学习视频都有。', null, null, false, 0),
+  ('知乎', 'https://www.zhihu.com/', '有问题，上知乎', null, null, false, 1),
+  ('微博', 'https://weibo.com/', '随时随地发现新鲜事', null, null, false, 2),
+  ('淘宝', 'https://www.taobao.com/', '国内最大的网购平台之一，商品种类齐全，可货比三家后下单。', null, null, false, 3),
+  ('豆包', 'https://www.doubao.com/', '字节跳动的 AI 助手，支持对话、写作、翻译、图像生成和实时语音通话。', null, null, false, 4),
+  ('高德地图', 'https://www.amap.com/', '在线地图与导航，可规划驾车、公交和步行路线并查看实时路况。', null, null, false, 5),
+  ('网易云音乐', 'https://music.163.com/', '国内主流音乐平台，以个性化歌单推荐和热闹的评论区著称。', null, null, false, 6)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'often' and slug = 'general') g;
 
@@ -296,7 +295,7 @@ insert into public.sites (group_id, name, url, description, icon, tag, disabled,
 select g.id, v.name, v.url, v.description, v.icon, v.tag, v.disabled, v.sort from (values
   ('今日热榜', 'https://tophub.today/', '今日热榜提供各站热点聚合：微信、今日头条、百度、知乎、V2EX、微博、贴吧、豆瓣、天涯、虎扑、Github、华尔街见闻...全网新闻热点排行榜服务。', 'https://tophub.today/favicon.ico', '资讯', false, 0),
   ('anyknew', 'https://www.anyknew.com/#/', 'AnyKnew - 效率资讯 - 高效读新闻, 5分钟遍历全网热点', 'https://www.anyknew.com/favicon.ico', '资讯', false, 1),
-  ('微博', 'https://weibo.com/u/3816118370/home?topnav=1&wvr=6', '随时随地发现新鲜事', 'https://weibo.com/favicon.ico', null, false, 2),
+  ('微博', 'https://weibo.com/', '随时随地发现新鲜事', 'https://weibo.com/favicon.ico', null, false, 2),
   ('百度指数', 'https://index.baidu.com/v2/index.html#/', '百度指数是以百度海量网民行为数据为基础的数据分享平台。在这里，你可以研究关键词搜索趋势、洞察网民兴趣和需求、监测舆情动向、定位受众特征。', null, null, false, 3)
 ) as v(name, url, description, icon, tag, disabled, sort)
 cross join (select id from public.site_groups where category_id = 'news' and slug = 'trending') g;

@@ -250,7 +250,7 @@ begin
     -- news/trending 热榜聚合
     ('https://tophub.today/', 'news', 'trending', 0), -- 生活/新闻资讯 · 今日热榜
     ('https://www.anyknew.com/#/', 'news', 'trending', 1), -- 生活/新闻资讯 · anyknew
-    ('https://weibo.com/u/3816118370/home?topnav=1&wvr=6', 'news', 'trending', 2), -- 生活/新闻资讯 · 微博
+    ('https://weibo.com/', 'news', 'trending', 2), -- 生活/新闻资讯 · 微博
     ('https://index.baidu.com/v2/index.html#/', 'news', 'trending', 3), -- 工具/其他工具 · 百度指数
     -- news/tech 科技互联网
     ('https://readhub.cn/topics', 'news', 'tech', 0), -- 生活/新闻资讯 · Readhub
