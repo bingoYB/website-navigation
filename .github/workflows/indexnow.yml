@@ -1,0 +1,34 @@
+name: Submit changed pages to IndexNow
+
+# Daily, after "Sync catalog snapshot" and the build it triggers. Run by hand
+# after publishing something that should be found sooner.
+on:
+  schedule:
+    - cron: "7 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    # Forks: set SITE_URL, replace the key file in public/ and change this name.
+    if: github.repository == 'bingoYB/website-navigation'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: .nvmrc
+      # Hashes of the last run. When they expire, all pages are submitted again.
+      - uses: actions/cache@v6.1.0
+        with:
+          path: .indexnow.json
+          key: indexnow-${{ github.run_id }}
+          restore-keys: indexnow-
+      - run: node scripts/indexnow.mjs .indexnow.json
