@@ -30,6 +30,12 @@ canonical、Open Graph、sitemap 和 robots 默认使用 `https://nav.imbingo.to
 - 专题和文章各有一张 1200×630 的分享图，由 [scripts/make-share.mjs](../scripts/make-share.mjs) 生成到 `public/brand/share/`，图上的标题记录在 [data/share.json](../data/share.json)。新增内容或改标题后重新运行脚本（用法见文件开头，需要字体包）；没有运行时，页面自动改用品牌图，不会显示旧标题。
 - 其他页面使用 `public/brand/share.png`。
 
+### 通知搜索引擎
+
+[indexnow.yml](../.github/workflows/indexnow.yml) 每天 11:07（北京时间）运行 [scripts/indexnow.mjs](../scripts/indexnow.mjs)，对比线上页面的正文，把新增、改动和删除的页面提交给 IndexNow（Bing、Yandex 等；Google 和百度不支持，要在它们的站长平台提交 sitemap）。只重新构建、正文没变的页面不会提交。发布了想尽快被收录的内容，等部署完成后手动运行一次这个工作流。
+
+`public/` 里以 32 位十六进制命名的 `.txt` 用来证明网站归属，文件名和内容都是同一个密钥，本来就要公开，不要删除。
+
 ### 安装到桌面
 
 [app/manifest.ts](../app/manifest.ts) 让 Chrome 和 Edge 可以把网站安装成应用，没有 Service Worker，不提供离线访问。

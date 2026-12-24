@@ -23,7 +23,7 @@ An open-source, self-hostable web directory
   <img alt="The 仙人指路 home page: category navigation on the left; a clock, search box and favorite sites over a landscape painting; the full directory by category below" src=".github/readme/home-light.webp">
 </picture>
 
-仙人指路 is a Chinese-language web directory. It lists more than 500 useful websites in 7 categories, with search, personal favorites, an admin console and automatic dead-link checks. Pages are exported as static files, data and accounts live in Supabase, and you can deploy your own copy to Cloudflare Workers.
+仙人指路 is a Chinese-language web directory. It lists more than 700 useful websites in 7 categories, with search, personal favorites, an admin console and automatic dead-link checks. Pages are exported as static files, data and accounts live in Supabase, and you can deploy your own copy to Cloudflare Workers.
 
 The interface, the directory content and the maintainer docs in `handbook/` are in Chinese.
 
