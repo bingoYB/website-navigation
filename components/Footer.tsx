@@ -95,6 +95,9 @@ export default function Footer({
             <IntentLink href="/start">设为起始页</IntentLink>
           </li>
           <li>
+            <IntentLink href="/ai">在 AI 里用</IntentLink>
+          </li>
+          <li>
             <button type="button" onClick={openPalette}>
               快速查找
             </button>

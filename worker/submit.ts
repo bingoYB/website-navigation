@@ -17,6 +17,7 @@ import {
   parseSubmission,
   urlKey,
 } from "../utils/submission";
+import { edgeCache, foreign, json, preflight, wrongMethod } from "./http";
 
 export type SubmitEnv = {
   GITHUB_TOKEN?: string;
@@ -30,39 +31,6 @@ export type SubmitEnv = {
 
 const label = "site-submission";
 const perHour = 5;
-// Other origins that may call this endpoint. The site's own origin always may,
-// whichever domain or preview address it is served from.
-const allowedOrigins = [
-  /^https:\/\/nav\.imbingo\.top$/,
-  /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/,
-];
-
-function cors(request: Request): Record<string, string> {
-  const origin = request.headers.get("Origin") || "";
-  if (
-    origin !== new URL(request.url).origin &&
-    !allowedOrigins.some((pattern) => pattern.test(origin))
-  )
-    return {};
-  return {
-    "Access-Control-Allow-Origin": origin,
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type",
-    "Access-Control-Max-Age": "86400",
-    Vary: "Origin",
-  };
-}
-
-function json(request: Request, status: number, body: unknown) {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: {
-      "Content-Type": "application/json; charset=utf-8",
-      "Cache-Control": "no-store",
-      ...cors(request),
-    },
-  });
-}
 
 function github(env: SubmitEnv, path: string, init: RequestInit = {}) {
   return fetch((env.GITHUB_API || "https://api.github.com") + path, {
@@ -92,7 +60,7 @@ async function verifyTurnstile(env: SubmitEnv, token: string, ip: string) {
 
 // Best effort: the Cache API is per data center, which is enough to stop bursts.
 async function overLimit(ip: string) {
-  const cache = (caches as unknown as { default: Cache }).default;
+  const cache = edgeCache();
   const key = new Request("https://rate-limit.invalid/submit/" + encodeURIComponent(ip));
   const hit = await cache.match(key);
   const count = hit ? Number(await hit.text()) || 0 : 0;
@@ -135,23 +103,20 @@ async function existingIssue(env: SubmitEnv, repo: string, url: string) {
 }
 
 export async function handleSubmit(request: Request, env: SubmitEnv): Promise<Response> {
-  if (request.method === "OPTIONS")
-    return new Response(null, { status: 204, headers: cors(request) });
+  if (request.method === "OPTIONS") return preflight(request);
   if (request.method === "GET" || request.method === "HEAD")
     return json(request, 200, {
       enabled: !!(env.GITHUB_TOKEN && env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY),
       siteKey: env.TURNSTILE_SITE_KEY || null,
     });
   if (request.method === "POST") return submit(request, env);
-  return new Response(null, { status: 405, headers: { Allow: "GET, HEAD, POST, OPTIONS" } });
+  return wrongMethod();
 }
 
 async function submit(request: Request, env: SubmitEnv) {
   if (!env.GITHUB_TOKEN || !env.TURNSTILE_SECRET_KEY)
     return json(request, 503, { error: "在线提交暂未开放，请到 GitHub 提交 Issue" });
-  const origin = request.headers.get("Origin");
-  if (origin && !Object.keys(cors(request)).length)
-    return json(request, 403, { error: "来源不被允许" });
+  if (foreign(request)) return json(request, 403, { error: "来源不被允许" });
   if (Number(request.headers.get("Content-Length") || 0) > 8192)
     return json(request, 413, { error: "内容过长" });
 

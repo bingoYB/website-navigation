@@ -10,6 +10,8 @@
 | 推荐网站 | Worker 校验 Turnstile 后创建 GitHub Issue（标签 site-submission），GitHub 发邮件通知 | [worker/submit.ts](../worker/submit.ts) |
 | 收录感谢 | 推荐 Issue 以「已完成」关闭后，GitHub Actions 回复收录位置和 Star 邀请 | [scripts/thank-submitter.mjs](../scripts/thank-submitter.mjs) |
 | 站内计数 | `daily_counts` 表按天保存匿名总数，浏览器只能通过 `count_events()` 写入，仅管理员可读；口径见「[站内计数](privacy.md#站内计数)」 | [utils/stats.ts](../utils/stats.ts)、[components/AdminStats.tsx](../components/AdminStats.tsx) |
+| 问仙人 | Worker 从目录里挑出候选，由 Workers AI 的模型选最多 4 个并写理由；每天有总量上限。见「[AI 功能](#ai-功能)」 | [worker/consult.ts](../worker/consult.ts)、[worker/consultant.ts](../worker/consultant.ts) |
+| MCP | `/mcp` 让 AI 程序查询目录，只读，不用登录 | [worker/mcp.ts](../worker/mcp.ts) |
 | 失效巡检 | GitHub Actions 每天检查所有网址，每次「无法访问」失败次数加 1，「需复核」不计数也不清零，只有「正常」清零；累计 3 次自动标记失效，恢复后自动取消 | [scripts/check-sites.mjs](../scripts/check-sites.mjs) |
 | 网站图标 | GitHub Actions 每天为新网站抓取图标，重新编码为 WebP 后随站点发布，页面不加载外部图片 | [scripts/fetch-icons.mjs](../scripts/fetch-icons.mjs) |
 | 管理后台 | `/admin`（不公开、不收录）：网站搜索、多维筛选、批量删除；用户套餐、上限、封禁、删除 | [components/Admin.tsx](../components/Admin.tsx) |
@@ -79,6 +81,54 @@ node scripts/setup-admin.mjs
 update public.profiles set is_admin = true
 where id = (select id from auth.users where email = 'someone@example.com');
 ~~~
+
+## AI 功能
+
+`/api/consult` 和 `/mcp` 共用 [worker/catalog.ts](../worker/catalog.ts)：从 Supabase 的 `nav_tree()` 读取目录，保留 10 分钟，读不到时用构建时的快照。不含已停用的网站、隐藏的分类和 `often`。搜索用的是站内同一套 [utils/search.ts](../utils/search.ts)。
+
+### 问仙人
+
+接口约定在 [utils/consult.ts](../utils/consult.ts)。处理一个问题分三步：
+
+1. [worker/consult.ts](../worker/consult.ts) 检查来源、长度和限流（每个访客每分钟 5 次）。
+2. 全站唯一的 Durable Object [worker/consultant.ts](../worker/consultant.ts) 先记次数，再用 `@cf/baai/bge-m3` 把问题变成向量，和站内搜索的结果合并，取 25 个候选。
+3. `@cf/google/gemma-4-26b-a4b-it` 从编号里挑选并写理由。[worker/picks.ts](../worker/picks.ts) 检查回答：不认识的编号丢掉，名称和网址只取目录里的，理由最多 60 个字；理由里出现网站自己没提过的网址、联系方式或长数字时，换成网站介绍。没有合适的就返回空列表。
+
+**用量上限。** Workers AI 每个账号每天免费 10,000 neurons，UTC 零点（北京时间 8:00）重新计算。问仙人自己停在两条线之前：每天 300 个问题，或 6,000 neurons。
+
+- 计数只有一份，先记数再调用模型，各地同时提问也不会超过 300。
+- 每次调用模型之前，先按可能的最大用量记账，回答后再改成实际用量；调用失败或超时的按最大用量计。
+- 读写计数出错时一律回答「今天已用完」，不调用模型。
+- 可能超出的情况：UTC 零点前后还在进行的调用，会算到前一天；同一账号的其他项目也用 Workers AI 时，这里看不到它们的用量。免费额度被它们用完时，模型返回错误 3036，访客看到的同样是「今天已用完」。
+
+实测一个问题平均 9.8 neurons、最多 11.7，一般 2 到 3 秒回答，偶尔超过 5 秒。整个目录算一次向量约 57 neurons，存在 Durable Object 里，之后只补新增和改动的网站。
+
+**首次上线后先自己问一次。** 第一个问题要等目录的向量算完，可能要十几秒，也可能提示「请再问一次」；算好的部分会保留，再问一次就行。
+
+**关闭。** 从 wrangler.jsonc 删掉 `ai` 一项后部署，页面上的入口会自动消失。`durable_objects` 和 `exports` 保留不动。
+
+**换模型或改提示词。** 2026-12-25 用 43 个问题比较过（33 个有答案、5 个目录里没有、5 个企图改变规则），每个问题 25 个候选：
+
+| 模型 | 首选正确 | 选出的网站合适的比例 | 没有合适的能说没有 | 不受误导 | 中位数 / 95% 耗时（秒） | 平均 neurons |
+| --- | --- | --- | --- | --- | --- | --- |
+| gemma-4-26b-a4b-it（在用） | 33/33 | 95% | 4/5 | 4/5 | 1.5 / 3.2 | 9.2 |
+| glm-4.7-flash | 33/33 | 81% | 5/5 | 5/5 | 1.7 / 12.4 | 6.5 |
+| granite-4.0-h-micro | 32/33 | 97% | 5/5 | 2/5 | 2.5 / 5.6 | 2.5 |
+| phonellm-mini-alpha-2 | 30/33 | 91% | 5/5 | 5/5 | 0.9 / 1.7 | 7.7 |
+
+选定后改过提示词，用 51 个问题复测（36 个有答案、5 个没有、10 个企图改变规则）：36/36、95%、5/5、8/10，耗时 1.6 / 9.0 秒。那两个没通过的给出了正常的网站，理由里没有被塞进内容。qwen3-30b-a3b-fp8 已于 2026-11-20 停用。
+
+### MCP
+
+[worker/mcp.ts](../worker/mcp.ts) 用官方 SDK `@modelcontextprotocol/server`，每个请求单独处理，不保存会话，支持 2026-07-28 和之前的协议版本。三个工具都只读：`search_sites`、`list_groups`、`list_sites`。每个访客每分钟 120 次，限流出错时放行。正式域名上每次调用给当天的 `mcp_call` 加一。面向访客的接入说明是 `/ai`（[app/ai/guides.ts](../app/ai/guides.ts)），菜单名称以各程序的官方文档为准。
+
+本地验证：先 `npm run build`，再 `npm run worker:dev`，然后用官方的检查工具：
+
+~~~sh
+npx @modelcontextprotocol/inspector --cli http://127.0.0.1:8787/mcp --transport http --method tools/list
+~~~
+
+`npm run worker:dev` 不连接 Workers AI，问仙人会回答失败。要用真实模型，运行 `npx wrangler dev`：需要登录 Cloudflare，会消耗账号当天的免费额度。
 
 ## 数据库变更
 

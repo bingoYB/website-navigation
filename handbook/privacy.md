@@ -4,7 +4,7 @@
 
 ## 百度统计
 
-沿用百度统计。浏览器启用 DNT 或 GPC 时不加载统计脚本。新增的 navigation 事件仅使用固定标签，记录页面类型、搜索提交、提交时无本地结果和出站点击，不附带搜索文本、目标 URL 或用户标识。页面类型标签由 [utils/events.ts](../utils/events.ts) 的 `pageLabel()` 按路由给出：`home`、`category`、`detail`（指南页）、`topic`、`article`、`personal`（`/me`）、`about`、`start`、`promote`。百度统计自身的访问数据由其脚本处理。搜索引擎、天色和侧栏等偏好保存在本地，原有 Bing 联想会将输入内容发送到 Bing，失败或超时不影响本地检索。
+沿用百度统计。浏览器启用 DNT 或 GPC 时不加载统计脚本。新增的 navigation 事件仅使用固定标签，记录页面类型、搜索提交、提交时无本地结果和出站点击，不附带搜索文本、目标 URL 或用户标识。页面类型标签由 [utils/events.ts](../utils/events.ts) 的 `pageLabel()` 按路由给出：`home`、`category`、`detail`（指南页）、`topic`、`article`、`personal`（`/me`）、`about`、`start`、`promote`、`ask`、`ai`。百度统计自身的访问数据由其脚本处理。搜索引擎、天色和侧栏等偏好保存在本地，原有 Bing 联想会将输入内容发送到 Bing，失败或超时不影响本地检索。
 
 ## 站内计数
 
@@ -38,3 +38,17 @@
 问路签当天最后抽到的签号写在 localStorage 的 `ask.v1`，只有日期和号码，第二天不再使用，也不会上传。统计只记抽签的次数，不记抽到哪一支。
 
 登录后，账号邮箱和收藏保存在 Supabase，收藏只有本人可读写。自定义收藏属于个人数据，不产生任何带内容的统计事件。未登录的访客只会向 Supabase 请求公开的导航数据，不加载登录脚本。推荐网站的内容会公开发布为 GitHub Issue，表单提示用户不要填写个人信息；人机验证由 Cloudflare Turnstile 完成。
+
+## AI 功能
+
+| 场景 | 内容去了哪里 | 我们保存什么 |
+| --- | --- | --- |
+| 问仙人 | 访客提问时，问题经 Worker 发给 Cloudflare Workers AI 的两个模型：一个算向量，一个从候选网站里挑选并写理由 | 当天的提问次数和用量。问题和回答都不保存，也不写日志 |
+| 交给秘塔、Kimi、ChatGPT | 打开对方网站，地址里带上访客输入的文字，之后按对方的规则处理 | 只记一次固定标签（`search` 的 `ai`） |
+| AI 程序通过 `/mcp` 查询 | 查询词由 Worker 在目录里查找，不发给第三方 | 只记一次 `mcp_call` |
+
+- 问仙人的问题只存在于处理请求的内存里。代码不能把它写进存储、日志或错误信息；模型报错时的文字可能引用原文，所以只记错误码（[worker/consultant.ts](../worker/consultant.ts)）。单元测试会检查这一点。
+- 存储里有目录网站的向量，键是网站自己的名称和介绍，不含访客的内容。
+- [Workers AI 的数据说明](https://developers.cloudflare.com/workers-ai/platform/data-usage/)（2026-12-25 查阅）：标准推理不保留输入和输出，法律和安全方面有少数例外；不用客户内容训练模型；会保留大小、token 数、时间等运行数据。两个模型的页面都标明由 Cloudflare 托管、零数据保留。换模型时要重新核对。
+- Worker 开着运行日志（`observability`），每次请求会记下地址、方法、请求头和状态码，请求头里可能有访客 IP，最多保留 7 天。请求正文和返回内容不在日志里。
+- 限流按 IP 计数（IPv6 按 /64 网段），由 Cloudflare 的限流绑定处理，我们不保存 IP。

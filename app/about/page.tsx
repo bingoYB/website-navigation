@@ -147,6 +147,29 @@ export default function About() {
               ：输入的内容会发送到 Bing 以获取联想词。
             </li>
             <li>
+              <strong>问仙人</strong>
+              ：你提问时，那句话会发给 Cloudflare Workers AI
+              的模型，用来挑网站和写理由。我们不保存这句话，也不写进日志。按
+              Cloudflare
+              的说明，提问和回答处理完就不再保留（法律和安全要求的少数情况除外），也不用来训练模型。
+            </li>
+            <li>
+              <strong>交给其他 AI</strong>
+              ：选择用秘塔、Kimi 或 ChatGPT
+              时，会打开对方的网站并带上你输入的文字，之后由对方按自己的规则处理。
+            </li>
+            <li>
+              <strong>在 AI 里用仙人指路</strong>
+              ：<IntentLink href="/ai">接进 AI 程序</IntentLink>
+              后，它每查一次，我们只给当天的总次数加一，不记查了什么、是谁查的。
+            </li>
+            <li>
+              <strong>运行日志</strong>
+              ：问仙人、AI 程序的查询和推荐网站由 Cloudflare Workers
+              处理，它的日志会保留请求的时间、地址等信息，可能包括 IP，最多 7
+              天，不包含你填写的内容。
+            </li>
+            <li>
               <strong>推荐网站</strong>
               ：填写的内容会公开为 GitHub Issue，人机验证由 Cloudflare Turnstile
               完成。

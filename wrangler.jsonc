@@ -1,5 +1,5 @@
-// Cloudflare Workers configuration: static export in docs/ plus the
-// recommendation endpoint. Settings and release steps: handbook/deployment.md
+// Cloudflare Workers configuration: static export in docs/ plus the endpoints
+// in worker/. Settings and release steps: handbook/deployment.md
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "website-navigation",
@@ -19,9 +19,29 @@
     "SUPABASE_URL": "https://krrmxshtpajvvpuxddvw.supabase.co",
     "SUPABASE_PUBLISHABLE_KEY": "sb_publishable_dQscRtRhDPpVgLjbS4T88g_L1ra3dkC"
   },
+  // 问仙人 (worker/consult.ts). Without the ai or the CONSULTANT binding it
+  // reports itself as off. There is no local version of the models: with
+  // npm run worker:dev questions fail, plain wrangler dev needs a login and uses
+  // the free allocation of the account.
+  "ai": { "binding": "AI" },
+  // One object for all visitors: it keeps the daily budget and the embeddings.
+  // The first deploy creates it.
+  "durable_objects": {
+    "bindings": [{ "name": "CONSULTANT", "class_name": "Consultant" }]
+  },
+  "exports": {
+    "Consultant": { "type": "durable-object", "storage": "sqlite" }
+  },
+  // Requests per visitor and minute, counted in each Cloudflare location. The
+  // ids only have to be unique in the account.
+  "ratelimits": [
+    { "name": "CONSULT_LIMIT", "namespace_id": "87101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "MCP_LIMIT", "namespace_id": "87102", "simple": { "limit": 120, "period": 60 } }
+  ],
   "workers_dev": true,
   "preview_urls": true,
-  // Branch previews get no variables or secrets: their form stays disabled.
+  // Branch previews get no variables, secrets or bindings: the form and 问仙人
+  // stay disabled, and /mcp answers from the snapshot.
   "previews": {},
   "observability": { "enabled": true }
 }
