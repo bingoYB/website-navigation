@@ -28,8 +28,12 @@
   "articles/obs-studio": "OBS Studio 是什么？免费录屏和直播软件，附黑屏、没声音的解决办法",
   "articles/obsidian": "Obsidian 是什么？笔记存在本地的双链笔记，附多设备同步方法",
   "articles/ollama": "Ollama 是什么？在自己电脑上运行大模型，需要多大内存",
+  "articles/penpot": "Penpot 是什么？免费开源的在线 UI 设计工具，能不能替代 Figma",
   "articles/photopea": "Photopea 是什么？在浏览器里编辑 PSD 的免费在线修图工具",
+  "articles/qwerty-learner": "Qwerty Learner 是什么？边打字边背单词的免费网站，四六级词库怎么选",
   "articles/regex101": "regex101 是什么？在线测试正则表达式，附中文匹配对照表",
   "articles/squoosh": "Squoosh 是什么？在浏览器本地压缩图片的开源工具",
+  "articles/stellarium-web": "Stellarium Web 是什么？打开网页就能看今晚的星空，附星体英文名",
+  "articles/windy": "Windy 是什么？看风力、台风路径和天气雷达的地图，附风级换算",
   "ask": "问路签"
 }
