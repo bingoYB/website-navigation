@@ -14,6 +14,7 @@
     "typecheck": "tsc --noEmit",
     "check:links": "node scripts/check-links.mjs",
     "catalog:pull": "node scripts/pull-catalog.mjs",
+    "keywords:missing": "node scripts/keywords-missing.mjs",
     "icons:fetch": "node scripts/fetch-icons.mjs"
   },
   "dependencies": {
