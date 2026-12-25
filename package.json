@@ -7,16 +7,18 @@
     "prebuild": "node scripts/pull-catalog.mjs --optional",
     "build": "next build",
     "start": "serve docs -l 3009",
-    "worker:dev": "wrangler dev",
+    "worker:dev": "wrangler dev --local",
     "lint": "eslint .",
     "test": "jest",
     "verify:export": "node scripts/verify-export.mjs",
     "typecheck": "tsc --noEmit",
     "check:links": "node scripts/check-links.mjs",
     "catalog:pull": "node scripts/pull-catalog.mjs",
+    "keywords:missing": "node scripts/keywords-missing.mjs",
     "icons:fetch": "node scripts/fetch-icons.mjs"
   },
   "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
     "@radix-ui/react-popover": "^1.4.1",
     "@supabase/supabase-js": "^2.120.1",
     "cmdk": "^1.1.1",
@@ -29,6 +31,7 @@
     "zustand": "^5"
   },
   "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
     "@testing-library/dom": "^10",
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^16",
