@@ -1,5 +1,5 @@
 // Reply to an accepted recommendation: thank the submitter, say where the site is
-// listed, and ask for a star, naming the current count.
+// listed, and ask for a star.
 //
 // Usage: node scripts/thank-submitter.mjs <issue number> [--dry-run]
 // Env:   GITHUB_TOKEN       required to post (Issues: write); without it the run is a dry run
@@ -58,8 +58,7 @@ async function main() {
   const listing = findListing(issueUrls(issue.body), await catalog());
   if (!listing) return skip("its site is not in the catalog");
 
-  const { stargazers_count: stars } = await github("");
-  const body = thanksComment(listing, repo, stars);
+  const body = thanksComment(listing, repo);
   if (dryRun) return console.log("Dry run, nothing posted:\n\n" + body);
   const comment = await github(thread + "/comments", {
     method: "POST",

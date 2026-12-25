@@ -23,12 +23,43 @@
   flex: none;
   border-radius: 13px;
 }
-/* Beside the full-width primary button once a recommendation is sent. */
-.form > .submit-star {
-  height: 46px;
-  flex: none;
-  justify-content: center;
+/* The ask for a star in the recommend dialog. */
+.star-ask {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4px 7px;
+  padding: 11px 14px 12px;
+  font-size: 13.5px;
+  background: color-mix(in srgb, var(--tint) 50%, var(--paper));
+  border: 1px solid color-mix(in srgb, #dd9426 34%, transparent);
   border-radius: 13px;
+  transition: border-color 0.18s;
+}
+.star-ask:hover {
+  border-color: #dd9426;
+}
+.star-ask > svg {
+  color: #dd9426;
+  fill: currentColor;
+}
+.star-ask a {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.star-ask a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.star-ask p {
+  grid-column: 1 / -1;
+  font-size: 13px;
+  color: var(--muted);
 }
 .field {
   display: flex;

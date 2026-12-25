@@ -55,10 +55,10 @@ node scripts/setup-secrets.mjs
 
 审核通过时，先在管理后台添加网站，再把 Issue 以「已完成」（Close as completed）关闭。[submission-thanks.yml](../.github/workflows/submission-thanks.yml) 会确认网站已在目录里，然后回复收录位置和 Star 邀请，每个 Issue 只回复一次。
 
-- 不回复：以「未计划」（Close as not planned）关闭的 Issue、不是推荐网站的 Issue、机器人创建的 Issue，以及站内提交的 Issue。站内提交都由站长的 token 创建，回复通知不到推荐人，Star 入口放在提交成功页。
+- 不回复：以「未计划」（Close as not planned）关闭的 Issue、不是推荐网站的 Issue、机器人创建的 Issue，以及站内提交的 Issue。站内提交都由站长的 token 创建，回复通知不到推荐人，所以推荐弹窗里也放了求 Star 的卡片，填表和提交成功两屏都有（[components/Submit.tsx](../components/Submit.tsx) 的 `StarAsk`）。
 - 先关闭后添加网站的，添加后在 Actions 页面手动运行「Thank submitters」，填写 Issue 编号。
 - 本地预览回复内容，不会发布：`node scripts/thank-submitter.mjs <Issue 编号> --dry-run`。
-- 回复文案在 [scripts/thanks-lib.cjs](../scripts/thanks-lib.cjs)：先说收录在哪里，再报出当前的 Star 数，直接求一个 Star。只能请对方自己点，不能替对方点，也不能和收录挂钩：GitHub 禁止自动刷 Star。
+- 回复文案在 [scripts/thanks-lib.cjs](../scripts/thanks-lib.cjs)：先说收录在哪里，再说明项目目前 Star 还不多、点了对双方都有好处，直接求一个 Star，不写具体数字。只能请对方自己点，不能替对方点，也不能和收录挂钩：GitHub 禁止自动刷 Star。
 
 ## 管理后台
 
