@@ -92,7 +92,7 @@ where id = (select id from auth.users where email = 'someone@example.com');
 
 1. [worker/consult.ts](../worker/consult.ts) 检查来源、长度和限流（每个访客每分钟 5 次）。
 2. 全站唯一的 Durable Object [worker/consultant.ts](../worker/consultant.ts) 先记次数，再用 `@cf/baai/bge-m3` 把问题变成向量，和站内搜索的结果合并，取 25 个候选。
-3. `@cf/google/gemma-4-26b-a4b-it` 从编号里挑选并写理由。[worker/picks.ts](../worker/picks.ts) 检查回答：不认识的编号丢掉，名称和网址只取目录里的，理由最多 60 个字；理由里出现网站自己没提过的网址、联系方式或长数字时，换成网站介绍。没有合适的就返回空列表。
+3. `@cf/google/gemma-4-26b-a4b-it` 从编号里挑选并写理由。[worker/picks.ts](../worker/picks.ts) 检查回答：不认识的编号丢掉，名称和网址只取目录里的，理由最多 60 个字；理由里出现网站自己没提过的网址、联系方式或长数字时，换成网站介绍。没有合适的就返回空列表。模型 4 秒还没回答时再问一次，先到的算数。
 
 **用量上限。** Workers AI 每个账号每天免费 10,000 neurons，UTC 零点（北京时间 8:00）重新计算。问仙人自己停在两条线之前：每天 300 个问题，或 6,000 neurons。
 
@@ -101,7 +101,7 @@ where id = (select id from auth.users where email = 'someone@example.com');
 - 读写计数出错时一律回答「今天已用完」，不调用模型。
 - 可能超出的情况：UTC 零点前后还在进行的调用，会算到前一天；同一账号的其他项目也用 Workers AI 时，这里看不到它们的用量。免费额度被它们用完时，模型返回错误 3036，访客看到的同样是「今天已用完」。
 
-实测一个问题平均 9.8 neurons、最多 11.7，一般 2 到 3 秒回答，偶尔超过 5 秒。整个目录算一次向量约 57 neurons，存在 Durable Object 里，之后只补新增和改动的网站。
+实测一次回答平均 9.8 neurons、最多 11.7，再问一次就是两份。2026-12-26 用 36 个问题连续问（同时 4 个）：全部答出，中位数 4.0 秒，90% 在 7.4 秒内，最慢 10.4 秒，约四成问了两次。单次调用有一成超过 10 秒，所以不能只等一次。整个目录算一次向量约 57 neurons，存在 Durable Object 里，之后只补新增和改动的网站。
 
 **首次上线后先自己问一次。** 第一个问题要等目录的向量算完，可能要十几秒，也可能提示「请再问一次」；算好的部分会保留，再问一次就行。
 

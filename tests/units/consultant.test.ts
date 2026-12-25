@@ -189,8 +189,8 @@ test("the budget of the day ends before the free allocation does", async () => {
   expect(await late.object.answer(question)).toBe("daily");
   expect(late.calls("messages")).toEqual([]);
   expect(calls("text")).toEqual([]);
-  // Even with every question at its worst.
-  expect(questionsPerDay * 12).toBeLessThan(neuronsPerDay);
+  // Even when the model is asked twice for every other question.
+  expect(questionsPerDay * 12 * 1.5).toBeLessThan(neuronsPerDay);
   expect(neuronsPerDay).toBeLessThan(10_000);
 });
 
@@ -226,8 +226,45 @@ test("does not wait for a model that hangs", async () => {
   jest.useFakeTimers();
   const hanging = start({ write: () => new Promise(() => {}) });
   const answer = hanging.object.answer(question);
-  await jest.advanceTimersByTimeAsync(10_001);
+  await jest.advanceTimersByTimeAsync(20_000);
   expect(await answer).toBe("failed");
+  expect(hanging.calls("messages")).toHaveLength(2);
+});
+
+test("asks a second time when the first answer is slow, and takes the one that comes first", async () => {
+  jest.useFakeTimers();
+  const good = '{"picks":[{"n":1,"reason":"适合你"}]}';
+  let asked = 0;
+  const { object, calls } = start({
+    write: () => (++asked === 1 ? new Promise(() => {}) : good),
+  });
+  const answer = object.answer(question);
+  await jest.advanceTimersByTimeAsync(3900);
+  expect(calls("messages")).toHaveLength(1);
+  await jest.advanceTimersByTimeAsync(200);
+  expect(await answer).toHaveLength(1);
+  expect(calls("messages")).toHaveLength(2);
+});
+
+test("a second call that fails does not spoil a slow first answer", async () => {
+  jest.useFakeTimers();
+  const good = '{"picks":[{"n":1,"reason":"适合你"}]}';
+  let asked = 0;
+  const { object } = start({
+    write: () =>
+      ++asked === 1
+        ? new Promise((done) => setTimeout(() => done(good), 6000))
+        : Promise.reject(new Error("3040: Capacity temporarily exceeded")),
+  });
+  const answer = object.answer(question);
+  await jest.advanceTimersByTimeAsync(6100);
+  expect(await answer).toHaveLength(1);
+});
+
+test("a call that fails at once is not repeated", async () => {
+  const { object, calls } = start({ write: () => Promise.reject(new Error("3040: Capacity")) });
+  expect(await object.answer(question)).toBe("failed");
+  expect(calls("messages")).toHaveLength(1);
 });
 
 test("the question reaches neither the storage nor the log", async () => {
