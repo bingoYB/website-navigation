@@ -251,8 +251,19 @@ function verifyPage(source, canonical, route) {
     return;
   }
   const entity = page.mainEntity;
-  if (route === "start") {
+  if (route === "start" || route === "ai") {
     verifyCrumbs(doc, page, route);
+    for (const link of doc.querySelectorAll('.toc a[href^="#"]')) {
+      const id = link.getAttribute("href").slice(1);
+      assert.ok(doc.getElementById(id), "Missing /" + route + "#" + id);
+    }
+    if (route === "ai") {
+      // The address to copy, and the same one in what people paste.
+      const address = canonicalOrigin + "/mcp";
+      assert.equal(textOf(doc.querySelector(".copy-box code")), address);
+      for (const code of doc.querySelectorAll("pre code"))
+        assert.ok(code.textContent.includes(address), "Wrong address " + route);
+    }
     assert.equal(entity["@type"], "HowTo");
     const sections = doc.querySelectorAll(".content-body section");
     assert.equal(entity.step.length, sections.length, route);
@@ -387,6 +398,7 @@ for (const route of [
   "articles",
   "ask",
   "start",
+  "ai",
   "about",
   "promote",
 ]) {

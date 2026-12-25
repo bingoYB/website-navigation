@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...categories.map((tab) => "/nav/" + tab.id),
     "/ask",
     "/start",
+    "/ai",
     "/about",
     ...(promotion ? ["/promote"] : []),
   ]
