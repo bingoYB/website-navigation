@@ -49,6 +49,24 @@ type Status =
   | { kind: "error"; message: string; issue?: string }
   | { kind: "done"; issue: string };
 
+/** The ask for a star, on the form and after sending. Its link covers the card. */
+function StarAsk() {
+  return (
+    <div className="star-ask">
+      <Star size={16} aria-hidden="true" />
+      <strong>互惠互利，求个 Star</strong>
+      <a href={repoUrl} target="_blank" rel="noreferrer" aria-label="去点一个 Star">
+        去点一个
+        <ArrowUpRight size={14} aria-hidden="true" />
+      </a>
+      <p>
+        仙人指路是 GitHub 上的开源项目，目前 Star 还不多。Star
+        越多越容易被看到，你推荐的网站也能多一些曝光。不点也不影响审核。
+      </p>
+    </div>
+  );
+}
+
 /** The dialog itself; components/SubmitHost.tsx loads it on first use. */
 export default function Submit({ request }: { request: SubmitRequest }) {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -178,14 +196,7 @@ export default function Submit({ request }: { request: SubmitRequest }) {
                 。
               </p>
             )}
-            <p className="form-note">
-              顺便求个 Star：仙人指路是个人维护的开源项目，知道它的人还不多。Star
-              越多越容易被看到，你推荐的网站也能多一些曝光。
-            </p>
-            <a className="outline submit-star" href={repoUrl} target="_blank" rel="noreferrer">
-              <Star size={16} aria-hidden="true" />
-              去 GitHub 点个 Star
-            </a>
+            <StarAsk />
             <button className="primary" onClick={() => dialog.current.close()}>
               完成
             </button>
@@ -196,6 +207,7 @@ export default function Submit({ request }: { request: SubmitRequest }) {
             // A prefilled open starts from fresh fields; a plain open keeps what was typed.
             key={prefill ? "prefill-" + prefill.id : "blank"}
           >
+            <StarAsk />
             <p className="form-note">
               推荐内容会以 Issue 形式公开在 GitHub，请勿填写联系方式等个人信息。
             </p>

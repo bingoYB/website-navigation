@@ -72,15 +72,14 @@ test("the listing is found by address, then by an unambiguous host", () => {
   expect(found()).toBeNull();
 });
 
-test("the reply names the listing and asks for a star with the current count", () => {
-  const listing = { name: "a*b @team", category: tree[1] };
-  const text = thanksComment(listing, repo, 37);
+test("the reply names the listing and asks for a star without quoting a number", () => {
+  const text = thanksComment({ name: "a*b @team", category: tree[1] }, repo);
   expect(text.startsWith(MARKER)).toBe(true);
   expect(text).toContain("a\\*b @\u200bteam");
   expect(text).toContain("https://nav.imbingo.top/nav/tools");
   expect(text).toContain(`(${repoUrl})`);
-  expect(text).toContain("目前只有 37 个 Star");
+  expect(text).toContain("目前 Star 还不多");
+  expect(text).toContain("互惠互利");
   expect(text).toContain("收录不受影响");
-  // "Only" would sound wrong once the project is well known.
-  expect(thanksComment(listing, repo, 1000)).not.toContain("只有");
+  expect(text).not.toMatch(/\d\s*个 Star/);
 });

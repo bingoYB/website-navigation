@@ -74,21 +74,17 @@ const md = (text) =>
     .replace(/[|\\`*_[\]<>]/g, "\\$&")
     .replace(/@/g, "@\u200b");
 
-/** Above this the count no longer shows that the project needs help. */
-const FEW_STARS = 1000;
-
 /** Where the site is listed, then a plain request for a star: it helps both sides. */
-function thanksComment(listing, repo, stars) {
+function thanksComment(listing, repo) {
   const { category } = listing;
   const name = `「${md(listing.name)}」`;
-  const count = stars < FEW_STARS ? `目前只有 ${stars} 个 Star，` : "";
   return [
     MARKER,
     `感谢推荐！${name}已经收录，可以在[仙人指路 · ${category.title}](${SITE}/nav/${category.id})找到。`,
     "",
     "**顺便求个 ⭐ Star**",
     "",
-    `仙人指路是个人维护的开源项目，${count}知道它的人还不多。Star 越多，项目在 GitHub 上越容易被看到，来逛的人多了，${name}也能多一些曝光。`,
+    `仙人指路是个人维护的开源项目，目前 Star 还不多。Star 越多，项目在 GitHub 上越容易被看到，来逛的人多了，${name}也能多一些曝光。`,
     "",
     `互惠互利的事，欢迎[到项目主页点一个 Star](https://github.com/${repo})。不点也没关系，收录不受影响。`,
     "",
