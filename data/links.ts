@@ -18,22 +18,22 @@ export const friends: FriendLink[] = [
     url: "https://bingoyb.github.io/ham_home/",
   },
   {
-    name: "Bingo Blog",
-    note: "站长的学习博客",
-    desc: "站长的技术学习笔记。",
-    url: "https://bingoyb.github.io/learn-blog/dist/",
+    name: "Bingo 有影子",
+    note: "站长的个人博客",
+    desc: "站长的个人博客：日记、不定期周刊、技术笔记和技术标准译注，每篇都标明有几成是活人写的。",
+    url: "https://blog.imbingo.top/",
   },
   {
     name: "桌面日历时钟",
     note: "全屏时钟与天气",
     desc: "把闲置的屏幕变成时钟，时间、天气和日历放在一页。",
-    url: "https://desktop-datetime.pages.dev/",
+    url: "https://desktop-datetime.imbingo.top/",
   },
   {
     name: "TomaFlow",
     note: "番茄钟",
     desc: "打开网页就能用的番茄钟，也可以安装成应用。",
-    url: "https://tomaflow.pages.dev/",
+    url: "https://tomaflow.imbingo.top/",
   },
 ];
 
