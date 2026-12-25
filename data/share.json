@@ -10,11 +10,16 @@
   "topics/pdf-tools": "免费在线 PDF 与文档转换工具合集",
   "topics/ppt-templates": "免费 PPT 模板网站推荐：哪里下载、能不能商用、要不要署名",
   "topics/video-audio-tools": "录屏、剪视频、转格式、去人声：免费视频音频工具推荐",
+  "articles/bitwarden": "Bitwarden 是什么？免费的开源密码管理器，注册前先看这几点",
   "articles/doc2x": "Doc2X 是什么？把带公式和表格的 PDF 转成 Markdown、Word",
+  "articles/drawio": "draw.io 是什么？免费在线画流程图、架构图，导出和保存方法",
   "articles/excalidraw": "Excalidraw 是什么？免注册的手绘风格在线白板",
   "articles/localsend": "LocalSend 是什么？手机和电脑局域网互传文件的开源工具",
   "articles/notebooklm": "NotebookLM 是什么？资料问答笔记，现名 Gemini Notebook",
+  "articles/obsidian": "Obsidian 是什么？笔记存在本地的双链笔记，附多设备同步方法",
+  "articles/ollama": "Ollama 是什么？在自己电脑上运行大模型，需要多大内存",
   "articles/photopea": "Photopea 是什么？在浏览器里编辑 PSD 的免费在线修图工具",
+  "articles/regex101": "regex101 是什么？在线测试正则表达式，附中文匹配对照表",
   "articles/squoosh": "Squoosh 是什么？在浏览器本地压缩图片的开源工具",
   "ask": "问路签"
 }
