@@ -110,6 +110,7 @@ test("landing pages are the site's own routes", () => {
     "/me",
     "/about",
     "/ask",
+    "/ai",
     "/start",
     "/promote",
     "/topics",
@@ -384,6 +385,7 @@ test("the database accepts every label the site can send", () => {
     "/me",
     "/about",
     "/ask",
+    "/ai",
     "/start",
     "/promote",
   ])

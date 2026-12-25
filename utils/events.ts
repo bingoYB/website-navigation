@@ -26,7 +26,8 @@ export type PageLabel =
   | "about"
   | "start"
   | "promote"
-  | "ask";
+  | "ask"
+  | "ai";
 
 export type Action =
   | "favorite_add"
@@ -37,7 +38,12 @@ export type Action =
   | "start_open"
   | "promote_mail"
   | "ask_draw"
-  | "ask_picture";
+  | "ask_picture"
+  | "consult"
+  | "consult_none"
+  | "consult_open"
+  | "ai_prompt"
+  | "mcp_copy";
 
 /** Fixed page_view label for a route (pathname without the base path). */
 export function pageLabel(pathname: string): PageLabel {
@@ -50,6 +56,7 @@ export function pageLabel(pathname: string): PageLabel {
   if (/^\/start\/?$/.test(pathname)) return "start";
   if (/^\/promote\/?$/.test(pathname)) return "promote";
   if (/^\/ask\/?$/.test(pathname)) return "ask";
+  if (/^\/ai\/?$/.test(pathname)) return "ai";
   return "home";
 }
 
@@ -57,7 +64,8 @@ export function pageLabel(pathname: string): PageLabel {
 export function track(event: "ad_view" | "ad_click", label: PlacementId): void;
 export function track(
   event: "page_view" | "search" | "search_no_result" | "outbound_click",
-  label?: PageLabel | "local" | "engine",
+  // "ai": the text was handed to an AI assistant, see utils/engines.ts.
+  label?: PageLabel | "local" | "engine" | "ai",
 ): void;
 // First-party counters only, not sent to Baidu. A favorite_change has no total
 // of its own: it marks the visitor as active.

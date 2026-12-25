@@ -2,14 +2,22 @@ import type { Site } from "../data/schema";
 
 const normalize = (s: string) => s.normalize("NFKC").toLowerCase().trim();
 
-export function createSearch(sites: Site[]) {
+/** keywordsOf: extra words per site address, see data/keywords.ts. */
+export function createSearch(
+  sites: Site[],
+  keywordsOf: (url: string) => string = () => "",
+) {
   const unique = new Map(
     sites.filter((site) => !site.disabled).map((site) => [site.url, site]),
   );
   const index = Array.from(unique.values(), (site) => ({
     site,
     name: normalize(site.name),
-    text: normalize([site.name, site.url, site.desc, site.tag].join(" ")),
+    text: normalize(
+      [site.name, site.url, site.desc, site.tag, keywordsOf(site.url)].join(
+        " ",
+      ),
+    ),
   }));
   return (query: string) => {
     const key = normalize(query);
