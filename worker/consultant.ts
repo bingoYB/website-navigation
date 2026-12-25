@@ -16,7 +16,8 @@ export type ConsultantEnv = CatalogEnv & {
 export type NoAnswer = "daily" | "failed";
 
 // Workers AI gives an account 10,000 neurons a day and starts again at 00:00
-// UTC. A question costs about 10; the rest is left for other projects.
+// UTC. A question costs about 10, twice that when the model is asked again;
+// the rest is left for other projects.
 export const questionsPerDay = 300;
 export const neuronsPerDay = 6000;
 
@@ -38,7 +39,11 @@ const batchesAtOnce = 4;
 // How long to wait, in milliseconds. A question is embedded in one second and
 // a batch in two, but now and then a call hangs for half a minute: a second one
 // is faster than waiting and costs next to nothing.
-const patience = { question: 3000, batch: 8000, index: 20_000, answer: 10_000 };
+const patience = { question: 3000, batch: 8000, index: 20_000, answer: 15_000 };
+
+// Most answers are written in two or three seconds, but some take ten or more.
+// After this time the model is asked once more, and the first answer counts.
+const secondTry = 4000;
 
 // So many sites without embedding do not spoil an answer: the words of the
 // question still find them.
@@ -73,6 +78,21 @@ function within<T>(ms: number, promise: Promise<T>): Promise<T> {
     timer = setTimeout(() => reject(new Error("0000: timeout")), ms);
   });
   return Promise.race([promise, late]).finally(() => clearTimeout(timer));
+}
+
+/** The first result of the call, or of a second one when the first is slow. */
+async function hedged<T>(after: number, call: () => Promise<T>): Promise<T> {
+  let timer: ReturnType<typeof setTimeout>;
+  const slow = new Promise<false>((resolve) => {
+    timer = setTimeout(() => resolve(false), after);
+  });
+  const first = call();
+  const done = await Promise.race([first.then(() => true), slow]).finally(() =>
+    clearTimeout(timer),
+  );
+  if (done) return first;
+  // When both fail, the first one says why.
+  return Promise.any([first, call()]).catch(() => first);
 }
 
 const textOf = ({ site, category, group }: Entry) =>
@@ -121,17 +141,19 @@ export class Consultant extends DurableObject<ConsultantEnv> {
       );
       const messages = picks.messagesFor(question, candidates);
       const length = messages.reduce((sum, m) => sum + m.content.length, 0);
-      const written = await this.run<Written>(
-        writer,
-        {
-          messages,
-          max_tokens: maxTokens,
-          temperature: 0,
-          chat_template_kwargs: { enable_thinking: false },
-          response_format: picks.answerFormat,
-        },
-        price(writer, length, maxTokens),
-        patience.answer,
+      const written = await hedged(secondTry, () =>
+        this.run<Written>(
+          writer,
+          {
+            messages,
+            max_tokens: maxTokens,
+            temperature: 0,
+            chat_template_kwargs: { enable_thinking: false },
+            response_format: picks.answerFormat,
+          },
+          price(writer, length, maxTokens),
+          patience.answer,
+        ),
       );
       return (
         picks.readPicks(written.choices?.[0]?.message?.content, candidates) ??
