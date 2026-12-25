@@ -141,7 +141,7 @@ export default function Palette({
     { title: "问路签 · 抽签", href: "/ask", Icon: Signpost, cat: undefined },
     { title: "专题", href: "/topics", Icon: Layers, cat: undefined },
     { title: "文章", href: "/articles", Icon: FileText, cat: undefined },
-    { title: "在 AI 里用", href: "/ai", Icon: Sparkles, cat: undefined },
+    { title: "在 AI 里用 · MCP", href: "/ai", Icon: Sparkles, cat: undefined },
     { title: "我的收藏", href: "/me", Icon: Star, cat: undefined },
     { title: "设为起始页", href: "/start", Icon: AppWindow, cat: undefined },
     { title: "关于本站", href: "/about", Icon: Info, cat: undefined },
