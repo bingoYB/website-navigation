@@ -25,7 +25,8 @@ export type PageLabel =
   | "personal"
   | "about"
   | "start"
-  | "promote";
+  | "promote"
+  | "ask";
 
 export type Action =
   | "favorite_add"
@@ -34,7 +35,9 @@ export type Action =
   | "submit_done"
   | "install"
   | "start_open"
-  | "promote_mail";
+  | "promote_mail"
+  | "ask_draw"
+  | "ask_picture";
 
 /** Fixed page_view label for a route (pathname without the base path). */
 export function pageLabel(pathname: string): PageLabel {
@@ -46,6 +49,7 @@ export function pageLabel(pathname: string): PageLabel {
   if (/^\/about\/?$/.test(pathname)) return "about";
   if (/^\/start\/?$/.test(pathname)) return "start";
   if (/^\/promote\/?$/.test(pathname)) return "promote";
+  if (/^\/ask\/?$/.test(pathname)) return "ask";
   return "home";
 }
 

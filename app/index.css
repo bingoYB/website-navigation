@@ -48,8 +48,9 @@
     1.004 83.8%,
     1
   );
-  --song: "Nav Song", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
-    STSong, serif;
+  --song-rest: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", STSong,
+    serif;
+  --song: "Nav Song", var(--song-rest);
   --rail: 244px;
 
   /* 花青 石青 胭脂 石绿 朱砂 赭石 紫棠 */

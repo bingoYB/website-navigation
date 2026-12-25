@@ -3,6 +3,7 @@ import { categories } from "@/data";
 import { guides } from "@/data/guides";
 import { categoryKeywords, type CategoryId } from "@/data/taxonomy";
 import { articleLinks } from "@/data/content";
+import { sticks } from "@/data/sticks";
 import { RelatedTopics } from "@/components/content/lists";
 import PageData from "@/components/PageData";
 import NavItem from "@/components/navItem";
@@ -57,6 +58,14 @@ export default async function Page(props: Props) {
         links={Object.fromEntries(guides.map((g) => [g.site.url, g.slug]))}
         pages={categories.map((item) => item.id)}
         articles={articleLinks}
+        verses={Object.fromEntries(
+          sticks.flatMap(({ group, name, verse, source }, i) => {
+            const [category, slug] = group.split("/");
+            return category === id
+              ? [[slug, { number: i + 1, name, verse, source }]]
+              : [];
+          }),
+        )}
       />
       <RelatedTopics category={id} />
       <Neighbours current={id} />

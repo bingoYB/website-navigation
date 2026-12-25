@@ -1,5 +1,5 @@
-// Draws the 1200×630 pictures shown when a topic or an article is shared, and
-// records the title on each in data/share.json. Run it after adding one or
+// Draws the 1200×630 pictures shown when 问路签, a topic or an article is shared,
+// and records the title on each in data/share.json. Run it after adding one or
 // changing its title:
 //
 //   npm pack @expo-google-fonts/noto-serif-sc && tar xzf *.tgz   (~70 MB, any temp dir)
@@ -29,14 +29,18 @@ const fonts = {
   Medium: path.join(source, "500Medium/NotoSerifSC_500Medium.ttf"),
 };
 
-/** One line of text as a transparent picture. */
-async function text(content, { size, weight, color, spacing = 0 }) {
+/** Text as a transparent picture; `leading` is extra space between its lines. */
+async function text(
+  content,
+  { size, weight, color, spacing = 0, leading = 0 },
+) {
   const escaped = content.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   return sharp({
     text: {
       text: `<span foreground="${color}" letter_spacing="${spacing * 1024}">${escaped}</span>`,
       font: `Noto Serif SC ${weight} ${size}`,
       fontfile: fonts[weight],
+      spacing: leading,
       rgba: true,
       dpi: 72,
     },
@@ -164,6 +168,75 @@ for (const [type, label] of [
     console.log(output, Math.round(info.size / 1024) + " KB");
   }
 }
+
+// 问路签: its title beside a stick on a slip of paper.
+const slip = { width: 272, height: 424 };
+const column = (content, options) => text([...content].join("\n"), options);
+const ink = "#2c241b";
+const verse = { size: 40, weight: "Bold", color: ink, leading: -7 };
+const small = { size: 17, weight: "Medium", color: ink, leading: 2 };
+const stamp = { size: 19, weight: "Bold", color: "#fff6ee", leading: -3 };
+const drawnSlip = await sharp(
+  Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${slip.width}" height="${slip.height}">
+      <linearGradient id="g" x2="0" y2="1">
+        <stop stop-color="#fffbf2"/><stop offset="1" stop-color="#f6ecd6"/>
+      </linearGradient>
+      <rect width="100%" height="100%" rx="7" fill="url(#g)"/>
+      <rect x="9" y="9" width="254" height="406" rx="3" fill="none" stroke="#35566f" stroke-opacity=".5"/>
+      <rect x="24" y="350" width="48" height="48" rx="5" fill="#b9382a"/>
+    </svg>`,
+  ),
+)
+  .composite([
+    { input: await column("借问酒家何处有", verse), left: 192, top: 36 },
+    { input: await column("牧童遥指杏花村", verse), left: 128, top: 36 },
+    { input: await column("杜牧·清明", small), left: 39, top: 216 },
+    { input: await column("仙人", stamp), left: 49, top: 353 },
+    { input: await column("指路", stamp), left: 28, top: 353 },
+  ])
+  .png()
+  .toBuffer();
+const turned = await sharp(drawnSlip)
+  .rotate(4, { background: "#0000" })
+  .png()
+  .toBuffer();
+const shade = await sharp(turned)
+  .linear([0, 0, 0, 0.42], [20, 38, 58, 0])
+  .extend({ top: 40, bottom: 40, left: 40, right: 40, background: "#0000" })
+  .blur(16)
+  .png()
+  .toBuffer();
+await sharp(background)
+  .composite([
+    { input: shade, left: 742 - 40, top: 74 - 40 + 22 },
+    { input: turned, left: 742, top: 74 },
+    {
+      input: await text("问路签", {
+        size: 104,
+        weight: "Bold",
+        color: "#1d2b3a",
+        spacing: 8,
+      }),
+      left: margin,
+      top: 200,
+    },
+    {
+      input: await text("抽一句古诗文，去一个好网站", {
+        size: 36,
+        weight: "Medium",
+        color: "#46586a",
+        spacing: 2,
+      }),
+      left: margin + 4,
+      top: 340,
+    },
+  ])
+  .flatten({ background: "#f7f9fa" })
+  .jpeg({ quality: 86, mozjpeg: true })
+  .toFile(path.join(folder, "ask.jpg"));
+titles.ask = "问路签";
+
 fs.writeFileSync(
   file("data/share.json"),
   JSON.stringify(titles, null, 2) + "\n",

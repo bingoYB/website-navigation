@@ -30,6 +30,7 @@ import {
   UserRound,
   Layers,
   FileText,
+  Signpost,
   type LucideIcon,
 } from "lucide-react";
 import { setPreference, usePreference } from "@/state/preferences";
@@ -51,6 +52,7 @@ import RailTip from "./RailTip";
 export type Menu = typeof import("@/data").menu;
 // Content sections live outside the catalog menu.
 const sections = [
+  { id: "ask", title: "问路签", Icon: Signpost },
   { id: "topics", title: "专题", Icon: Layers },
   { id: "articles", title: "文章", Icon: FileText },
 ];

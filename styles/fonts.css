@@ -23,11 +23,11 @@
     U+627e, U+6307, U+6309, U+63a5, U+63a8, U+641c, U+6536, U+6587, U+6599,
     U+65b0, U+65b9, U+65f6, U+663c, U+663e, U+6668, U+66ae, U+66e6, U+6700,
     U+672c, U+6b64, U+6d3b, U+6df1, U+70b9, U+7406, U+751f, U+7528, U+767d,
-    U+7684, U+76ee, U+76f8, U+77e5, U+793a, U+7ad9, U+7ae0, U+7b54, U+7ba1,
-    U+7c7b, U+7d22, U+7ecd, U+7ed3, U+7f51, U+7f6e, U+8005, U+822a, U+8272,
-    U+8350, U+85cf, U+89c1, U+8ba1, U+8baf, U+8bba, U+8bbe, U+8bbf, U+8bc6,
-    U+8d3e, U+8d44, U+8d77, U+8def, U+8fb0, U+8fd1, U+901f, U+9047, U+94fe,
-    U+9526, U+95ee, U+968f, U+9690, U+9875, U+9898, U+9996;
+    U+7684, U+76ee, U+76f8, U+77e5, U+793a, U+7ad9, U+7ae0, U+7b54, U+7b7e,
+    U+7ba1, U+7c7b, U+7d22, U+7ecd, U+7ed3, U+7f51, U+7f6e, U+8005, U+822a,
+    U+8272, U+8350, U+85cf, U+89c1, U+8ba1, U+8baf, U+8bba, U+8bbe, U+8bbf,
+    U+8bc6, U+8d3e, U+8d44, U+8d77, U+8def, U+8fb0, U+8fd1, U+901f, U+9047,
+    U+94fe, U+9526, U+95ee, U+968f, U+9690, U+9875, U+9898, U+9996;
 }
 @font-face {
   font-family: "Nav Song";
@@ -63,4 +63,57 @@
     U+9633, U+9634, U+9646, U+964d, U+96e8, U+96ea, U+96f7, U+971c, U+971e,
     U+9732, U+97e6, U+98ce, U+98de, U+996e, U+9999, U+9a88, U+9ad8, U+9e5c,
     U+9ea6, U+9ec4, U+9f50, U+9f84;
+}
+@font-face {
+  font-family: "Nav Song Sticks";
+  src: url("../public/fonts/song-verses.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+3002, U+4e24, U+4e2a, U+4e3a, U+4e49, U+4e4e, U+4e5f, U+4e60,
+    U+4e66, U+4e71, U+4ea6, U+4ee3, U+4f20, U+4f4e, U+4f55, U+4fa7, U+501f,
+    U+5047, U+5076, U+5148, U+516c, U+5176, U+51e0, U+51e4, U+5203, U+5207,
+    U+521d, U+5229, U+524d, U+5251, U+526a, U+53cc, U+53e4, U+5404, U+541b,
+    U+541f, U+5439, U+5468, U+5473, U+557c, U+5584, U+55a7, U+5608, U+5668,
+    U+56de, U+56fd, U+5883, U+58f0, U+5916, U+592b, U+5934, U+5947, U+5986,
+    U+5999, U+5a7f, U+5b57, U+5b58, U+5b66, U+5b9c, U+5c11, U+5c42, U+5cad,
+    U+5cb8, U+5cf0, U+5df1, U+5e08, U+5e3d, U+5e74, U+5e84, U+5e90, U+5f02,
+    U+5f39, U+5f69, U+5f80, U+5f97, U+5fc3, U+5fc5, U+603b, U+606f, U+60f3,
+    U+6101, U+610f, U+624b, U+624d, U+628a, U+62b9, U+62c2, U+6325, U+637b,
+    U+6518, U+6539, U+6563, U+6572, U+65ad, U+65c5, U+6614, U+6696, U+66f2,
+    U+66f4, U+66fe, U+6750, U+6751, U+6790, U+6829, U+6843, U+68a6, U+68cb,
+    U+69db, U+6a2a, U+6b22, U+6b23, U+6bd4, U+6bdb, U+6beb, U+6c99, U+6ca1,
+    U+6d45, U+6dd8, U+6de1, U+6e10, U+6e20, U+6e56, U+6e90, U+6f09, U+706b,
+    U+706f, U+7075, U+70df, U+7109, U+7199, U+7280, U+72c2, U+733f, U+7389,
+    U+73e0, U+7591, U+75be, U+767e, U+76d8, U+7709, U+770b, U+773c, U+7834,
+    U+78e8, U+795e, U+79bb, U+7ae5, U+7b0b, U+7b14, U+7ea6, U+7eb8, U+7ec8,
+    U+7edd, U+7f62, U+7ffc, U+8001, U+800c, U+80dc, U+80e1, U+8131, U+8299,
+    U+82e5, U+82e6, U+830e, U+8338, U+8349, U+84bf, U+84c9, U+84dd, U+84fc,
+    U+867d, U+8776, U+8863, U+8870, U+88f3, U+897f, U+8981, U+8bb8, U+8bd5,
+    U+8bf4, U+8bfb, U+8c01, U+8d4f, U+8e44, U+8eab, U+8eac, U+8fc7, U+8fd8,
+    U+8ff7, U+9006, U+901a, U+9042, U+9053, U+9065, U+90a3, U+90bb, U+9152,
+    U+91cd, U+9519, U+95f2, U+95f4, U+95fb, U+96d5, U+975e, U+97f3, U+9876,
+    U+987b, U+9886, U+9970, U+9a6c, U+9a9a, U+9b13, U+9c7c, U+9e2d, U+ff0c;
+}
+@font-face {
+  font-family: "Nav Song Sticks";
+  src: url("../public/fonts/song-notes.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+  unicode-range: U+b7, U+300a, U+300b, U+4e08, U+4e1a, U+4e1c, U+4e1e, U+4e34,
+    U+4ea4, U+4ef6, U+4f53, U+4fee, U+518d, U+51fb, U+5200, U+5217, U+5228,
+    U+5237, U+529d, U+52a8, U+5355, U+5362, U+536b, U+537f, U+539f, U+53e3,
+    U+53e5, U+53f2, U+5403, U+54ea, U+5546, U+56fe, U+573a, U+58c1, U+58e4,
+    U+591a, U+592a, U+5949, U+5b88, U+5baa, U+5bb0, U+5c06, U+5c40, U+5c48,
+    U+5d07, U+5dde, U+5de6, U+5e1d, U+5e73, U+5e86, U+5e95, U+5e9c, U+5e9f,
+    U+5ef6, U+5f04, U+5f0f, U+5faa, U+5ff5, U+6069, U+60e0, U+611f, U+61c2,
+    U+6311, U+6362, U+6377, U+6389, U+6447, U+6478, U+652f, U+6559, U+65e7,
+    U+65e9, U+6731, U+674e, U+6839, U+683c, U+6b21, U+6b96, U+6d63, U+6d6a,
+    U+6da3, U+6e0a, U+6eaa, U+70ed, U+715c, U+71b9, U+7236, U+73af, U+7435,
+    U+7436, U+7535, U+7559, U+75d5, U+767b, U+7761, U+77a7, U+79b9, U+79c0,
+    U+79d1, U+79fb, U+7a3f, U+7a46, U+7bc7, U+7c4d, U+7cfb, U+7ec3, U+7ecf,
+    U+807f, U+80c6, U+826f, U+8340, U+865a, U+8700, U+8ba9, U+8bb0, U+8bcd,
+    U+8bd7, U+8bdd, U+8bed, U+8bf7, U+8bfe, U+8c03, U+8c23, U+8d27, U+8d3a,
+    U+8d70, U+8d75, U+8f9e, U+8fdb, U+8ff0, U+8ff9, U+8ffd, U+901b, U+904d,
+    U+90ca, U+90ce, U+90e8, U+914d, U+94b1, U+9521, U+952e, U+95e8, U+9662,
+    U+9676, U+96c0, U+96c6, U+97f5, U+987e, U+996d, U+9980, U+9e73;
 }

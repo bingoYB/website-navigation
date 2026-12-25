@@ -139,6 +139,10 @@ export default function About() {
               <IntentLink href="/me">我的收藏</IntentLink>里清空。
             </li>
             <li>
+              <strong>问路签</strong>
+              ：只在本浏览器记下当天最后抽到第几签，不会上传。
+            </li>
+            <li>
               <strong>搜索联想</strong>
               ：输入的内容会发送到 Bing 以获取联想词。
             </li>

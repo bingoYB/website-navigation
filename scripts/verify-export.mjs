@@ -271,6 +271,20 @@ function verifyPage(source, canonical, route) {
     });
     return;
   }
+  if (route === "ask") {
+    verifyCrumbs(doc, page, route);
+    verifyFaq(doc, page, route);
+    assert.equal(entity["@type"], "ItemList");
+    const slips = doc.querySelectorAll(".racks li a");
+    assert.equal(entity.itemListElement.length, slips.length, route);
+    entity.itemListElement.forEach(({ position, url, item }, i) => {
+      assert.equal(position, i + 1, route);
+      assert.equal(url, canonical + "#" + position, route);
+      const slip = doc.querySelector(`.racks a[href="#${position}"]`);
+      assert.equal(slip?.title, item.text + item.citation, route);
+    });
+    return;
+  }
   if (route === "promote") {
     verifyCrumbs(doc, page, route);
     verifyFaq(doc, page, route);
@@ -371,6 +385,7 @@ for (const route of [
   ...listed.map((category) => "nav/" + category.id),
   "topics",
   "articles",
+  "ask",
   "start",
   "about",
   "promote",

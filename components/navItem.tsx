@@ -19,6 +19,7 @@ import { groupAnchor, resolveLegacyAnchor } from "@/utils/groupAnchor";
 import styles from "./navItem.module.css";
 import "@/styles/content.css";
 import AdSlot from "./AdSlot";
+import IntentLink from "./IntentLink";
 import { openPalette } from "./PaletteHost";
 import { SearchField } from "./form";
 import Pin from "./Pin";
@@ -94,6 +95,30 @@ export function Card({
   );
 }
 
+/** Verse at the head of a group: a door to its stick on /ask. */
+function Epigraph({
+  number,
+  name,
+  verse,
+  source,
+}: {
+  number: number;
+  name: string;
+  verse: string;
+  source: string;
+}) {
+  return (
+    <IntentLink
+      className="epigraph"
+      href={"/ask#" + number}
+      title={verse + source}
+    >
+      <span className="epigraph-verse">{verse.replace(/。$/, "")}</span>
+      <span className="epigraph-name">{name}</span>
+    </IntentLink>
+  );
+}
+
 export default function NavItem({
   tab,
   description,
@@ -102,6 +127,7 @@ export default function NavItem({
   links,
   pages,
   articles = {},
+  verses = {},
 }: {
   tab: string;
   description: string;
@@ -111,6 +137,11 @@ export default function NavItem({
   // Category pages in this build (old anchors may point at another one).
   pages: string[];
   articles?: Record<string, string>;
+  /** The verse of a group, by its slug, and the number of its stick (/ask). */
+  verses?: Record<
+    string,
+    { number: number; name: string; verse: string; source: string }
+  >;
 }) {
   const data = useLiveGroups(tab, snapshot);
   const [query, setQuery] = useState("");
@@ -289,10 +320,13 @@ export default function NavItem({
               id={groupAnchor(tab, group, i)}
               key={group.title}
             >
-              <h2>
-                {group.title}
-                <small>{group.item.length}</small>
-              </h2>
+              <div className="group-head">
+                <h2>
+                  {group.title}
+                  <small>{group.item.length}</small>
+                </h2>
+                {verses[group.slug] && <Epigraph {...verses[group.slug]} />}
+              </div>
               {group.description && (
                 <p className={styles.intro}>{group.description}</p>
               )}

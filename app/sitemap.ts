@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "/",
     ...categories.map((tab) => "/nav/" + tab.id),
+    "/ask",
     "/start",
     "/about",
     ...(promotion ? ["/promote"] : []),

@@ -77,6 +77,23 @@ export function useLiveGroups(tab: string, fallback: Group[]): Group[] {
   return tree?.find((c) => c.id === tab)?.sub ?? fallback;
 }
 
+/** The given categories with their groups as they are now. */
+export function useLiveCategories<T extends Pick<Category, "id" | "sub">>(
+  fallback: T[],
+): T[] {
+  const tree = useCatalogStore((s) => s.tree);
+  return useMemo(
+    () =>
+      tree
+        ? fallback.map((item) => ({
+            ...item,
+            sub: tree.find(({ id }) => id === item.id)?.sub ?? item.sub,
+          }))
+        : fallback,
+    [tree, fallback],
+  );
+}
+
 export function useLiveSites(fallback: Site[]): Site[] {
   const tree = useCatalogStore((s) => s.tree);
   return useMemo(() => {

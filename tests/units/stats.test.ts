@@ -109,6 +109,7 @@ test("landing pages are the site's own routes", () => {
     "/",
     "/me",
     "/about",
+    "/ask",
     "/start",
     "/promote",
     "/topics",
@@ -382,6 +383,7 @@ test("the database accepts every label the site can send", () => {
     "/articles",
     "/me",
     "/about",
+    "/ask",
     "/start",
     "/promote",
   ])
@@ -395,6 +397,6 @@ test("the database accepts every label the site can send", () => {
       ),
     ])
     .map((match) => match[1]);
-  expect(actions).toContain("promote_mail");
+  expect(actions).toEqual(expect.arrayContaining(["promote_mail", "ask_draw"]));
   for (const action of actions) expect(allowed("action")).toContain(action);
 });

@@ -80,6 +80,9 @@ export default function Footer({
         </Column>
         <Column id="inside" title="站内">
           <li>
+            <IntentLink href="/ask">问路签</IntentLink>
+          </li>
+          <li>
             <IntentLink href="/topics">专题</IntentLink>
           </li>
           <li>
