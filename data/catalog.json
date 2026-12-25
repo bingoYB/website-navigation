@@ -789,7 +789,8 @@
           {
             "url": "https://zh.snipaste.com/",
             "desc": "截图并把图片贴在屏幕上的桌面工具。",
-            "name": "Snipaste"
+            "name": "Snipaste",
+            "disabled": true
           },
           {
             "url": "https://ninite.com/",
@@ -4104,6 +4105,11 @@
             "url": "https://armorgames.com/",
             "desc": "按策略、解谜、冒险等类型挑选网页游戏。",
             "name": "Armor Games"
+          },
+          {
+            "url": "https://littlegamehall.com/zh/",
+            "desc": "独立作者投稿的网页小游戏合集，有五子棋、西瓜棋等民间棋类和益智、街机游戏，打开就玩，不用注册，有中文界面。",
+            "name": "小游戏厅"
           }
         ],
         "slug": "games",

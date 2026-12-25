@@ -2443,6 +2443,13 @@
     "date": "2026-12-20",
     "catalogIcon": "http://linux.vbird.org/favicon.ico"
   },
+  "littlegamehall.com": {
+    "source": "https://littlegamehall.com/icon-180.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-25"
+  },
   "llmbook-zh.github.io": {
     "miss": "no image (HTTP 404, service HTTP 404)",
     "date": "2026-12-20"
