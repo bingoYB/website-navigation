@@ -18,9 +18,9 @@
 | `source` | 每次会话记一次来源类别，如 `direct`、`google`、`social`、`ai`、`other`。地址带 `?ref=` 或 `?utm_source=`（2 到 24 位小写字母、数字、连字符）时记为 `ref:<值>`。从本站链接打开的新标签页不算新会话 |
 | `landing` | 每次会话记一次最先打开的本站页面，如 `/nav/dev`，其他地址记为 `other` |
 | `page`、`click` | 页面浏览和出站点击，标签是页面类型 |
-| `search`、`search_empty` | 提交搜索（`local` 或 `engine`）和无本地结果 |
+| `search`、`search_empty` | 提交搜索（`local`、`engine`，或交给 AI 助手的 `ai`）和无本地结果 |
 | `ad_view`、`ad_click` | 广告位 id |
-| `action` | `favorite_add`、`signup`、`submit_open`、`submit_done`、`install`、`start_open`、`promote_mail`（在 `/promote` 复制邮箱或打开邮件应用）、`ask_draw`（抽签）、`ask_picture`（把签存成图片） |
+| `action` | `favorite_add`、`signup`、`submit_open`、`submit_done`、`install`、`start_open`、`promote_mail`（在 `/promote` 复制邮箱或打开邮件应用）、`ask_draw`（抽签）、`ask_picture`（把签存成图片）、`consult`（问仙人）、`consult_none`（问仙人没有合适的网站）、`consult_open`（打开问仙人给的网站）、`ai_prompt`（让 AI 帮我选）、`mcp_copy`（复制 MCP 地址）、`mcp_call`（AI 工具通过 MCP 查询目录，由 Worker 发送） |
 
 - 不发送、不保存：搜索文本、目标网址、来源网址，以及任何用户、设备或会话标识。
 - 「第一次」由浏览器判断：localStorage 的 `stats.v1` 只存最近一次访问和最近一次使用的日期，sessionStorage 的 `stats.session` 只标记本次会话已经记过来源。清除浏览器数据后会重新算作新访客。

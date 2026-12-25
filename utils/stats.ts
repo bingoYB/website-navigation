@@ -33,7 +33,7 @@ export function chinaDay(now = Date.now()) {
 /** Label of the first page of a session: one of the site's own routes. */
 export function landingLabel(pathname: string) {
   const path = pathname.replace(/(.)\/$/, "$1") || "/";
-  return /^\/((me|about|ask|start|promote|topics|articles)?|(nav|topics|articles|tools)\/[a-z0-9-]{1,64})$/.test(
+  return /^\/((me|about|ask|ai|start|promote|topics|articles)?|(nav|topics|articles|tools)\/[a-z0-9-]{1,64})$/.test(
     path,
   )
     ? path
