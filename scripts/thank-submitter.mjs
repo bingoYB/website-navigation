@@ -1,5 +1,5 @@
 // Reply to an accepted recommendation: thank the submitter, say where the site is
-// listed, and invite them to star the project.
+// listed, and ask for a star, naming the current count.
 //
 // Usage: node scripts/thank-submitter.mjs <issue number> [--dry-run]
 // Env:   GITHUB_TOKEN       required to post (Issues: write); without it the run is a dry run
@@ -27,7 +27,7 @@ async function request(url, init) {
 }
 
 const github = (path, init) =>
-  request(`https://api.github.com/repos/${repo}/issues/${number}${path}`, {
+  request(`https://api.github.com/repos/${repo}${path}`, {
     ...init,
     headers: {
       Accept: "application/vnd.github+json",
@@ -50,16 +50,21 @@ async function main() {
   if (!Number.isInteger(number) || number < 1) throw new Error("pass an issue number");
   const skip = (reason) => console.log(`::notice::Issue ${number} skipped: ${reason}.`);
 
-  const issue = await github("");
+  const thread = `/issues/${number}`;
+  const issue = await github(thread);
   if (!isAccepted(issue, repo.split("/")[0])) return skip("not an accepted recommendation");
-  const comments = await github("/comments?per_page=100");
+  const comments = await github(thread + "/comments?per_page=100");
   if (comments.some((comment) => comment.body?.includes(MARKER))) return skip("already thanked");
   const listing = findListing(issueUrls(issue.body), await catalog());
   if (!listing) return skip("its site is not in the catalog");
 
-  const body = thanksComment(listing, repo);
+  const { stargazers_count: stars } = await github("");
+  const body = thanksComment(listing, repo, stars);
   if (dryRun) return console.log("Dry run, nothing posted:\n\n" + body);
-  const comment = await github("/comments", { method: "POST", body: JSON.stringify({ body }) });
+  const comment = await github(thread + "/comments", {
+    method: "POST",
+    body: JSON.stringify({ body }),
+  });
   console.log("comment posted: " + comment.html_url);
 }
 

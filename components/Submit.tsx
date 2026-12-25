@@ -179,7 +179,8 @@ export default function Submit({ request }: { request: SubmitRequest }) {
               </p>
             )}
             <p className="form-note">
-              仙人指路是开源的个人项目。如果觉得有用，欢迎点个 Star，让更多人看到这里收录的网站。
+              顺便求个 Star：仙人指路是个人维护的开源项目，知道它的人还不多。Star
+              越多越容易被看到，你推荐的网站也能多一些曝光。
             </p>
             <a className="outline submit-star" href={repoUrl} target="_blank" rel="noreferrer">
               <Star size={16} aria-hidden="true" />

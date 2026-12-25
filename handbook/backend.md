@@ -58,7 +58,7 @@ node scripts/setup-secrets.mjs
 - 不回复：以「未计划」（Close as not planned）关闭的 Issue、不是推荐网站的 Issue、机器人创建的 Issue，以及站内提交的 Issue。站内提交都由站长的 token 创建，回复通知不到推荐人，Star 入口放在提交成功页。
 - 先关闭后添加网站的，添加后在 Actions 页面手动运行「Thank submitters」，填写 Issue 编号。
 - 本地预览回复内容，不会发布：`node scripts/thank-submitter.mjs <Issue 编号> --dry-run`。
-- 回复文案在 [scripts/thanks-lib.cjs](../scripts/thanks-lib.cjs)。给 AI agent 的提示要保持公开可见，并要求先征得用户同意：GitHub 禁止自动刷 Star。
+- 回复文案在 [scripts/thanks-lib.cjs](../scripts/thanks-lib.cjs)：先说收录在哪里，再报出当前的 Star 数，直接求一个 Star。只能请对方自己点，不能替对方点，也不能和收录挂钩：GitHub 禁止自动刷 Star。
 
 ## 管理后台
 
