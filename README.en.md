@@ -47,7 +47,10 @@ The interface, the directory content and the maintainer docs in `handbook/` are 
 **Finding sites**
 
 - **Two-level directory**: 7 categories (tools, development, design, knowledge, news, life, entertainment), each split into groups. Every group has a fixed anchor you can link to.
-- **Search**: searches the whole directory and your own custom favorites, or switches to Baidu, Bing, Google, GitHub, Zhihu or Bilibili.
+- **Search**: searches the whole directory and your own custom favorites, and understands plain requests such as 「把图片背景去掉」 (remove the background of a picture). It also switches to Baidu, Bing, Google, GitHub, Zhihu or Bilibili, or takes the question to Metaso, Kimi or ChatGPT.
+- **问仙人**: describe what you want to do, and AI picks a few sites of the directory with a reason for each. It stays within the free allocation of Cloudflare Workers AI and has a daily limit.
+- **Let AI choose**: on category and topic pages, take a group of sites and your question to an AI assistant.
+- **Use it in AI programs**: a read-only [MCP](https://nav.imbingo.top/ai) address lets Claude, Cursor and others look up the directory.
 - **Quick find**: press `⌘K` (`Ctrl K` on Windows) on any page to find sites, categories and common actions. On the home page, category pages and `/me`, press `/` to focus the search box.
 - **Recently visited**: remembers the last 12 sites you opened, in this browser only.
 
@@ -195,7 +198,7 @@ Scheduled workflows don't run in forks by default. Enable "Sync catalog snapshot
 
 ### Deploying elsewhere
 
-`docs/` contains only static files, so any static host works. Without the Worker the on-site recommendation form is unavailable; everything else works as usual. To deploy under a subpath, set `NEXT_PUBLIC_BASE_PATH` (for example `/website-navigation`) for both the build and the export check.
+`docs/` contains only static files, so any static host works. Without the Worker the on-site recommendation form, 问仙人 and the MCP endpoint are unavailable; everything else works as usual. To deploy under a subpath, set `NEXT_PUBLIC_BASE_PATH` (for example `/website-navigation`) for both the build and the export check.
 
 ## Configuration
 
@@ -253,7 +256,7 @@ flowchart LR
 | `supabase/` | Database migrations, seed data and local stack configuration |
 | `tests/` | Jest unit tests |
 | `utils/` | Shared helpers: configuration, search, favorites, analytics events, SEO, ad validation and more |
-| `worker/` | Cloudflare Worker: the recommendation endpoint `/api/submit` |
+| `worker/` | Cloudflare Worker: the recommendation endpoint `/api/submit`, 问仙人 at `/api/consult` and the MCP endpoint `/mcp` |
 
 `docs/` is the build output and is not committed; the project docs are in `handbook/`.
 
@@ -295,6 +298,7 @@ This is how nav.imbingo.top handles data:
 - Visitors who are not signed in only request public directory data from Supabase. For signed-in users, the account email and favorites are stored in Supabase, and only the owner can read or change their favorites.
 - Recently visited sites stay in the browser and are never uploaded.
 - Search suggestions send what you type to Bing. Recommended sites are published as GitHub issues.
+- 问仙人 sends a question to Cloudflare Workers AI only when the visitor asks it; it is neither stored nor logged. Taking a question to another AI opens its website with the text.
 
 For details, see [Analytics and privacy](handbook/privacy.md) (in Chinese).
 
