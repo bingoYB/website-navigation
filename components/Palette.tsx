@@ -13,6 +13,7 @@ import {
   Search,
   Send,
   Signpost,
+  Sparkles,
   Star,
   Trash2,
   UserRound,
@@ -22,8 +23,9 @@ import { useRouter } from "next/navigation";
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import type { Site } from "@/data/schema";
 import { useLiveSites } from "@/state/catalog";
+import { useKeywords } from "@/state/keywords";
 import { displayName, summary } from "@/utils/display";
-import { engineKey, searchEngines } from "@/utils/engines";
+import { engineAction, engineKey, searchEngines } from "@/utils/engines";
 import { track } from "@/utils/events";
 import { catalogIndex, isCustom } from "@/utils/favorites";
 import { clearRecent, recordVisit, useRecent } from "@/utils/recent";
@@ -86,9 +88,10 @@ export default function Palette({
     const index = catalogIndex(sites);
     return items.filter((item) => isCustom(item, index));
   }, [sites, items]);
+  const keywordsOf = useKeywords(open);
   const search = useMemo(
-    () => createSearch([...custom, ...sites]),
-    [custom, sites],
+    () => createSearch([...custom, ...sites], keywordsOf),
+    [custom, sites, keywordsOf],
   );
   const text = useDeferredValue(query).trim();
   const found = useMemo(() => search(text).slice(0, 12), [search, text]);
@@ -138,6 +141,7 @@ export default function Palette({
     { title: "问路签 · 抽签", href: "/ask", Icon: Signpost, cat: undefined },
     { title: "专题", href: "/topics", Icon: Layers, cat: undefined },
     { title: "文章", href: "/articles", Icon: FileText, cat: undefined },
+    { title: "在 AI 里用", href: "/ai", Icon: Sparkles, cat: undefined },
     { title: "我的收藏", href: "/me", Icon: Star, cat: undefined },
     { title: "设为起始页", href: "/start", Icon: AppWindow, cat: undefined },
     { title: "关于本站", href: "/about", Icon: Info, cat: undefined },
@@ -220,11 +224,11 @@ export default function Palette({
             </Command.Group>
           )}
           {text && (
-            <Command.Group heading="网页搜索">
+            <Command.Group heading={engine.ai ? "AI 助手" : "网页搜索"}>
               <Command.Item
                 value="engine"
                 onSelect={run(() => {
-                  track("search", "engine");
+                  track("search", engine.ai ? "ai" : "engine");
                   if (!found.length) track("search_no_result");
                   window.open(
                     engine.searchUrl + encodeURIComponent(text),
@@ -241,7 +245,8 @@ export default function Palette({
                   unoptimized
                 />
                 <strong>
-                  用{engine.name}搜索「{text}」
+                  {engine.ai ? engineAction(engine) : `用${engine.name}搜索`}「
+                  {text}」
                 </strong>
                 <Globe size={15} />
               </Command.Item>

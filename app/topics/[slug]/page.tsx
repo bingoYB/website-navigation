@@ -8,6 +8,7 @@ import SiteEntry from "@/components/content/SiteEntry";
 import Toc from "@/components/content/Toc";
 import { TopicList } from "@/components/content/lists";
 import AdSlot from "@/components/AdSlot";
+import AiPick from "@/components/AiPick";
 import { Crumbs, Day, FaqSection, faqPart } from "@/components/content/shared";
 import {
   articleLinks,
@@ -105,10 +106,17 @@ export default async function TopicPage(props: Props) {
             className="content-verdict"
             aria-labelledby="verdict-heading"
           >
-            <h2 id="verdict-heading">
-              <ListChecks />
-              快速结论
-            </h2>
+            <div className="group-head">
+              <h2 id="verdict-heading">
+                <ListChecks />
+                快速结论
+              </h2>
+              {/* What follows the first part of the title are details. */}
+              <AiPick
+                title={title.split(/[：？]/)[0]}
+                sites={entries.map(({ site }) => site)}
+              />
+            </div>
             <ul>
               {entries.map(({ site, note }, index) => (
                 <li key={site.url}>

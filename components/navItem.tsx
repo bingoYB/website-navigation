@@ -19,6 +19,7 @@ import { groupAnchor, resolveLegacyAnchor } from "@/utils/groupAnchor";
 import styles from "./navItem.module.css";
 import "@/styles/content.css";
 import AdSlot from "./AdSlot";
+import AiPick from "./AiPick";
 import IntentLink from "./IntentLink";
 import { openPalette } from "./PaletteHost";
 import { SearchField } from "./form";
@@ -325,6 +326,7 @@ export default function NavItem({
                   {group.title}
                   <small>{group.item.length}</small>
                 </h2>
+                <AiPick title={group.title} sites={group.item} />
                 {verses[group.slug] && <Epigraph {...verses[group.slug]} />}
               </div>
               {group.description && (
