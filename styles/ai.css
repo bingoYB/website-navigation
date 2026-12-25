@@ -1,0 +1,372 @@
+/* AI in the search box and beside the site lists: assistants among the search
+   engines, 问仙人 (components/Consult.tsx) and 「让 AI 帮我选」
+   (components/AiPick.tsx). */
+
+/* Row of engines: the assistants come after a hairline. */
+.ai-tag {
+  padding: 0 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.04em;
+  color: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 38%, transparent);
+  border-radius: 5px;
+}
+.engines {
+  scroll-behavior: smooth;
+}
+/* The hint that the row scrolls, wherever it does: beside the rail, the
+   workspace is narrower than the window. */
+@media (max-width: 910px) {
+  .engines {
+    padding-right: 20px;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+  }
+}
+@container workspace (max-width: 910px) {
+  .engines {
+    padding-right: 20px;
+    mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent);
+  }
+}
+.engines > button:not(:has(.ai-tag)) + button:has(.ai-tag) {
+  margin-left: 13px;
+}
+.engines > button:not(:has(.ai-tag)) + button:has(.ai-tag)::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 9px;
+  bottom: 9px;
+  width: 1px;
+  background: color-mix(in srgb, var(--ink) 24%, transparent);
+}
+
+/* The hint is an element, so that phones can have a shorter one. */
+.search-line {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  height: 100%;
+  min-width: 0;
+}
+.search-line > * {
+  grid-area: 1 / 1;
+  width: 100%;
+  min-width: 0;
+}
+.search-hint {
+  padding: 0 14px;
+  font-size: 17px;
+  color: var(--soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+}
+#search:not(:placeholder-shown) + .search-hint,
+.search-hint > span + span {
+  display: none;
+}
+
+/* The mark of 问仙人: a small seal. */
+.sage {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin: 0 3px;
+  font: 600 15px/1 var(--song);
+  color: #fff6ee;
+  background: var(--seal);
+  border-radius: 5px 4px 6px 3px / 4px 6px 4px 6px;
+}
+.results > div > img {
+  flex: none;
+  margin: 0 4px;
+  border-radius: 6px;
+}
+[data-theme="dark"] :is(.results > div > img, .chip img, .ai-links img) {
+  background: #fff;
+  outline: 1px solid #fff;
+}
+.results-note {
+  padding: 8px 13px 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+/* Longer results scroll behind it. */
+.results > [data-stays] {
+  position: sticky;
+  bottom: -8px;
+  z-index: 1;
+  background: var(--paper);
+  box-shadow: 0 -10px 14px -8px var(--paper);
+}
+.results > [data-stays]:is(:hover, [aria-selected="true"]) {
+  background: var(--tint);
+}
+
+/* The answer. */
+.consult {
+  max-height: min(470px, 62dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.consult[hidden] {
+  display: none;
+}
+.consult-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+.consult-head .icon {
+  width: 34px;
+  height: 34px;
+  color: var(--muted);
+}
+.consult-head small {
+  margin-left: auto;
+  padding-right: 10px;
+  font-size: 12.5px;
+}
+/* Its heading comes with the component. */
+.consult > .consult-wait:first-child {
+  margin-top: 34px;
+}
+.consult-wait,
+.consult-message {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 6px 10px;
+  color: var(--muted);
+}
+.consult-message {
+  color: var(--ink);
+  line-height: 1.7;
+}
+/* Room for the answer, breathing slowly. */
+.consult-line {
+  display: block;
+  height: 44px;
+  margin: 8px 10px;
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  animation: breathe 2.6s ease-in-out infinite;
+}
+.consult-line + .consult-line {
+  animation-delay: 0.25s;
+}
+.consult-line + .consult-line + .consult-line {
+  animation-delay: 0.5s;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+.pick {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 13px;
+  cursor: pointer;
+}
+.pick .mark {
+  width: 34px;
+  height: 34px;
+  margin-top: 3px;
+  border-radius: 10px;
+  font-size: 16px;
+}
+.pick .mark.kr {
+  font-size: 12px;
+}
+.pick > span:last-child {
+  min-width: 0;
+}
+.pick strong,
+.pick span > span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.pick strong {
+  font-weight: 600;
+}
+.pick span > span {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.pick:hover,
+.pick[aria-selected="true"],
+.chip:hover,
+.chip[aria-selected="true"] {
+  background: var(--tint);
+}
+.consult-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  padding: 9px 10px 6px;
+  border-top: 1px solid var(--line);
+}
+.consult-next small {
+  margin-right: 3px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 14px;
+  white-space: nowrap;
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 12px;
+  cursor: pointer;
+}
+.chip[aria-selected="true"] {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+:is(.chip, .ai-links) img {
+  border-radius: 5px;
+}
+
+/* 「让 AI 帮我选」 at the end of a heading. */
+.ai-pick {
+  flex: none;
+  padding: 4px 11px;
+  font-size: 13px;
+  color: var(--muted);
+  border: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  border-radius: 20px;
+  white-space: nowrap;
+}
+.ai-pick:hover,
+.ai-pick[aria-expanded="true"] {
+  color: var(--ink);
+  background: var(--tint);
+}
+.ai-pick > span + span:not(.sr-only) {
+  display: none;
+}
+.content-verdict .group-head {
+  align-items: center;
+  margin-bottom: 6px;
+}
+.leaf-body .content-verdict .group-head h2 {
+  margin: 0;
+}
+.ai-panel {
+  position: static;
+  z-index: 30;
+  width: min(330px, 100vw - 24px);
+  max-height: var(--radix-popover-content-available-height);
+  padding: 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  outline: none;
+  transform-origin: var(--radix-popover-content-transform-origin);
+}
+.ai-panel > p {
+  margin-top: 4px;
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.ai-panel .field {
+  margin-top: 12px;
+}
+.ai-links {
+  display: grid;
+  gap: 2px;
+  margin: 10px -8px 0;
+}
+.ai-links > * {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  min-height: 42px;
+  padding: 0 8px;
+  border-radius: 11px;
+}
+.ai-links > :hover {
+  background: var(--tint);
+}
+.ai-links > * > :last-child {
+  margin-left: auto;
+  color: var(--soft);
+}
+.ai-links > button > svg {
+  width: 20px;
+}
+.ai-panel > .ai-note {
+  font-size: 12.5px;
+}
+.ai-panel > .ai-note:empty {
+  display: none;
+}
+.ai-text {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 11px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--field);
+  border: 1px solid var(--field-line);
+  border-radius: 11px;
+  resize: none;
+}
+
+@media (max-width: 900px) {
+  .ai-pick {
+    padding-inline: 9px;
+  }
+}
+@media (max-width: 600px) {
+  .search-hint {
+    padding: 0 10px;
+    font-size: 14.5px;
+  }
+  /* A long text gives way to what the row does. */
+  .results > div > span:last-of-type {
+    flex: none;
+  }
+  /* Where the verse does not fit beside the button it signs the next line. */
+  .group-head {
+    flex-wrap: wrap;
+    row-gap: 3px;
+  }
+  .group-head h2 {
+    flex: 1 0 auto;
+  }
+  .epigraph {
+    margin-left: auto;
+  }
+  .ai-pick > span:first-child {
+    display: none;
+  }
+  .ai-pick > span + span:not(.sr-only) {
+    display: inline;
+  }
+}
+@media (max-width: 430px) {
+  .search-hint > span {
+    display: none;
+  }
+  .search-hint > span + span {
+    display: inline;
+  }
+}
