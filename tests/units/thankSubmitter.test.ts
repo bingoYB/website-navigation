@@ -1,8 +1,7 @@
-import { readFileSync } from "node:fs";
 import lib from "../../scripts/thanks-lib.cjs";
 import { repoUrl } from "../../utils/config";
 
-const { MARKER, isAccepted, issueUrls, findListing, starCommand, thanksComment } = lib;
+const { MARKER, isAccepted, issueUrls, findListing, thanksComment } = lib;
 const repo = new URL(repoUrl).pathname.slice(1);
 
 const issue = {
@@ -73,17 +72,15 @@ test("the listing is found by address, then by an unambiguous host", () => {
   expect(found()).toBeNull();
 });
 
-test("the reply names the listing and asks the user before an agent stars", () => {
-  const text = thanksComment({ name: "a*b @team", category: tree[1] }, repo);
+test("the reply names the listing and asks for a star with the current count", () => {
+  const listing = { name: "a*b @team", category: tree[1] };
+  const text = thanksComment(listing, repo, 37);
   expect(text.startsWith(MARKER)).toBe(true);
   expect(text).toContain("a\\*b @\u200bteam");
   expect(text).toContain("https://nav.imbingo.top/nav/tools");
-  expect(text).toContain(repoUrl);
-  expect(text).toContain("用户同意后再运行");
-  expect(text).toContain(starCommand(repo));
-});
-
-test("the form and both READMEs give agents the same command", () => {
-  for (const file of [".github/ISSUE_TEMPLATE/site-submission.yml", "README.md", "README.en.md"])
-    expect(readFileSync(file, "utf8")).toContain(starCommand(repo));
+  expect(text).toContain(`(${repoUrl})`);
+  expect(text).toContain("目前只有 37 个 Star");
+  expect(text).toContain("收录不受影响");
+  // "Only" would sound wrong once the project is well known.
+  expect(thanksComment(listing, repo, 1000)).not.toContain("只有");
 });
