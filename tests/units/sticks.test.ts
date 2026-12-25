@@ -78,25 +78,34 @@ test("the last stick is kept for the day", () => {
   }
 });
 
-test("lines are balanced and punctuation stays with its text", () => {
-  const wrap = (text: string, limit: number) =>
-    wrapText(text, limit * 10, (line) => [...line].length * 10);
+const wrap = (text: string, limit: number) =>
+  wrapText(text, limit * 10, (line) => [...line].length * 10);
+
+test("lines are balanced, of whole words, and keep their punctuation", () => {
   expect(wrap("五分钟就好。", 10)).toEqual(["五分钟就好。"]);
-  // Two lines of about the same length instead of one full and one short.
-  expect(wrap("一二三四五六七八九十甲乙", 10)).toEqual([
-    "一二三四五六",
-    "七八九十甲乙",
+  // Not one full line and a short one, nor 动 and 手 on two.
+  expect(wrap("底子好，怎么修都好看。动手之前，先留一张原图。", 19)).toEqual([
+    "底子好，怎么修都好看。",
+    "动手之前，先留一张原图。",
   ]);
-  for (const { says } of sticks) {
-    const lines = wrap(says, 19);
-    expect(lines.join("").replace(/ /g, "")).toBe(says.replace(/ /g, ""));
-    expect(lines.length).toBeLessThanOrEqual(3);
-    for (const line of lines) {
-      expect(line).not.toMatch(/^[，。、：；？」』》）]|[「『《（]$/);
-      expect([...line].length).toBeLessThanOrEqual(19);
+  expect(wrap("用着顺手，就给人家点个 Star。", 14).at(-1)).toMatch(/Star。$/);
+});
+
+test.each(["words", "characters"])("every remark breaks at %s", (unit) => {
+  const { Segmenter } = Intl;
+  // Older browsers cannot tell words apart.
+  if (unit === "characters") Object.assign(Intl, { Segmenter: undefined });
+  try {
+    for (const { says } of sticks) {
+      const lines = wrap(says, 19);
+      expect(lines.join("").replace(/ /g, "")).toBe(says.replace(/ /g, ""));
+      expect(lines.length).toBeLessThanOrEqual(3);
+      for (const line of lines) {
+        expect(line).not.toMatch(/^[，。、：；？」』》）]|[「『《（]$/);
+        expect([...line].length).toBeLessThanOrEqual(19);
+      }
     }
+  } finally {
+    Object.assign(Intl, { Segmenter });
   }
-  expect(wrap("用着顺手，就给人家点个 Star。", 14).join("|")).toMatch(
-    /Star。$/,
-  );
 });

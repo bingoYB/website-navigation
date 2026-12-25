@@ -101,11 +101,6 @@
 .tube text {
   font: 600 27px var(--song);
 }
-.tube-shade {
-  fill: #14263a;
-  opacity: 0.2;
-  filter: blur(7px);
-}
 .tube-body {
   transform-box: view-box;
   transform-origin: 50% 94%;

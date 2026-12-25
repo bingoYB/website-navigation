@@ -96,6 +96,17 @@ export async function drawPicture(number: number, style: Style) {
     pen.textBaseline = "middle";
     pen.fillText(text, x, y);
   };
+  const box = (
+    color: string,
+    ...[x, y, w, h, corners]: Parameters<typeof pen.roundRect>
+  ) => {
+    pen.fillStyle = color;
+    pen.beginPath();
+    // Safari before 16 only knows square corners.
+    if (pen.roundRect) pen.roundRect(x, y, w, h, corners);
+    else pen.rect(x, y, w, h);
+    pen.fill();
+  };
   /** Text from top to bottom around x. Book title marks turn with the line. */
   const column = (
     text: string,
@@ -166,19 +177,13 @@ export async function drawPicture(number: number, style: Style) {
     const rows = columns > 1 ? room : part.length;
     column(part, x, seal.y - 26 - rows * 38, 32, 38);
   }
-  pen.fillStyle = "#b9382a";
-  pen.beginPath();
-  pen.roundRect(seal.x, seal.y, seal.size, seal.size, [9, 7, 11, 6]);
-  pen.fill();
+  box("#b9382a", seal.x, seal.y, seal.size, seal.size, [9, 7, 11, 6]);
   column("仙人", seal.x + 63, seal.y + 8, 34, 36, "#fff6ee");
   column("指路", seal.x + 25, seal.y + 8, 34, 36, "#fff6ee");
 
   // Foot: the remark, and a code to draw a stick of one's own.
   const panel = { x: 64, y: 1122, width: width - 128, height: 254 };
-  pen.fillStyle = "#fffbf2e6";
-  pen.beginPath();
-  pen.roundRect(panel.x, panel.y, panel.width, panel.height, 24);
-  pen.fill();
+  box("#fffbf2e6", panel.x, panel.y, panel.width, panel.height, 24);
   const dot = 6;
   const rows = code.split(" ");
   const left = panel.x + panel.width - 34 - rows.length * dot;

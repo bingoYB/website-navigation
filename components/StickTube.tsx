@@ -37,8 +37,12 @@ export default function StickTube() {
           <stop offset=".35" stopColor="#f3e0b4" />
           <stop offset="1" stopColor="#cfab70" />
         </linearGradient>
+        <radialGradient id="tube-shade">
+          <stop offset=".45" stopColor="#14263a" stopOpacity=".24" />
+          <stop offset="1" stopColor="#14263a" stopOpacity="0" />
+        </radialGradient>
       </defs>
-      <ellipse className="tube-shade" cx="120" cy="330" rx="82" ry="12" />
+      <ellipse cx="120" cy="330" rx="98" ry="18" fill="url(#tube-shade)" />
       <g className="tube-body">
         <ellipse cx="120" cy="158" rx="62" ry="15" fill="url(#tube-mouth)" />
         {sticks.map(({ turn, top, x }, i) => (

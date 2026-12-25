@@ -5,19 +5,33 @@ import { numeral } from "./numeral";
 export const clauses = (verse: string) =>
   verse.split(/[，。；？]/).filter(Boolean);
 
-/**
- * Lines of about the same length, none wider than `limit`. Punctuation neither
- * starts a line nor is left behind by what it opens.
- */
+/** The words of a text, each with the punctuation that belongs to it. */
+function words(text: string) {
+  const segments = Intl.Segmenter
+    ? Array.from(
+        new Intl.Segmenter("zh", { granularity: "word" }).segment(text),
+        ({ segment }) => segment,
+      )
+    : // Older browsers: single characters, and Latin words.
+      text.match(/[\x21-\x7e]+|./gu);
+  const parts: string[] = [];
+  for (const segment of segments) {
+    const joined =
+      /^[，。、：；！？」』》）… ]/.test(segment) ||
+      /[「『《（]$/.test(parts.at(-1) ?? "");
+    if (joined && parts.length) parts[parts.length - 1] += segment;
+    else parts.push(segment);
+  }
+  return parts;
+}
+
+/** Lines of whole words and about the same length, none wider than `limit`. */
 export function wrapText(
   text: string,
   limit: number,
   measure: (text: string) => number,
 ) {
-  // Latin words stay whole.
-  const parts = text.match(
-    /[「《（]?(?:[\x21-\x7e]+|.)[，。、：；！？」』》）…]*/gu,
-  );
+  const parts = words(text);
   const wrap = (room: number) => {
     const lines: string[] = [];
     for (const part of parts) {
