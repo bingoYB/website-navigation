@@ -1,6 +1,6 @@
 # 路由、搜索引擎与内容
 
-本文说明站点的路由与收录规则、答案引擎优化，以及专题与文章的写作和校验。
+本文说明站点的路由与收录规则、答案引擎优化、专题与文章的写作和校验，以及问路签的签文。
 
 ## 路由与搜索引擎
 
@@ -11,6 +11,7 @@
 | `/tools/[slug]` | 工具指南 | 是 |
 | `/topics`、`/topics/[slug]` | 专题（见「[专题与文章](#专题与文章)」） | 是 |
 | `/articles`、`/articles/[slug]` | 文章 | 是 |
+| `/ask` | 问路签：抽一支签，得一句古诗文和一个网站（见「[问路签](#问路签)」）。入口在侧栏、首页「今日指路」、分类页的诗句、页脚、快速查找和 404 页 | 是 |
 | `/about` | 关于本站：收录方式、巡检、广告、隐私说明、友情链接、反馈。页脚链接到它的 `#listing` 和 `#privacy` 两节，改动这两个锚点时同步修改 [components/Footer.tsx](../components/Footer.tsx) | 是 |
 | `/start` | 设置起始页：各浏览器和手机的设置步骤，在 [data/start.ts](../data/start.ts) 维护，菜单名称以每节链接的官方说明为准。入口在首页常用网站下方、页脚和快速查找 | 是 |
 | `/promote` | 推广合作：在售的广告位、价格和素材要求，可以整页关闭（见「[推广合作页](ads.md#推广合作页)」） | 打开后收录；关闭时是 `noindex` 的 404 页 |
@@ -28,7 +29,7 @@ canonical、Open Graph、sitemap 和 robots 默认使用 `https://nav.imbingo.to
 ### 标题与分享图
 
 - 分类页的标题是「分类名 + 导航：关键词」，关键词在 [data/taxonomy.ts](../data/taxonomy.ts) 的 `categoryKeywords` 维护。分组有较大变化时同步修改，只写分类里确实有的内容。
-- 专题和文章各有一张 1200×630 的分享图，由 [scripts/make-share.mjs](../scripts/make-share.mjs) 生成到 `public/brand/share/`，图上的标题记录在 [data/share.json](../data/share.json)。新增内容或改标题后重新运行脚本（用法见文件开头，需要字体包）；没有运行时，页面自动改用品牌图，不会显示旧标题。
+- 专题、文章和问路签各有一张 1200×630 的分享图，由 [scripts/make-share.mjs](../scripts/make-share.mjs) 生成到 `public/brand/share/`，图上的标题记录在 [data/share.json](../data/share.json)。新增内容或改标题后重新运行脚本（用法见文件开头，需要字体包）；没有运行时，页面自动改用品牌图，不会显示旧标题。
 - 其他页面使用 `public/brand/share.png`。
 
 ### 通知搜索引擎
@@ -123,3 +124,18 @@ content/
 侧栏有「专题」「文章」入口；首页有「专题与文章」区块；分类页有同分类专题时显示「相关专题」；有文章的网站卡片显示「介绍」。sitemap 收录四类路由，专题、文章和指南带 `lastModified`。统计的 page_view 新增 `topic`、`article` 两个固定标签（完整标签见「[统计与隐私](privacy.md#统计与隐私)」）。
 
 `npm test` 覆盖 frontmatter 校验、站点匹配与失效回退、slug 唯一性。`npm run verify:export` 额外检查新页面的 canonical 与 sitemap、唯一 h1、面包屑、JSON-LD 与正文一致（专题 `ItemList` 与网站列表、FAQ、文章日期与标签）、文章 citation 为 https 且在页面可见，以及索引页是否列出全部已导出的页面。
+
+## 问路签
+
+`/ask` 让访客抽一支签，得到一句古诗文、一句闲话和一个可以去的网站。签文在 [data/sticks.ts](../data/sticks.ts)，每支对应目录里的一个分组，目前 46 支。分类页的分组标题旁和首页「今日指路」用的是同一份诗句。
+
+新增分组后补一支签：
+
+- 加在数组末尾，不插队、不删除、不调换顺序。第几签由位置决定，已经写在访客保存的图片和链接（`/ask#46`）里。
+- `verse` 用古诗文原句，先查到可靠的出处，再写进 `source`。`name` 取其中最为人熟知的一句，与原文一致。
+- `todo`（宜）不超过 7 个字，`says`（仙人说）不超过 48 个字，写这组网站能帮上什么忙，语气轻松。不写吉凶和运势，也不拿人取笑。
+- 用到新的字时重新生成字体，方法见 [scripts/subset-fonts.mjs](../scripts/subset-fonts.mjs) 开头。漏了这一步，`npm test` 会指出缺的字。
+
+分组从目录里删除后，对应的签不再被抽到，旧链接仍能打开。去处每天换一个，有图标、简介完整的网站排在前面，规则与「今日指路」相同（[utils/dailySites.ts](../utils/dailySites.ts)）。
+
+「存成图片」由浏览器绘制（[utils/stickPicture.ts](../utils/stickPicture.ts)），不经过服务器。图上的二维码固定指向 `https://nav.imbingo.top/ask?ref=qian`，换域名时重新生成。扫码和点开分享链接的访客，在统计里的来源是 `ref:qian`。

@@ -1,6 +1,7 @@
 import { metadataFor } from "@/utils/seo";
 import { categories, often, sites } from "@/data";
 import { guides } from "@/data/guides";
+import { sticks } from "@/data/sticks";
 import Search from "@/components/Search";
 import Scene from "@/components/Scene";
 import Dashboard from "@/components/Dashboard";
@@ -23,6 +24,12 @@ export const metadata = metadataFor(
 
 export default function Home() {
   const catalog = [...sites, ...often.flatMap((g) => g.item)];
+  // One object for both readers, so that the page carries it once.
+  const directory = categories.map(({ id, title, sub }) => ({
+    id,
+    title,
+    sub,
+  }));
   return (
     <>
       <div className="stage">
@@ -36,15 +43,21 @@ export default function Home() {
             catalog={catalog}
             categories={categories.map(({ id, title }) => ({ id, title }))}
           />
-          <AdSlot id="home-hero" fallback={<DailySite sites={sites} />} />
+          <AdSlot
+            id="home-hero"
+            fallback={
+              <DailySite
+                categories={directory}
+                verses={Object.fromEntries(
+                  sticks.map(({ group, name }) => [group, name]),
+                )}
+              />
+            }
+          />
         </div>
       </div>
       <Directory
-        categories={categories.map(({ id, title, sub }) => ({
-          id,
-          title,
-          sub,
-        }))}
+        categories={directory}
         links={Object.fromEntries(guides.map((g) => [g.site.url, g.slug]))}
       />
       <AdSlot id="home-mid" />

@@ -10,6 +10,7 @@ test("sidebar highlight follows the route", () => {
   expect(railCurrent("/topics/pdf-tools")).toBe("topics");
   expect(railCurrent("/articles")).toBe("articles");
   expect(railCurrent("/articles/doc2x")).toBe("articles");
+  expect(railCurrent("/ask")).toBe("ask");
   expect(railCurrent("/me")).toBe("me");
   expect(railCurrent("/admin")).toBeUndefined();
   expect(railCurrent("/nav")).toBeUndefined();

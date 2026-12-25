@@ -12,7 +12,7 @@ jest.mock("@/utils/assetPath", () => ({ assetPath: (p: string) => "/base" + p })
   virtual: true,
 });
 
-import SiteIcon from "../../components/SiteIcon";
+import SiteIcon, { presentable } from "../../components/SiteIcon";
 
 describe("SiteIcon", () => {
   test("a listed host shows its self-hosted icon", () => {
@@ -71,4 +71,14 @@ describe("SiteIcon", () => {
     expect(html).toContain('src="/base/icons/example.com.webp"');
     expect(html).toContain('loading="lazy"');
   });
+});
+
+test("a recommended site has an icon and a real description", () => {
+  const desc = "在线压缩图片，可以对比压缩前后的画质。";
+  const site = { name: "Example", url: "https://example.com/", desc };
+  expect(presentable(site)).toBe(true);
+  expect(presentable({ ...site, desc: "压缩图片" })).toBe(false);
+  expect(presentable({ ...site, url: "https://other.example.org/" })).toBe(
+    false,
+  );
 });

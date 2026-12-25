@@ -20,7 +20,7 @@
 | `page`、`click` | 页面浏览和出站点击，标签是页面类型 |
 | `search`、`search_empty` | 提交搜索（`local` 或 `engine`）和无本地结果 |
 | `ad_view`、`ad_click` | 广告位 id |
-| `action` | `favorite_add`、`signup`、`submit_open`、`submit_done`、`install`、`start_open`、`promote_mail`（在 `/promote` 复制邮箱或打开邮件应用） |
+| `action` | `favorite_add`、`signup`、`submit_open`、`submit_done`、`install`、`start_open`、`promote_mail`（在 `/promote` 复制邮箱或打开邮件应用）、`ask_draw`（抽签）、`ask_picture`（把签存成图片） |
 
 - 不发送、不保存：搜索文本、目标网址、来源网址，以及任何用户、设备或会话标识。
 - 「第一次」由浏览器判断：localStorage 的 `stats.v1` 只存最近一次访问和最近一次使用的日期，sessionStorage 的 `stats.session` 只标记本次会话已经记过来源。清除浏览器数据后会重新算作新访客。
@@ -34,5 +34,7 @@
 ## 本地保存与账号
 
 「最近访问」记录从本站打开的最近 12 个网站的网址和名称，只写入本浏览器的 localStorage（`recent.v1`），登录后也不会上传，不产生统计事件，可以在搜索框下方、`⌘K` 面板或 `/me` 里清空。实现在 [utils/recent.ts](../utils/recent.ts)。
+
+问路签当天最后抽到的签号写在 localStorage 的 `ask.v1`，只有日期和号码，第二天不再使用，也不会上传。统计只记抽签的次数，不记抽到哪一支。
 
 登录后，账号邮箱和收藏保存在 Supabase，收藏只有本人可读写。自定义收藏属于个人数据，不产生任何带内容的统计事件。未登录的访客只会向 Supabase 请求公开的导航数据，不加载登录脚本。推荐网站的内容会公开发布为 GitHub Issue，表单提示用户不要填写个人信息；人机验证由 Cloudflare Turnstile 完成。

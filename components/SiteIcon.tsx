@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import icons from "@/data/icons.json";
+import type { Site } from "@/data/schema";
 import { assetPath } from "@/utils/assetPath";
 
 /** Hosts with a self-hosted icon in public/icons (scripts/fetch-icons.mjs). */
@@ -29,6 +30,9 @@ export function iconPath(url: string) {
     ? assetPath("/icons/" + host + ".webp")
     : undefined;
 }
+/** A recommended site is an icon and one sentence, so both should say something. */
+export const presentable = ({ url, desc }: Site) =>
+  Boolean(iconPath(url)) && desc.trim().length >= 12;
 export function GithubMark() {
   return (
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

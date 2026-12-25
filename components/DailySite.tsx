@@ -1,30 +1,45 @@
 "use client";
 import { RefreshCw } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { Site } from "@/data/schema";
-import { useLiveSites } from "@/state/catalog";
+import type { Category } from "@/data/schema";
+import { useLiveCategories } from "@/state/catalog";
 import { dailySites, dayKey } from "@/utils/dailySites";
 import { displayName, summary } from "@/utils/display";
 import { useFavorites } from "./Favorites";
+import IntentLink from "./IntentLink";
 import { useNow } from "./Luminary";
-import SiteIcon, { iconPath } from "./SiteIcon";
-
-/** The tile is an icon and one sentence, so both should say something. */
-const ready = ({ url, desc }: Site) =>
-  Boolean(iconPath(url)) && desc.trim().length >= 12;
+import SiteIcon, { presentable } from "./SiteIcon";
 
 /**
- * 今日指路: one catalog site a day that is not among the favorites next to it.
- * Fills the home-hero ad slot whenever there is no ad to show.
+ * 今日指路: one catalog site a day that is not among the favorites next to it,
+ * under the verse of its group. Fills the home-hero ad slot whenever there is
+ * no ad to show.
  */
-export default function DailySite({ sites: snapshot }: { sites: Site[] }) {
-  const sites = useLiveSites(snapshot);
+export default function DailySite({
+  categories: snapshot,
+  verses,
+}: {
+  categories: Pick<Category, "id" | "sub">[];
+  /** By "<category id>/<group slug>", see data/sticks.ts. */
+  verses: Record<string, string>;
+}) {
+  const categories = useLiveCategories(snapshot);
+  const { sites, verseOf } = useMemo(() => {
+    const groups = categories.flatMap(({ id, sub }) =>
+      sub.map(({ slug, item }) => ({ verse: verses[id + "/" + slug], item })),
+    );
+    return {
+      sites: groups.flatMap(({ item }) => item),
+      verseOf: (url: string) =>
+        groups.find(({ item }) => item.some((site) => site.url === url))?.verse,
+    };
+  }, [categories, verses]);
   const { items } = useFavorites();
   const now = useNow();
   const day = now && dayKey(now);
   const [skipped, setSkipped] = useState(0);
   const deck = useMemo(
-    () => (day ? dailySites(sites, day, ready) : []),
+    () => (day ? dailySites(sites, day, presentable) : []),
     [sites, day],
   );
   const fresh = useMemo(() => {
@@ -35,9 +50,11 @@ export default function DailySite({ sites: snapshot }: { sites: Site[] }) {
   // Empty in the exported HTML: the day is only known in the browser.
   const site = fresh[skipped % fresh.length];
   const name = site && displayName(site.name);
+  const verse = site && verseOf(site.url);
   return (
     <section className="hero-tile daily" aria-labelledby="daily-heading">
       <h2 id="daily-heading">今日指路</h2>
+      {verse && <p className="daily-verse">{verse}</p>}
       {site && (
         <a
           key={site.url}
@@ -55,15 +72,18 @@ export default function DailySite({ sites: snapshot }: { sites: Site[] }) {
           </span>
         </a>
       )}
-      <button
-        type="button"
-        className="daily-next"
-        disabled={fresh.length < 2}
-        onClick={() => setSkipped(skipped + 1)}
-      >
-        <RefreshCw size={13} />
-        <span>换一个</span>
-      </button>
+      <div className="daily-tools">
+        <IntentLink href="/ask">抽签</IntentLink>
+        <button
+          type="button"
+          aria-label="换一个"
+          disabled={fresh.length < 2}
+          onClick={() => setSkipped(skipped + 1)}
+        >
+          <RefreshCw size={13} />
+          <span>换一个</span>
+        </button>
+      </div>
       <span className="sr-only" role="status">
         {skipped > 0 && name}
       </span>

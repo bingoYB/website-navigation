@@ -207,6 +207,32 @@
   align-items: baseline;
   margin-bottom: 14px;
 }
+.group-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: 14px;
+}
+.group-head h2 {
+  flex: 1;
+  margin: 0;
+}
+/* The verse of the group's stick, at the far end of the line. */
+.epigraph {
+  --song: "Nav Song", "Nav Song Sticks", var(--song-rest);
+  flex: none;
+  font: 600 15px/1.5 var(--song);
+  letter-spacing: 0.08em;
+  color: color-mix(in srgb, var(--pigment) 62%, var(--muted));
+}
+.epigraph:hover {
+  color: var(--pigment);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.epigraph-name {
+  display: none;
+}
 .category-section[id] h2 {
   counter-increment: chapter;
 }
@@ -731,6 +757,19 @@
   }
   .category-section[id] h2::before {
     font-size: 23px;
+  }
+  /* Only the words people know. */
+  .group-head {
+    gap: 12px;
+  }
+  .epigraph {
+    font-size: 13px;
+  }
+  .epigraph-verse {
+    display: none;
+  }
+  .epigraph-name {
+    display: inline;
   }
   .neighbours {
     gap: 10px;

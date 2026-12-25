@@ -61,6 +61,7 @@ The interface, the directory content and the maintainer docs in `handbook/` are 
 
 - **Tool guides**: question-and-answer pages that explain what a tool does and how to use it, with links to official sources.
 - **Topics and articles**: a topic introduces a set of sites for one scenario; an article covers a single site and cites its sources. Both are written in Markdown.
+- **Asking the way**: [/ask](https://nav.imbingo.top/ask) (in Chinese) lets you shake a bamboo holder and draw a stick with a classical verse, a light remark and a site to visit. You can save it as a picture.
 
 **Running the site**
 
