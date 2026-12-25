@@ -129,7 +129,7 @@ export function HomeContent() {
   );
 }
 
-/** Category page block, rendered only when topics share the category. */
+/** Category page block: its newest topics, rendered only when it has any. */
 export function RelatedTopics({ category }: { category: string }) {
   const items = topicsFor(category);
   if (!items.length) return null;
@@ -139,7 +139,13 @@ export function RelatedTopics({ category }: { category: string }) {
         <Layers />
         相关专题
       </h2>
-      <TopicList items={items} />
+      <TopicList items={items.slice(0, 4)} />
+      {items.length > 4 && (
+        <Link className="more" href="/topics" prefetch={false}>
+          全部专题
+          <ArrowRight size={15} />
+        </Link>
+      )}
     </section>
   );
 }
