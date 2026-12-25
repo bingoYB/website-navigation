@@ -45,7 +45,10 @@
 **查找**
 
 - **两级目录**：工具、开发、设计、知识、资讯、生活、娱乐 7 个分类，每类再分组。分组有固定锚点，可以直接分享链接。
-- **搜索**：检索整个目录和自己的自定义收藏，也可以切换到百度、必应、Google、GitHub、知乎或哔哩哔哩。
+- **搜索**：检索整个目录和自己的自定义收藏，可以直接说想办的事，比如「把图片背景去掉」；也可以切换到百度、必应、Google、GitHub、知乎、哔哩哔哩，或者带着问题去问秘塔、Kimi、ChatGPT。
+- **问仙人**：说一件想办的事，由 AI 从目录里挑几个网站并说明理由。只在 Cloudflare Workers AI 的免费额度内使用，每天有次数上限。
+- **让 AI 帮我选**：在分类页和专题页，把一组网站连同你的问题带给 AI 助手。
+- **在 AI 里用**：提供只读的 [MCP](https://nav.imbingo.top/ai) 地址，Claude、Cursor 等程序可以直接查目录。
 - **快速查找**：任何页面按 `⌘K`（Windows 为 `Ctrl K`）查找网站、分类和常用操作；首页、分类页和 `/me` 按 `/` 聚焦页内搜索框。
 - **最近访问**：记住最近打开的 12 个网站，只保存在本浏览器。
 
@@ -193,7 +196,7 @@ fork 的定时工作流默认不运行，在仓库的 Actions 页启用「Sync c
 
 ### 部署到其他平台
 
-`docs/` 是纯静态文件，可以放到任何静态托管。没有 Worker 时，站内推荐表单不可用，其余功能照常。部署在子路径下时，构建和校验都要设置 `NEXT_PUBLIC_BASE_PATH`，例如 `/website-navigation`。
+`docs/` 是纯静态文件，可以放到任何静态托管。没有 Worker 时，站内推荐表单、问仙人和 MCP 接口不可用，其余功能照常。部署在子路径下时，构建和校验都要设置 `NEXT_PUBLIC_BASE_PATH`，例如 `/website-navigation`。
 
 ## 配置
 
@@ -251,7 +254,7 @@ flowchart LR
 | `supabase/` | 数据库迁移、种子数据和本地栈配置 |
 | `tests/` | Jest 单元测试 |
 | `utils/` | 公共函数：配置、搜索、收藏、统计事件、SEO、广告校验等 |
-| `worker/` | Cloudflare Worker：推荐网站接口 `/api/submit` |
+| `worker/` | Cloudflare Worker：推荐网站接口 `/api/submit`、问仙人 `/api/consult`、MCP 接口 `/mcp` |
 
 `docs/` 是构建输出目录，不提交；项目文档在 `handbook/`。
 
@@ -291,6 +294,7 @@ npm test -- --runInBand
 - 未登录的访客只向 Supabase 请求公开的导航数据。登录后账号邮箱和收藏保存在 Supabase，收藏只有本人可读写。
 - 「最近访问」只保存在本浏览器，不上传。
 - 搜索联想会把输入内容发送到 Bing；推荐网站的内容会公开发布为 GitHub Issue。
+- 问仙人只在访客提问时把问题发给 Cloudflare Workers AI，不保存、不写日志；带着问题去问其他 AI 时，会打开对方的网站并带上输入的文字。
 
 完整说明见「[统计与隐私](handbook/privacy.md)」。
 
