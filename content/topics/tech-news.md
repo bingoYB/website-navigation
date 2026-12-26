@@ -2,7 +2,7 @@
 title: 科技资讯网站推荐：每天看什么，怎么用 RSS 订阅不被刷屏
 description: 时间少就看 Readhub 的每日早报，想知道数码新品看 IT之家，关心开源看 Solidot 和 HelloGitHub，周五读一期阮一峰的科技爱好者周刊。这份清单按更新频率和内容类型分组，并说明怎样用 RSS 把它们收进一个地方，每天十五分钟看完。
 category: news
-updated: 2026-12-25
+updated: 2026-12-26
 sections:
   - heading: 每天快速浏览
     sites:
@@ -20,6 +20,8 @@ sections:
         note: 每周五发一期科技爱好者周刊，收录文章、工具和观点；错过几期也不要紧，可以集中补读。
       - url: https://www.qbitai.com/
         note: 国内外人工智能的新模型和论文消息，更新快；涉及跑分和“超越”的说法，去看原论文或官方公告。
+      - url: https://www.jiqizhixin.com/
+        note: 人工智能论文和行业报道，每天更新多篇，首页还有新开源模型的简介；不登录只能看标题，读正文要登录，往期文章库需订阅。
   - heading: 开源和程序员社区
     sites:
       - url: https://www.solidot.org/
