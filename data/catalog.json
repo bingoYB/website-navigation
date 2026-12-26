@@ -286,6 +286,11 @@
             "url": "https://slidesgo.com/",
             "desc": "按主题和风格筛选适用于 Google Slides 和 PowerPoint 的演示模板。",
             "name": "Slidesgo"
+          },
+          {
+            "url": "https://www.socialecho.cn/",
+            "desc": "集中管理多个海外社媒账号的发布、评论、私信和数据分析，面向出海团队。需注册，免费版限 1 个账号。",
+            "name": "SocialEcho"
           }
         ],
         "slug": "office",
@@ -789,8 +794,7 @@
           {
             "url": "https://zh.snipaste.com/",
             "desc": "截图并把图片贴在屏幕上的桌面工具。",
-            "name": "Snipaste",
-            "disabled": true
+            "name": "Snipaste"
           },
           {
             "url": "https://ninite.com/",
@@ -3614,6 +3618,11 @@
             "url": "https://musclewiki.com/zh-cn",
             "desc": "点击人体肌肉图，查看对应的健身动作演示。",
             "name": "MuscleWiki"
+          },
+          {
+            "url": "https://healthvietnam.com/zh/tools",
+            "desc": "60 款健康与化验计算器，可算 BMI、血脂、肾功能等，有中文界面。免费免注册，偶有人机验证，结果仅供参考。",
+            "name": "Health Vietnam"
           }
         ],
         "slug": "health",
@@ -3872,6 +3881,11 @@
             "url": "https://yinghezhinan.com/",
             "desc": "按在线点播、下载、网盘和字幕分类整理影视入口，也收录电视端应用。",
             "name": "硬核指南"
+          },
+          {
+            "url": "https://psa-archive.pages.dev/films/",
+            "desc": "在线看 191 部中外公益广告，可按片名、年份和主题筛选，另有主题班会片单。免费免注册，部分老片版权未核验。",
+            "name": "公益影像档案馆"
           }
         ],
         "slug": "video",
@@ -3924,6 +3938,11 @@
             "url": "https://yuc.wiki/",
             "desc": "按季度查看日本动画新番列表，回查历年播出作品。",
             "name": "长门番堂"
+          },
+          {
+            "url": "https://mutantpowers.com/",
+            "desc": "查 X 战警角色在漫画里的代表战绩、能力限制和原刊期号，可两两对比、自排强度榜。免费免注册，英文界面，含剧透。",
+            "name": "Mutant Powers"
           }
         ],
         "slug": "anime",

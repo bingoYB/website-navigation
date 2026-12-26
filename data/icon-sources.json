@@ -1765,6 +1765,13 @@
     "size": 180,
     "date": "2026-12-20"
   },
+  "healthvietnam.com": {
+    "source": "https://healthvietnam.com/favicon.ico",
+    "kind": "origin-favicon",
+    "format": "ico",
+    "size": 48,
+    "date": "2026-12-26"
+  },
   "hello-algo.com": {
     "miss": "not square (128×62)",
     "date": "2026-12-20"
@@ -2718,6 +2725,13 @@
     "size": 32,
     "date": "2026-12-20"
   },
+  "mutantpowers.com": {
+    "source": "https://img.mutantpowers.com/s_6p4d6q1o5h5w31/icon-180.793b605d10.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-26"
+  },
   "mvyxws.com": {
     "source": "http://www.mvyxws.com/favicon.ico",
     "kind": "catalog",
@@ -3171,6 +3185,13 @@
     "format": "png",
     "size": 658,
     "date": "2026-12-20"
+  },
+  "psa-archive.pages.dev": {
+    "source": "https://psa-archive.pages.dev/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-26"
   },
   "pubscholar.cn": {
     "source": "https://pubscholar.cn/static/favicon-wfn3fg.ico",
@@ -3671,6 +3692,13 @@
     "size": 48,
     "date": "2026-12-20",
     "catalogIcon": "http://www.sobaidupan.com/favicon.ico"
+  },
+  "socialecho.cn": {
+    "source": "https://www.socialecho.cn/favicon.ico",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 1458,
+    "date": "2026-12-26"
   },
   "solidot.org": {
     "source": "https://www.solidot.org/favicon.ico",
