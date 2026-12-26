@@ -758,7 +758,7 @@
           },
           {
             "url": "https://github.com/gorhill/uBlock",
-            "desc": "高效轻量的开源广告拦截插件，同时可以屏蔽各种跟踪脚本。",
+            "desc": "高效轻量的开源广告拦截插件，也能屏蔽跟踪脚本。Chrome 应用商店已下架，在 Firefox 上效果最好。",
             "name": "uBlock Origin"
           },
           {
