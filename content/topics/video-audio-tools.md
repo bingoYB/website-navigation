@@ -2,7 +2,7 @@
 title: 录屏、剪视频、转格式、去人声：免费视频音频工具推荐
 description: 录屏用 OBS，剪短视频用剪映，压缩和转码用 HandBrake，想在网页里快速处理就用 123apps。这份清单按录制、剪辑、转换、分离人声和转文字分组，标出哪些要安装、哪些会上传文件，并附录屏没有声音、视频打不开时的排查方法。
 category: tools
-updated: 2026-12-25
+updated: 2026-12-26
 sections:
   - heading: 录制屏幕
     sites:
@@ -10,8 +10,8 @@ sections:
         note: 免费开源，录多久都行，没有水印，还能直播；适合录课程和游戏，第一次用要花十分钟设置场景和声音。
       - url: https://www.apowersoft.cn/free-online-screen-recorder
         note: 在浏览器里点一下就能录，官网说明没有水印和时长限制；超过一小时的内容官方也建议改用桌面软件。
-      - url: https://www.screentogif.com/
-        note: 只录一小块屏幕、做成 GIF 演示操作步骤时用；只有 Windows 版。官网现在会转到作者的新软件 N-Studio，页面里仍有它的下载入口。
+      - url: https://nicke.tech/screentogif
+        note: 只录一小块屏幕、做成 GIF 演示操作步骤时用；只有 Windows 版，要求 Windows 10 或更高版本。作者另外推出了后继软件 N-Studio，ScreenToGif 仍可下载。
   - heading: 剪辑和配字幕
     sites:
       - url: https://www.capcut.cn/

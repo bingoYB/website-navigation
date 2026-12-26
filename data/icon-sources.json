@@ -2808,6 +2808,13 @@
     "miss": "icons too small (largest 16px)",
     "date": "2026-12-23"
   },
+  "nicke.tech": {
+    "source": "https://nicke.tech/assets/images/n-tech/icons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-26"
+  },
   "ninite.com": {
     "miss": "icons too small (largest 16px)",
     "date": "2026-12-23"
@@ -3502,13 +3509,6 @@
     "date": "2026-12-20",
     "catalogIcon": "https://screendump.techulus.com/favicon.ico"
   },
-  "screentogif.com": {
-    "source": "https://nicke.tech/assets/images/n-tech/icons/apple-touch-icon.png",
-    "kind": "touch-icon",
-    "format": "png",
-    "size": 180,
-    "date": "2026-12-20"
-  },
   "scrimba.com": {
     "source": "https://scrimba.com/static/brand/favicon-256x256.png",
     "kind": "touch-icon",
@@ -4103,13 +4103,6 @@
   "typlog.com": {
     "source": "https://typlog.com/apple-touch-icon.png",
     "kind": "origin-touch-icon",
-    "format": "png",
-    "size": 180,
-    "date": "2026-12-20"
-  },
-  "ublockorigin.com": {
-    "source": "https://ublockorigin.com/img/favicons/apple-touch-icon.png",
-    "kind": "touch-icon",
     "format": "png",
     "size": 180,
     "date": "2026-12-20"
