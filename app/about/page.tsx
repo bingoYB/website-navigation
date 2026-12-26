@@ -9,7 +9,7 @@ import { categories, sites } from "@/data";
 import { articles, topics } from "@/data/content";
 import { contactEmail, friends, issuesUrl, since } from "@/data/links";
 import { promotion } from "@/data/promotion";
-import { repoUrl } from "@/utils/config";
+import { clarityId, repoUrl } from "@/utils/config";
 import { metadataFor, publisher } from "@/utils/seo";
 
 const name = "关于本站";
@@ -126,8 +126,25 @@ export default function About() {
             <li>
               <strong>访问统计</strong>
               ：使用百度统计，另外在自己的数据库里保存匿名的每日总数，例如访客数、来源类别、最先打开的页面、点击和搜索次数。事件只用固定标签，不附带搜索内容、目标网址和用户标识。浏览器里只记下最近访问和使用的日期，用来判断是不是当天第一次。不想被统计，开启浏览器的
-              DNT 或 GPC 即可，两种统计都会停用。
+              DNT 或 GPC 即可，所有统计都会停用。
             </li>
+            {clarityId && (
+              <li>
+                <strong>热力图和操作录像</strong>
+                ：使用微软 Clarity
+                了解页面哪里好用、哪里不好用。它会记录打开的页面、点击的位置和链接、滚动、鼠标移动，以及浏览器和设备信息，并用
+                Cookie
+                区分访客。页面文字和你输入的内容在浏览器里遮盖后才发送。登录后，或收藏、最近访问里有目录以外的网址时，不会录制；「我的收藏」只记下打开过，不记内容。数据由微软保存，按
+                <a
+                  href="https://privacy.microsoft.com/privacystatement"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  微软隐私声明
+                </a>
+                处理。
+              </li>
+            )}
             <li>
               <strong>收藏</strong>
               ：未登录时只保存在本浏览器。登录后，账号邮箱和收藏保存在

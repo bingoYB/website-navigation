@@ -12,4 +12,7 @@ export const supabaseKey =
 // a copy hosted without it; worker/submit.ts must allow that copy.
 export const apiBase = process.env.NEXT_PUBLIC_API_BASE ?? "";
 
+// Microsoft Clarity project. Empty: Clarity is never loaded.
+export const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID ?? "zyw29tcbqr";
+
 export const repoUrl = "https://github.com/bingoYB/website-navigation";
