@@ -39,6 +39,7 @@ import { railCurrent } from "@/utils/railCurrent";
 import { loadRecent, recordVisit } from "@/utils/recent";
 import { applySky, currentMode } from "@/utils/sky";
 import Brand from "../Brand";
+import Clarity from "../Clarity";
 import { categoryIcons } from "../categoryIcons";
 import Footer from "../Footer";
 import { Switch } from "../form";
@@ -448,6 +449,7 @@ export default function Layout({
           </div>
           <SubmitHost />
           <RailTip />
+          <Clarity />
           <PaletteHost menu={menu} />
         </Favorites>
       </AuthProvider>

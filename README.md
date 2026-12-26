@@ -149,6 +149,7 @@ npx supabase db push --remote --include-seed
 | [utils/config.ts](utils/config.ts) | Supabase 地址、publishable key、`repoUrl` | 页面、目录同步和巡检仍连接原站的数据库 |
 | [wrangler.jsonc](wrangler.jsonc) | `vars` 中接收推荐的仓库、Supabase 地址和 publishable key | 推荐会提交到原站仓库，查重查的是原站目录 |
 | [components/Analytics.tsx](components/Analytics.tsx) | 百度统计 ID；不需要统计就从 [app/layout.tsx](app/layout.tsx) 移除 `<Analytics />` | 访问数据计入原站的统计 |
+| [utils/config.ts](utils/config.ts) | `clarityId`：Microsoft Clarity 项目 ID，也可以用环境变量 `NEXT_PUBLIC_CLARITY_ID` 设置；留空则不加载 | 热力图和录像计入原站的项目 |
 | [scripts/setup-secrets.mjs](scripts/setup-secrets.mjs) | `domains` 中的域名 | 人机验证不认你的域名 |
 | [data/links.ts](data/links.ts)、[components/Layout/index.tsx](components/Layout/index.tsx)、[.github/ISSUE_TEMPLATE/config.yml](.github/ISSUE_TEMPLATE/config.yml) | 友情链接、作者、仓库和站点链接 | 链接指向原站 |
 
@@ -290,7 +291,8 @@ npm test -- --runInBand
 以下是 nav.imbingo.top 的做法：
 
 - 使用百度统计，另外在 Supabase 保存匿名的每日总数（访客、来源类别、最先打开的页面、点击和搜索次数等），不保存单次访问记录。事件只用固定标签，不附带搜索文本、目标网址或用户标识。
-- 不想被统计，启用浏览器的 DNT 或 GPC 即可，两种统计都会停用。
+- 使用 Microsoft Clarity 看热力图和操作录像。页面文字和输入内容遮盖后才发送；登录后，或收藏、最近访问里有目录以外的网址时不录制。详见 [handbook/privacy.md](handbook/privacy.md)。
+- 不想被统计，启用浏览器的 DNT 或 GPC 即可，所有统计都会停用。
 - 未登录的访客只向 Supabase 请求公开的导航数据。登录后账号邮箱和收藏保存在 Supabase，收藏只有本人可读写。
 - 「最近访问」只保存在本浏览器，不上传。
 - 搜索联想会把输入内容发送到 Bing；推荐网站的内容会公开发布为 GitHub Issue。

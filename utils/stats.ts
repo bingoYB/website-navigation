@@ -87,7 +87,8 @@ export function countedHost(hostname: string) {
   return !/^(localhost|127\.0\.0\.1)$|\.(workers|pages)\.dev$/.test(hostname);
 }
 
-function allowed() {
+/** False for automated browsers, local copies and browsers that opted out. */
+export function countingAllowed() {
   try {
     return (
       !navigator.webdriver &&
@@ -144,7 +145,7 @@ function mark(kind: keyof Dates) {
 function send() {
   const counts = queue;
   queue = [];
-  if (!allowed()) return;
+  if (!countingAllowed()) return;
   for (let i = 0; i < counts.length; i += batchSize) {
     const batch = counts.slice(i, i + batchSize);
     fetch(supabaseUrl + "/rest/v1/rpc/count_events", {
@@ -171,7 +172,7 @@ function meet() {
   person = true;
   clearTimeout(dwell);
   signs.forEach((sign) => removeEventListener(sign, meet, listening));
-  if (!allowed()) return;
+  if (!countingAllowed()) return;
   mark("visit");
   try {
     if (!sessionStorage.getItem(sessionKey)) {
@@ -207,7 +208,7 @@ function start() {
 
 /** Counts one event of track(). */
 export function count(event: string, label: string) {
-  if (!allowed()) return;
+  if (!countingAllowed()) return;
   if (!first) start();
   if (event === "page_view") page = label;
   if (metrics[event])

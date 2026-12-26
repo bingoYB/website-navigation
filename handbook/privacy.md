@@ -6,6 +6,18 @@
 
 沿用百度统计。浏览器启用 DNT 或 GPC 时不加载统计脚本。新增的 navigation 事件仅使用固定标签，记录页面类型、搜索提交、提交时无本地结果和出站点击，不附带搜索文本、目标 URL 或用户标识。页面类型标签由 [utils/events.ts](../utils/events.ts) 的 `pageLabel()` 按路由给出：`home`、`category`、`detail`（指南页）、`topic`、`article`、`personal`（`/me`）、`about`、`start`、`promote`、`ask`、`ai`。百度统计自身的访问数据由其脚本处理。搜索引擎、天色和侧栏等偏好保存在本地，原有 Bing 联想会将输入内容发送到 Bing，失败或超时不影响本地检索。
 
+## Microsoft Clarity
+
+热力图和操作录像，用来看页面哪里不好用。脚本由 [components/Clarity.tsx](../components/Clarity.tsx) 和 [utils/clarity.ts](../utils/clarity.ts) 手动加载，没有用 npm 包（它也只是加载同一个远程脚本）。项目 ID 是 [utils/config.ts](../utils/config.ts) 的 `clarityId`，留空就完全不加载，`/about` 也不显示对应的说明。
+
+- 会发送：页面地址和标题、点击位置、被点击链接的完整地址、滚动、鼠标移动、浏览器和设备信息。Clarity 会写 Cookie（`_clck`、`_clsk` 等）区分访客。
+- 不发送文字：`<body>` 带 `data-clarity-mask="true"`，页面文字、图片地址、链接属性和输入内容在浏览器里遮盖后才上传，不依赖 Clarity 后台的遮盖设置。不要在显示个人内容的地方加 `data-clarity-unmask`。
+- **遮盖管不到被点击链接的地址**，所以收藏或最近访问里有目录以外的网址时，整个访客都不录制；登录后也不录制。目录还没加载完、分不清是不是私人网址时，先不录制。
+- `/me` 和 `/admin` 不录制。直接打开时不加载脚本；从其他页面进入时停止录制，Clarity 只会收到这次打开的地址和标题，没有页面内容。
+- 启用 DNT 或 GPC、自动化浏览器、本机和预览域名、存有 `stats.off` 的浏览器都不加载，规则和站内计数相同。
+- 停止和恢复用的是 clarity-js 的 `stop`、`start`，官方 API 页面没有列出。2026-12-26 用线上的 0.8.82-beta 验证过，Clarity 大版本更新后要重新核对。
+- 没有接入同意弹窗。按微软的说明，欧洲经济区、英国和瑞士的访问没有同意信号时功能受限。
+
 ## 站内计数
 
 百度统计需要登录后台查看，也常被浏览器拦截，所以网站另外保存一份匿名的每日计数，用 SQL 或 `/admin?tab=stats` 查看。它与百度统计共用 [utils/events.ts](../utils/events.ts) 的 `track()`，由 [utils/stats.ts](../utils/stats.ts) 发送到 Supabase 的 `count_events()`。

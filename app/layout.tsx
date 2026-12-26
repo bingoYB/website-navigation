@@ -50,7 +50,8 @@ export default function RootLayout({
         />
         <script dangerouslySetInnerHTML={{ __html: retryScript }} />
       </head>
-      <body>
+      {/* Clarity must not receive the text of any page, see utils/clarity.ts. */}
+      <body data-clarity-mask="true">
         <Layout menu={menu} favorites={often.flatMap((group) => group.item)}>
           {children}
         </Layout>

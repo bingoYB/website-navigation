@@ -151,6 +151,7 @@ Some values are written in the source, so change them in your fork:
 | [utils/config.ts](utils/config.ts) | Supabase URL, publishable key and `repoUrl` | Pages, catalog sync and link checks keep using the original site's database |
 | [wrangler.jsonc](wrangler.jsonc) | In `vars`: the repository that receives recommendations, the Supabase URL and the publishable key | Recommendations go to the original repository, and duplicate checks look at the original directory |
 | [components/Analytics.tsx](components/Analytics.tsx) | The Baidu Analytics ID, or remove `<Analytics />` from [app/layout.tsx](app/layout.tsx) if you don't want analytics | Your visits are counted in the original site's analytics |
+| [utils/config.ts](utils/config.ts) | `clarityId`, the Microsoft Clarity project ID, also settable with `NEXT_PUBLIC_CLARITY_ID`; empty means it is never loaded | Heatmaps and recordings go to the original site's project |
 | [scripts/setup-secrets.mjs](scripts/setup-secrets.mjs) | The domains in `domains` | Turnstile rejects your domain |
 | [data/links.ts](data/links.ts), [components/Layout/index.tsx](components/Layout/index.tsx), [.github/ISSUE_TEMPLATE/config.yml](.github/ISSUE_TEMPLATE/config.yml) | Footer links, author, repository and site links | Links point to the original site |
 
@@ -294,7 +295,8 @@ The database is the source of truth for listed sites. Please don't edit `data/ca
 This is how nav.imbingo.top handles data:
 
 - It uses Baidu Analytics and also keeps anonymous daily totals in Supabase (visitors, type of source, first page opened, clicks, searches and similar), with no record of single visits. Events use fixed labels only and never include search text, target URLs or user identifiers.
-- To opt out, enable DNT or GPC in the browser. Both kinds of analytics then stay off.
+- It uses Microsoft Clarity for heatmaps and recordings. Page text and input are masked before they are sent. Visitors who are signed in, or whose favorites or recent visits hold an address outside the directory, are not recorded. See [handbook/privacy.md](handbook/privacy.md).
+- To opt out, enable DNT or GPC in the browser. All analytics then stay off.
 - Visitors who are not signed in only request public directory data from Supabase. For signed-in users, the account email and favorites are stored in Supabase, and only the owner can read or change their favorites.
 - Recently visited sites stay in the browser and are never uploaded.
 - Search suggestions send what you type to Bing. Recommended sites are published as GitHub issues.
