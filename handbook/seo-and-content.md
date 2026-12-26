@@ -50,6 +50,7 @@ canonical、Open Graph、sitemap 和 robots 默认使用 `https://nav.imbingo.to
 
 - 山水图是多数页面最大的元素，只在样式里引用，浏览器发现得晚。[app/layout.tsx](../app/layout.tsx) 提前加载它，900px 以下的屏幕使用小图 `shanshui-small.webp`。替换图片时两张一起换，断点和 [styles/scene.css](../styles/scene.css) 的 `--painting` 保持一致。
 - 站内链接用 [components/IntentLink.tsx](../components/IntentLink.tsx)，鼠标移入或键盘聚焦时才预取目标页；直接用 `next/link` 时加上 `prefetch={false}`。
+- 左侧菜单的页面在当前页加载完一秒后，由 [components/Layout/useWarmPages.ts](../components/Layout/useWarmPages.ts) 以低优先级逐个预取，点击时直接显示；有页面正在打开时暂停；手机上打开菜单才开始，开启省流量模式或网络为 2G 时不预取。还没取到的页面，点击后菜单高亮先移动，页面顶部显示进度条。
 - 弹窗和浮层（推荐网站、编辑收藏、天色、快速查找）在第一次打开时才加载。
 
 ### 答案引擎优化（AEO）

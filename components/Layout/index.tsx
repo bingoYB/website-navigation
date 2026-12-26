@@ -6,13 +6,20 @@ import AdSlot from "../AdSlot";
 import { useLiveMenu, useLoadCatalog } from "@/state/catalog";
 import type { Site } from "@/data/schema";
 import * as m from "motion/react-m";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import {
   useParams,
   usePathname,
   useSelectedLayoutSegment,
 } from "next/navigation";
-import { useEffect, useState, useRef } from "react";
+import {
+  useEffect,
+  useMemo,
+  useState,
+  useRef,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import {
   PanelLeftClose,
   PanelLeftOpen,
@@ -49,6 +56,7 @@ import { GithubMark } from "../SiteIcon";
 import SkyPicker from "../SkyPicker";
 import IntentLink from "../IntentLink";
 import RailTip from "./RailTip";
+import useWarmPages from "./useWarmPages";
 
 export type Menu = typeof import("@/data").menu;
 // Content sections live outside the catalog menu.
@@ -63,18 +71,40 @@ const Here = () => (
   <m.i className="here" layoutId="rail-here" aria-hidden="true" />
 );
 
+type Going = Dispatch<SetStateAction<string | undefined>>;
+
+/** Reports the entry of the surrounding link while its page is on the way. */
+function Underway({ id, setGoing }: { id: string; setGoing: Going }) {
+  const { pending } = useLinkStatus();
+  useEffect(() => {
+    if (!pending) return;
+    setGoing(id);
+    // Another entry may have been clicked in the meantime.
+    return () => setGoing((now) => (now === id ? undefined : now));
+  }, [pending, id, setGoing]);
+  return null;
+}
+
 function RailLink({
+  id,
   href,
   title,
   Icon,
   active,
+  lit,
+  setGoing,
   children,
   ...rest
 }: {
+  id: string;
   href: string;
   title: string;
   Icon: LucideIcon;
+  /** The page shown belongs to this entry. */
   active: boolean;
+  /** Carries the highlight, which moves on the click, before the page does. */
+  lit: boolean;
+  setGoing: Going;
   children?: React.ReactNode;
   "data-cat"?: string;
 }) {
@@ -83,10 +113,12 @@ function RailLink({
       <IntentLink
         href={href}
         data-tip={title}
+        data-lit={lit || undefined}
         aria-current={active ? "page" : undefined}
         aria-label={title}
       >
-        {active && <Here />}
+        <Underway id={id} setGoing={setGoing} />
+        {lit && <Here />}
         <Icon size={18} />
         <span>{title}</span>
       </IntentLink>
@@ -168,6 +200,13 @@ export default function Layout({
   // would not match its prerendered markup.
   const lost = useSelectedLayoutSegment() === "/_not-found";
   const current = lost ? undefined : railCurrent(pathname);
+  const [going, setGoing] = useState<string>();
+  const entry = (id: string) => ({
+    id,
+    active: current === id,
+    lit: (going ?? current) === id,
+    setGoing,
+  });
   const [up, setUp] = useState(false);
   useEffect(() => {
     const scroll = () => setUp(window.scrollY > 520);
@@ -177,6 +216,21 @@ export default function Layout({
   }, []);
   const [drawer, setDrawer] = useState(false);
   const [expanded, setExpanded] = useState<string>();
+  // The last three hold the whole catalog and weigh as much as all the others.
+  const pages = useMemo(
+    () => [
+      ...snapshotMenu
+        .filter(({ id }) => id !== "home")
+        .map(({ id }) => "/nav/" + id),
+      "/topics",
+      "/articles",
+      "/",
+      "/ask",
+      "/me",
+    ],
+    [snapshotMenu],
+  );
+  useWarmPages(pages, { drawer, paused: !!going });
   const trigger = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
   const settings = useRef<HTMLDialogElement>(null);
@@ -269,10 +323,10 @@ export default function Layout({
                 return (
                   <div key={id}>
                     <RailLink
+                      {...entry(id)}
                       href={href}
                       title={title}
                       Icon={Icon}
-                      active={current === id}
                       data-cat={id}
                     >
                       {!!sub.length && (
@@ -308,6 +362,7 @@ export default function Layout({
                               }}
                             >
                               {label}
+                              <Underway id={id} setGoing={setGoing} />
                             </Link>
                           ))}
                         </div>
@@ -320,17 +375,17 @@ export default function Layout({
               {sections.map(({ id, title, Icon }) => (
                 <RailLink
                   key={id}
+                  {...entry(id)}
                   href={"/" + id}
                   title={title}
                   Icon={Icon}
-                  active={current === id}
                 />
               ))}
               <RailLink
+                {...entry("me")}
                 href="/me"
                 title="我的收藏"
                 Icon={Star}
-                active={current === "me"}
               />
               <hr />
               <div className="rail-row">
@@ -409,6 +464,7 @@ export default function Layout({
             aria-hidden="true"
             onClick={() => setDrawer(false)}
           />
+          {going && <div className="underway" aria-hidden="true" />}
           <div className="workspace" inert={drawer}>
             <header className="mobile-only">
               <button
@@ -433,6 +489,7 @@ export default function Layout({
             <main
               key={pathname}
               className={pathname === "/" ? undefined : "inner"}
+              aria-busy={!!going || undefined}
             >
               {children}
             </main>

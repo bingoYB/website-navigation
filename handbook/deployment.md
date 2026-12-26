@@ -41,6 +41,8 @@ GitHub Actions 在 PR 和 main 更新时运行检查、测试和完整构建（[
 
 响应头在 [public/_headers](../public/_headers)，只作用于静态文件。`/_next/static/` 下的文件名带内容哈希，浏览器长期缓存；图标缓存 7 天；站内跳转用的 `.txt` 数据加 `X-Robots-Tag: noindex`，避免和网页重复收录。`X-Content-Type-Options` 和 `Referrer-Policy` 也在这里设置，Workers 不会自动添加。
 
+带参数的路由（`app/` 里的 `[tab]`、`[slug]`），站内跳转数据的文件名含有 `$`，Cloudflare 会先跳转到编码后的地址，多一次往返。[public/_redirects](../public/_redirects) 直接返回文件；新增这类路由时补一行，测试会检查。
+
 发布切换的瞬间，新页面引用的脚本可能还取不到。`_headers` 的缓存规则对 404 同样生效，浏览器会把这个 404 保存一年，页面一直没有反应，所以 Worker 把 404 改成 `no-store`。页面头部的 [utils/retryScript.ts](../utils/retryScript.ts) 会重新获取没有加载成功的脚本和样式，成功后刷新页面，同一个标签页最多刷新三次；网络不稳定时也靠它恢复。
 
 ## 本地开发与验证

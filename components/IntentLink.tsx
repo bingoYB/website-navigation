@@ -5,8 +5,8 @@ import type { ComponentProps } from "react";
 
 /**
  * Link that fetches its page when it is about to be used. By default Next
- * fetches every visible link's page, which for the rail alone would add 160 KB
- * to each first visit, competing with the page itself.
+ * fetches the page of every visible link at once, competing with the page
+ * itself. The pages of the rail follow later (Layout/useWarmPages.ts).
  */
 export default function IntentLink({
   href,

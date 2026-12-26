@@ -1,0 +1,8 @@
+# Page data of the routes with a parameter has a $ in its file name. Cloudflare
+# answers such an address with a redirect to the encoded one, a second round
+# trip on every switch between categories. Serve the file straight away.
+# One line for each [parameter] folder in app/, see tests/units/redirects.test.ts.
+/nav/:tab/__next.nav.$d$tab.__PAGE__.txt /nav/:tab/__next.nav.%24d%24tab.__PAGE__.txt 200
+/topics/:slug/__next.topics.$d$slug.__PAGE__.txt /topics/:slug/__next.topics.%24d%24slug.__PAGE__.txt 200
+/articles/:slug/__next.articles.$d$slug.__PAGE__.txt /articles/:slug/__next.articles.%24d%24slug.__PAGE__.txt 200
+/tools/:slug/__next.tools.$d$slug.__PAGE__.txt /tools/:slug/__next.tools.%24d%24slug.__PAGE__.txt 200
