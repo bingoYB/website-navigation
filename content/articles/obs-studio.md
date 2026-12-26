@@ -32,7 +32,7 @@ faq:
     a: 添加“窗口采集”而不是“显示器采集”，这样只录选中的窗口，别的窗口盖在上面也不会录进去。
 alternatives:
   - https://www.apowersoft.cn/free-online-screen-recorder
-  - https://www.screentogif.com/
+  - https://nicke.tech/screentogif
   - https://www.capcut.cn/
 ---
 

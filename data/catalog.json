@@ -467,7 +467,7 @@
             "name": "Vocal Remover"
           },
           {
-            "url": "https://www.screentogif.com/",
+            "url": "https://nicke.tech/screentogif",
             "desc": "Windows 上的免费开源录屏工具，可录制屏幕、摄像头或画板并编辑成 GIF。",
             "name": "ScreenToGif"
           },
@@ -595,7 +595,7 @@
           },
           {
             "url": "https://wetransfer.com/",
-            "desc": "免注册发送大文件，上传后生成下载链接或直接发邮件给对方。",
+            "desc": "发送大文件，验证邮箱后上传，生成下载链接或直接发邮件给对方，收件人不用注册。",
             "name": "WeTransfer"
           },
           {
@@ -757,7 +757,7 @@
             "name": "VLC"
           },
           {
-            "url": "https://ublockorigin.com/",
+            "url": "https://github.com/gorhill/uBlock",
             "desc": "高效轻量的开源广告拦截插件，同时可以屏蔽各种跟踪脚本。",
             "name": "uBlock Origin"
           },
