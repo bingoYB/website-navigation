@@ -291,6 +291,11 @@
             "url": "https://www.socialecho.cn/",
             "desc": "集中管理多个海外社媒账号的发布、评论、私信和数据分析，面向出海团队。需注册，免费版限 1 个账号。",
             "name": "SocialEcho"
+          },
+          {
+            "url": "https://soupandao.top/r/calendar-2027",
+            "desc": "查 2027 年放假调休和每月工作日，按名单排元旦、春节值班表，免注册。整包下载要去夸克网盘，带推广链接。",
+            "name": "搜盘岛 2027 日历与值班表"
           }
         ],
         "slug": "office",
@@ -1956,6 +1961,11 @@
             "url": "https://regexper.com/",
             "desc": "将正则表达式画成路径图，查看分支、分组和重复匹配规则。",
             "name": "Regexper"
+          },
+          {
+            "url": "https://thamaraiselvans2005.github.io/prism/",
+            "desc": "比较两份 JSON 翻译文件，找出缺失、空白和占位符差异，还能演示按钮文字溢出。免注册，文件在本地处理，英文界面。",
+            "name": "Prism"
           }
         ],
         "slug": "devtools",
