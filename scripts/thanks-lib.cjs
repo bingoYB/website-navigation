@@ -84,9 +84,9 @@ function thanksComment(listing, repo) {
     "",
     "**顺便求个 ⭐ Star**",
     "",
-    `仙人指路是个人维护的开源项目，目前 Star 还不多。Star 越多，项目在 GitHub 上越容易被看到，来逛的人多了，${name}也能多一些曝光。`,
+    `仙人指路是个开源项目，目前 Star 还不多。Star 越多，项目在 GitHub 上越容易被看到，来逛的人多了，您的站点：${name}也能多一些曝光。`,
     "",
-    `互惠互利的事，欢迎[到项目主页点一个 Star](https://github.com/${repo})。不点也没关系，收录不受影响。`,
+    `互惠互利的事，欢迎[到项目主页点一个 Star](https://github.com/${repo})。`,
     "",
   ].join("\n");
 }

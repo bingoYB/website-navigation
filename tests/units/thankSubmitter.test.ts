@@ -80,6 +80,5 @@ test("the reply names the listing and asks for a star without quoting a number",
   expect(text).toContain(`(${repoUrl})`);
   expect(text).toContain("目前 Star 还不多");
   expect(text).toContain("互惠互利");
-  expect(text).toContain("收录不受影响");
   expect(text).not.toMatch(/\d\s*个 Star/);
 });
