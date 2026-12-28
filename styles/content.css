@@ -925,6 +925,22 @@
   line-height: 1.75;
   color: var(--muted);
 }
+/* The badge for listed sites on /about, and its code. */
+.content-body .listed-badge {
+  width: 168px;
+  height: 48px;
+  margin: 16px 0;
+  border-radius: 0;
+}
+.badge-code + .badge-code {
+  margin-top: 12px;
+}
+.content-body .badge-code code {
+  flex-basis: 100%;
+  font-size: 13.5px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
 .content-body .start-source {
   margin-top: 10px;
   font-size: 14px;

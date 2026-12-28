@@ -209,7 +209,11 @@ export default function Submit({ request }: { request: SubmitRequest }) {
           >
             <StarAsk />
             <p className="form-note">
-              推荐内容会以 Issue 形式公开在 GitHub，请勿填写联系方式等个人信息。
+              收录能正常打开、主要功能不付费也能试用的网站，详见
+              <IntentLink href="/about#listing" onClick={() => dialog.current.close()}>
+                收录标准
+              </IntentLink>
+              。推荐内容会公开在 GitHub，请勿填写联系方式等个人信息。
             </p>
             <Field label="网址">
               <input

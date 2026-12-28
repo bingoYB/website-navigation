@@ -1,4 +1,5 @@
 import IntentLink from "@/components/IntentLink";
+import ListedBadge from "@/components/ListedBadge";
 import { ArrowUpRight } from "lucide-react";
 import PageData from "@/components/PageData";
 import { SubmitButton } from "@/components/SubmitHost";
@@ -25,6 +26,7 @@ export const metadata = metadataFor(
 const contents = [
   { id: "what", text: "这里有什么" },
   { id: "listing", text: "怎么收录" },
+  { id: "badge", text: "收录徽章" },
   { id: "checks", text: "怎么保持可用" },
   { id: "ads", text: "广告" },
   { id: "privacy", text: "隐私说明" },
@@ -99,8 +101,29 @@ export default function About() {
               <span>通过后放进对应的分组，刷新页面就能看到。</span>
             </li>
           </ol>
-          <p>推荐内容是公开的，请不要填写联系方式等个人信息。</p>
+          <h3>会收录的网站</h3>
+          <ul>
+            <li>能正常打开，主要功能不付费也可以试用。</li>
+            <li>内容合法、安全，说得清会怎么处理访客的数据。</li>
+            <li>有明确的用途，并且能补上目录里还没有的东西。</li>
+          </ul>
+          <h3>不收录的网站</h3>
+          <ul>
+            <li>只有宣传页，或者不付费就用不了主要功能。</li>
+            <li>搬运他人的影视、游戏或其他作品，没有写明授权。</li>
+            <li>赌博、色情、付费翻墙、返利，以及买卖账号、兑换码和证书。</li>
+            <li>和已收录的网站几乎一样。</li>
+          </ul>
+          <p>
+            名称和简介由我们试用后重新写，会写明要不要注册、有没有免费额度等限制。推荐内容是公开的，请不要填写联系方式等个人信息。
+          </p>
           <SubmitButton />
+
+          <h2 id="badge">收录徽章</h2>
+          <p>
+            你的网站已经收录了？可以把这枚徽章挂到自己的页面上。挂不挂都不影响收录和排序。
+          </p>
+          <ListedBadge />
 
           <h2 id="checks">怎么保持可用</h2>
           <p>
