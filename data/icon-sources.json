@@ -2275,6 +2275,13 @@
     "size": 180,
     "date": "2026-12-20"
   },
+  "koudaiclick.com": {
+    "source": "https://koudaiclick.com/assets/lingchong/branding/apple-touch-icon.png?v=e7c17c7cd3145dd4",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-28"
+  },
   "krita.org": {
     "source": "https://krita.org/images/favicon.ico",
     "kind": "link-icon",
@@ -4611,6 +4618,13 @@
   "yingyutu.com": {
     "miss": "no image (HTTP 404, service HTTP 404)",
     "date": "2026-12-27"
+  },
+  "yixiaoyang-stu.github.io": {
+    "source": "https://yixiaoyang-stu.github.io/spectrum-notes/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-28"
   },
   "you.163.com": {
     "source": "https://www.google.com/s2/favicons?domain=you.163.com&sz=128",

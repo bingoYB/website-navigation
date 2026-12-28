@@ -323,7 +323,7 @@
           },
           {
             "url": "https://cloudconvert.com/",
-            "desc": "在线文件格式转化",
+            "desc": "在线转换 200 多种格式，包括文档、图片、音视频、电子书和压缩包。文件需上传，处理后会删除，英文界面。",
             "name": "在线文件格式转化"
           },
           {
@@ -376,18 +376,19 @@
         "item": [
           {
             "url": "https://www.photopea.com/",
-            "desc": "Open and edit PSD, XCF, Sketch (Photoshop, Gimp and Sketch) or any other image files. Inspect PSD and Sketch files. Convert Sketch to PSD. Apply photo effects and filters. A perfect alternative to Photoshop or Gimp.",
+            "desc": "在浏览器里打开和编辑 PSD，图层、蒙版、选区都有，操作接近 Photoshop。图片在本机处理不上传，免费版带广告。",
             "icon": "https://www.photopea.com/promo/thumb256.png",
             "name": "在线photoshop"
           },
           {
             "url": "https://www.remove.bg/zh",
-            "desc": "图片背景消除",
-            "name": "图片背景消除"
+            "desc": "remove.bg 已停止独立服务，网址会跳转到 Canva 可画。在线抠图可以改用同组的 PhotoKit、BgSub 或 iLoveIMG。",
+            "name": "图片背景消除",
+            "disabled": true
           },
           {
             "url": "https://tinyjpg.com/",
-            "desc": "图片压缩",
+            "desc": "自动压缩 JPG、PNG 和 WebP 图片，不用调参数。图片需上传，免费版每次最多 20 张、单张 5 MB，英文界面。",
             "icon": "https://tinyjpg.com/favicon.ico",
             "name": "图片压缩"
           },
@@ -953,7 +954,7 @@
           },
           {
             "url": "https://juejin.im/timeline",
-            "desc": "前端社区",
+            "desc": "开发者社区，看前端、后端、客户端和人工智能方向的技术文章，有排行榜和 AI 编程专区。",
             "icon": "https://b-gold-cdn.xitu.io/favicons/v2/favicon.ico",
             "name": "掘金"
           },
@@ -1765,7 +1766,7 @@
           },
           {
             "url": "https://carbon.now.sh/",
-            "desc": "代码图片生成",
+            "desc": "把代码变成好看的图片，可以换主题、语言高亮和背景，再导出或分享。打开就能编辑，英文界面。",
             "icon": "https://carbon.now.sh/static/favicon.ico",
             "name": "carbon--代码图片生成"
           },
@@ -1777,7 +1778,7 @@
           {
             "tag": "徽标",
             "url": "https://shields.io/category/build",
-            "desc": "自定义徽标",
+            "desc": "给开源项目的 README 生成徽章，可显示数百种服务的实时数据，也能做固定文字的徽章。英文界面。",
             "name": "自定义徽标"
           },
           {
@@ -1985,14 +1986,14 @@
           {
             "tag": "导航",
             "url": "https://hao.uisdc.com/",
-            "desc": "设计导航",
+            "desc": "优设网做的设计师导航，收录 AI 工具、高清图库、免费字体和 UI 设计网站，每天有新推荐。",
             "icon": "https://hao.uisdc.com/favicon.png",
             "name": "优设导航 - 学设计从这里开始！"
           },
           {
             "tag": "导航",
             "url": "http://hao.shejidaren.com/",
-            "desc": "设计导航",
+            "desc": "设计师网址导航，按素材、灵感、配色、设计工具和尺寸规范分类，另有建筑室内和设计书籍频道。",
             "icon": "http://hao.shejidaren.com/favicon.png",
             "name": "设计导航"
           },
@@ -2083,7 +2084,7 @@
           {
             "tag": "图标",
             "url": "https://www.iconfont.cn/",
-            "desc": "阿里图标库",
+            "desc": "阿里巴巴的图标和插画素材库，可搜索 3400 多万个图标，下载素材或代码，另有 3D 插画、动效和字体。",
             "icon": "https://www.iconfont.cn/favicon.ico",
             "name": "iconfont 阿里图标库"
           },
@@ -2118,7 +2119,7 @@
           {
             "tag": "库",
             "url": "https://webkul.github.io/vivid/",
-            "desc": "svg图标库",
+            "desc": "开源的 SVG 图标 JavaScript 库，有 90 多个图标，用 data-vi 属性调整大小和颜色。免费，英文文档。",
             "name": "vivid.js"
           },
           {
@@ -2261,7 +2262,7 @@
           {
             "tag": "配色",
             "url": "https://coolbackgrounds.io/",
-            "desc": "渐变色背景生成",
+            "desc": "生成彩色三角、动态粒子等样式的背景图，可用作文章配图、网页背景或桌面壁纸。免费，英文界面。",
             "icon": "https://coolbackgrounds.io/favicon.ico",
             "name": "渐变色背景生成"
           },
@@ -2505,7 +2506,7 @@
           {
             "tag": "尺寸",
             "url": "https://www.dimensions.com/",
-            "desc": "物体尺寸大全",
+            "desc": "查日常物品和空间的标准尺寸图，做室内和产品设计时参考。英文界面，下载 2D、3D 文件属于 Pro 会员功能。",
             "name": "物体尺寸大全"
           },
           {
@@ -2932,6 +2933,11 @@
             "url": "https://www.envisioningchemistry.cn/",
             "desc": "用微距和特种摄影拍下化学反应之美的科普影片。",
             "name": "重现化学"
+          },
+          {
+            "url": "https://yixiaoyang-stu.github.io/spectrum-notes/",
+            "desc": "在信号实验室里拖动参数，看傅里叶变换、采样混叠和数字调制怎么变化。实验免登录，另有无线通信论文的 AI 导读，全文需用 ChatGPT 账号登录。",
+            "name": "频域手记"
           }
         ],
         "slug": "science",
@@ -3046,25 +3052,25 @@
         "item": [
           {
             "url": "https://www.typingclub.com/",
-            "desc": "打字练习",
+            "desc": "从认键位开始教英文盲打，每关按星级评分，附手势示意。个人免费，不注册也能练，注册后可保存进度。",
             "icon": "https://www.typingclub.com/m/corp2/img/favicon.png",
             "name": "打字练习"
           },
           {
             "url": "https://zty.pe/",
-            "desc": "在线打字游戏",
+            "desc": "打字射击游戏，敲对单词击落飞来的敌人，也可以载入自己的文本来练。打开就能玩，英文界面。",
             "icon": "https://zty.pe/media/favicon.png",
             "name": "z-type"
           },
           {
             "url": "https://sp.linci.co/",
-            "desc": "双拼练习",
+            "desc": "双拼入门练习页，有小鹤、搜狗、微软等 7 种方案，附键位图和零声母打法，可以随机或按顺序练。",
             "icon": "https://sp.linci.co/favicon.ico",
             "name": "双拼练习"
           },
           {
             "url": "https://api.ihint.me/shuang/",
-            "desc": "双拼练习",
+            "desc": "在网页里练双拼，小鹤、自然码、微软、搜狗等十多种方案可选，能打开键位图和按键提示，也有微信小程序。",
             "icon": "https://api.ihint.me/shuang/favicon.ico",
             "name": "双拼练习"
           },
@@ -3343,7 +3349,7 @@
           },
           {
             "url": "https://danjuanapp.com/djmodule/value-center?channel=1300100141",
-            "desc": "指数估值",
+            "desc": "看沪深300、中证红利等指数的 PE、PB、股息率和历史百分位，标出低估、适中或高估，标明更新日期。",
             "name": "蛋卷指数估值"
           },
           {
@@ -4139,6 +4145,11 @@
             "url": "https://littlegamehall.com/zh/",
             "desc": "独立作者投稿的网页小游戏合集，有五子棋、西瓜棋等民间棋类和益智、街机游戏，打开就玩，不用注册，有中文界面。",
             "name": "小游戏厅"
+          },
+          {
+            "url": "https://koudaiclick.com/",
+            "desc": "像素风网页抓宠游戏，挑一只伙伴自动战斗、捕捉和进化精灵。选游客即可开玩，换设备续玩和聊天需绑定账号，内测中。",
+            "name": "精灵奇想物语"
           }
         ],
         "slug": "games",
@@ -4149,7 +4160,7 @@
         "item": [
           {
             "url": "https://quickdraw.withgoogle.com/#",
-            "desc": "与电脑玩你画我猜",
+            "desc": "谷歌的画图小游戏，按题目画涂鸦，看神经网络能不能猜出来。有中文界面，画作会加入公开数据集。",
             "name": "神经网络能学会辨识涂鸦吗？"
           },
           {
