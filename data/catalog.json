@@ -800,7 +800,8 @@
           {
             "url": "https://zh.snipaste.com/",
             "desc": "截图并把图片贴在屏幕上的桌面工具。",
-            "name": "Snipaste"
+            "name": "Snipaste",
+            "disabled": true
           },
           {
             "url": "https://ninite.com/",
