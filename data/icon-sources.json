@@ -44,7 +44,7 @@
   },
   "1905.com": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "1nami.com": {
     "miss": "icons too small (largest 16px)",
@@ -413,6 +413,13 @@
     "size": 128,
     "date": "2026-12-20"
   },
+  "baohu.opentunnel.asia": {
+    "source": "https://baohu.opentunnel.asia/icon.png?afbf401387384c9a",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 128,
+    "date": "2026-12-30"
+  },
   "bbc.co.uk": {
     "source": "https://www.bbc.co.uk/apple-touch-icon.png",
     "kind": "origin-touch-icon",
@@ -506,6 +513,13 @@
     "size": 136,
     "date": "2026-12-23"
   },
+  "birthdaycountdown.me": {
+    "source": "https://birthdaycountdown.me/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-30"
+  },
   "bitwarden.com": {
     "source": "https://bitwarden.com/icons/icon-512x512.png",
     "kind": "touch-icon",
@@ -515,7 +529,7 @@
   },
   "bjnews.com.cn": {
     "miss": "icons too small (largest 20px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "bolt.new": {
     "source": "https://bolt.new/static/apple-touch-icon.png",
@@ -696,7 +710,14 @@
   },
   "cli.im": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
+  },
+  "cloud.kixtools.com": {
+    "source": "https://cloud.kixtools.com/assets/favicon.svg",
+    "kind": "link-icon",
+    "format": "svg",
+    "size": 256,
+    "date": "2026-12-30"
   },
   "cloudconvert.com": {
     "source": "https://static.cloudconvert.com/build/assets/apple-touch-icon-gaCvqugM.png",
@@ -930,7 +951,7 @@
   },
   "cssgrid-generator.netlify.app": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "ctext.org": {
     "source": "https://www.google.com/s2/favicons?domain=ctext.org&sz=128",
@@ -970,7 +991,7 @@
   },
   "dangdang.com": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "danjuanapp.com": {
     "source": "https://danjuanfunds.com/images/logo_128@1.png",
@@ -1113,7 +1134,7 @@
   },
   "digicol.dpm.org.cn": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "digitalocean.com": {
     "source": "https://www.digitalocean.com/_do-www-marketing/9de6d707/_next/static/media/apple-touch-icon.9537f22a.png",
@@ -1364,6 +1385,13 @@
     "miss": "no image (not an image, HTTP 404)",
     "date": "2026-12-27",
     "catalogIcon": "http://f2ex.cn/favicon.ico"
+  },
+  "fangdai.kixtools.com": {
+    "source": "https://fangdai.kixtools.com/assets/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2026-12-30"
   },
   "fanpanba.com": {
     "source": "https://fanpanba.com/apple-touch-icon.png",
@@ -1835,7 +1863,7 @@
   },
   "hpcbristol.net": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "huaban.com": {
     "source": "https://www.google.com/s2/favicons?domain=huaban.com&sz=128",
@@ -1970,7 +1998,7 @@
   },
   "iloveimg.com": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "ilovepdf.com": {
     "source": "https://www.ilovepdf.com/img/app-icon.png",
@@ -2136,7 +2164,7 @@
   },
   "jc.pep.com.cn": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "jd.com": {
     "source": "https://img10.360buyimg.com/img/jfs/t1/398559/16/12350/94005/69a94075F0174c9d4/027620020021ca3c.png",
@@ -2345,7 +2373,7 @@
   },
   "lanrenexcel.com": {
     "miss": "no image (HTTP 404, service HTTP 404)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "latexlive.com": {
     "source": "https://www.latexlive.com/assets/qianjian-logo-yOXpcM2_.png",
@@ -2427,8 +2455,8 @@
     "date": "2026-12-20"
   },
   "lifeweek.com.cn": {
-    "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "miss": "page UND_ERR_CONNECT_TIMEOUT; no image (origin unreachable, service HTTP 404)",
+    "date": "2026-12-30"
   },
   "linggle.com": {
     "source": "https://home.linggle.com/wp-content/uploads/2023/11/cropped-Linggle_icon-180x180.png",
@@ -2561,7 +2589,7 @@
   },
   "maoken.com": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "map.baidu.com": {
     "source": "https://map.baidu.com/favicon.ico",
@@ -2830,7 +2858,7 @@
   },
   "nga.cn": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "nicke.tech": {
     "source": "https://nicke.tech/assets/images/n-tech/icons/apple-touch-icon.png",
@@ -2841,7 +2869,7 @@
   },
   "ninite.com": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "nlc.cn": {
     "source": "https://www.nlc.cn/template_resource/20186/img/favicon.ico",
@@ -3001,7 +3029,7 @@
   },
   "openstd.samr.gov.cn": {
     "miss": "no image (HTTP 404, service HTTP 404)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "openwrite.cn": {
     "source": "https://openwrite.cn/favicon.ico",
@@ -3073,7 +3101,7 @@
   },
   "people.com.cn": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "perplexity.ai": {
     "source": "https://www.perplexity.ai/apple-touch-icon.png",
@@ -3254,7 +3282,7 @@
   },
   "qunar.com": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "qweather.com": {
     "source": "https://www.qweather.com/apple-touch-icon.png?v=3.6.3",
@@ -4320,7 +4348,7 @@
   },
   "wallhaven.cc": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "wallhere.com": {
     "source": "https://s.wallhere.com/media/apple-touch-icon-180x180.png?v=230118",
@@ -4468,7 +4496,7 @@
   },
   "wikiart.org": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "window-swap.com": {
     "source": "https://www.window-swap.com/assets/images/windowswaplogo.png",
@@ -4566,7 +4594,7 @@
   },
   "xiumi.us": {
     "miss": "icons too small (largest 16px)",
-    "date": "2026-12-23"
+    "date": "2026-12-30"
   },
   "xueqiu.com": {
     "source": "https://xueqiu.com/favicon.ico",

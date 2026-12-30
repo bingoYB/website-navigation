@@ -294,8 +294,8 @@
           },
           {
             "url": "https://soupandao.top/r/calendar-2027",
-            "desc": "查 2027 年放假调休和每月工作日，按名单排元旦、春节值班表，免注册。整包下载要去夸克网盘，带推广链接。",
-            "name": "搜盘岛 2027 日历与值班表"
+            "desc": "2027 年 A4 年历 PDF 和 Excel 值班表的下载页，网页上不能查日历或排班。文件在夸克网盘，可能要登录，带推广链接。",
+            "name": "搜盘岛 2027 年历与值班表"
           }
         ],
         "slug": "office",
@@ -800,8 +800,7 @@
           {
             "url": "https://zh.snipaste.com/",
             "desc": "截图并把图片贴在屏幕上的桌面工具。",
-            "name": "Snipaste",
-            "disabled": true
+            "name": "Snipaste"
           },
           {
             "url": "https://ninite.com/",
@@ -1320,6 +1319,11 @@
             "url": "https://mirrors.cernet.edu.cn/",
             "desc": "汇总各高校开源镜像站，帮你找到较快的软件源和系统镜像下载入口。",
             "name": "教育网联合镜像站"
+          },
+          {
+            "url": "https://cloud.kixtools.com/",
+            "desc": "按机房、价格、配置和库存筛选二十多家商家的 VPS 套餐，约每 30 分钟更新。部分购买链接是推广链接。",
+            "name": "VPS Radar"
           }
         ],
         "slug": "backend",
@@ -3745,6 +3749,16 @@
             "url": "https://www.qweather.com/",
             "desc": "查看全球城市的 30 天预报、空气质量、分钟降水和灾害预警，也提供天气 API。",
             "name": "和风天气"
+          },
+          {
+            "url": "https://baohu.opentunnel.asia/",
+            "desc": "按钓点和鱼种看未来 24 小时、7 天的钓鱼天气评分，可记录渔获。免注册，评分是经验估算，不代表能钓到鱼。",
+            "name": "爆护指数"
+          },
+          {
+            "url": "https://fangdai.kixtools.com/",
+            "desc": "算商贷、公积金和组合贷的月供与总利息，对比等额本息和等额本金，可导出还款计划。免注册，利率要自己填。",
+            "name": "房贷计算器"
           }
         ],
         "slug": "services",
@@ -4253,6 +4267,11 @@
             "url": "https://www.bopbop.toys/",
             "desc": "十几款解压小游戏：戳泡泡、洗地毯、敲蛋壳，每个动作都有声音。免费，不用注册，英文界面，手机也能玩。",
             "name": "Bopbop"
+          },
+          {
+            "url": "https://birthdaycountdown.me/virtual-birthday-cake",
+            "desc": "朋友们各点一支蜡烛写祝福，寿星生日当天吹灭蛋糕后一起读。免注册，英文界面，访问过程会被录屏分析，别写私密内容。",
+            "name": "Birthday Countdown"
           }
         ],
         "slug": "fun",
