@@ -35,6 +35,13 @@
     "size": 180,
     "date": "2026-12-23"
   },
+  "12hpy.com": {
+    "source": "https://www.12hpy.com/favicon.png",
+    "kind": "link-icon",
+    "format": "png",
+    "size": 256,
+    "date": "2026-12-31"
+  },
   "16personalities.com": {
     "source": "https://www.16personalities.com/static/images/favicons/apple-touch-icon.png",
     "kind": "touch-icon",

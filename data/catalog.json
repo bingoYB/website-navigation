@@ -1324,6 +1324,11 @@
             "url": "https://cloud.kixtools.com/",
             "desc": "按机房、价格、配置和库存筛选二十多家商家的 VPS 套餐，约每 30 分钟更新。部分购买链接是推广链接。",
             "name": "VPS Radar"
+          },
+          {
+            "url": "https://www.12hpy.com/zh/free-uptime-monitoring",
+            "desc": "网站打不开时发邮件提醒，免费版监控 50 项、每 5 分钟一次。持续监控需注册，控制台为英文，检测节点都在境外。",
+            "name": "12happy"
           }
         ],
         "slug": "backend",
