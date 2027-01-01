@@ -296,6 +296,11 @@
             "url": "https://soupandao.top/r/calendar-2027",
             "desc": "2027 年 A4 年历 PDF 和 Excel 值班表的下载页，网页上不能查日历或排班。文件在夸克网盘，可能要登录，带推广链接。",
             "name": "搜盘岛 2027 年历与值班表"
+          },
+          {
+            "url": "https://formpine.com/",
+            "desc": "制作报名表、问卷和候补名单，可用 AI 起草。英文界面，发布需 Google 登录，免费版限 5 个表单。",
+            "name": "FormPine"
           }
         ],
         "slug": "office",
@@ -366,6 +371,11 @@
             "url": "https://resizepdf.net/",
             "desc": "把 PDF 页面改成 A4、Letter 或自定义尺寸，免注册，文件在浏览器本地处理。英文界面，表单、链接和签名会被移除。",
             "name": "Resize PDF"
+          },
+          {
+            "url": "https://branchpaper.com/markdown-to-pdf",
+            "desc": "把 Markdown 转成带书签的 PDF，可选 A4 或 Letter 并预览分页。免注册，文件在浏览器本地处理，英文界面。",
+            "name": "BranchPaper"
           }
         ],
         "slug": "convert",
@@ -929,6 +939,11 @@
             "url": "https://ai-bot.cn/",
             "desc": "中文 AI 工具导航，按写作、绘画、视频、编程等类别收录国内外上千个 AI 产品。",
             "name": "AI 工具集"
+          },
+          {
+            "url": "https://www.58q8.com/scenes",
+            "desc": "把做简历、写论文、剪视频等事拆成步骤，每步列出几个可用的网站，共 24 个场景。免注册。",
+            "name": "58q8 导航"
           }
         ],
         "slug": "directory",
@@ -2691,6 +2706,11 @@
             "url": "https://www.lanrenexcel.com/",
             "desc": "Excel 函数、操作技巧、图表和 VBA 教程。",
             "name": "懒人Excel"
+          },
+          {
+            "url": "https://adamailiu.github.io/ai-business-decisions/",
+            "desc": "36 节虚构经营案例课，练习定价、招人和用 AI 的决定，附 Excel 工作表。中英双语，免费免注册。",
+            "name": "开源商学院"
           }
         ],
         "slug": "courses",

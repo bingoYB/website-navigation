@@ -136,6 +136,13 @@
     "size": 192,
     "date": "2026-12-23"
   },
+  "58q8.com": {
+    "source": "https://www.58q8.com/icons/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2027-01-01"
+  },
   "5h.com": {
     "miss": "icons too small (largest 16px)",
     "date": "2026-12-27",
@@ -166,6 +173,10 @@
     "format": "png",
     "size": 144,
     "date": "2026-12-20"
+  },
+  "adamailiu.github.io": {
+    "miss": "no image (HTTP 404, service HTTP 404)",
+    "date": "2027-01-01"
   },
   "ai-bot.cn": {
     "source": "https://ai-bot.cn/wp-content/uploads/2023/04/ai-bot-baidu-logo.png",
@@ -584,6 +595,13 @@
     "format": "png",
     "size": 180,
     "date": "2026-12-24"
+  },
+  "branchpaper.com": {
+    "source": "https://img.branchpaper.com/s_0w5j3q6i5t5o66/icon-180.403f75d6de.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2027-01-01"
   },
   "brew.sh": {
     "source": "https://brew.sh/assets/img/apple-touch-icon.png",
@@ -1514,6 +1532,13 @@
     "format": "png",
     "size": 192,
     "date": "2026-12-20"
+  },
+  "formpine.com": {
+    "source": "https://formpine.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2027-01-01"
   },
   "fosshub.com": {
     "source": "https://www.fosshub.com/media/favicon/favicon-32x32.png",
