@@ -496,6 +496,11 @@
             "url": "https://123apps.com/cn/",
             "desc": "浏览器里的音视频工具箱：剪辑、合并、录屏、录音、变速变调，也能处理 PDF。",
             "name": "123apps"
+          },
+          {
+            "url": "https://getomniget.com/zh",
+            "desc": "开源免费的桌面下载器，粘贴链接保存视频、音频和图片，基于 yt-dlp；Windows 版未签名，安装时会有警告。",
+            "name": "OmniGet"
           }
         ],
         "slug": "media",
@@ -944,6 +949,11 @@
             "url": "https://www.58q8.com/scenes",
             "desc": "把做简历、写论文、剪视频等事拆成步骤，每步列出几个可用的网站，共 24 个场景。免注册。",
             "name": "58q8 导航"
+          },
+          {
+            "url": "https://altworthy.com/",
+            "desc": "查大公司软件的替代品，可按地区、开源和免费筛选并对比，信息附来源；英文界面，优先推荐自家产品 GreenPT。",
+            "name": "Altworthy"
           }
         ],
         "slug": "directory",
@@ -4088,6 +4098,11 @@
             "url": "https://www.qtfm.cn/",
             "desc": "在线收听各地广播电台、有声小说和评书。",
             "name": "蜻蜓FM"
+          },
+          {
+            "url": "https://voicetestlab.com/",
+            "desc": "对着麦克风从低唱到高，测出音域、八度数和大致声部；免注册，录音不上传，可切中文，AI 点评和配音收费。",
+            "name": "VoiceTestLab"
           }
         ],
         "slug": "music",

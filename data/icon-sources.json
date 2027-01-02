@@ -239,6 +239,13 @@
     "size": 64,
     "date": "2026-12-20"
   },
+  "altworthy.com": {
+    "source": "https://altworthy.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2027-01-02"
+  },
   "amap.com": {
     "source": "https://a.amap.com/pc/static/favicon.ico",
     "kind": "link-icon",
@@ -1625,6 +1632,13 @@
   "geogebra.org": {
     "miss": "icons too small (largest 16px)",
     "date": "2026-12-27"
+  },
+  "getomniget.com": {
+    "source": "https://getomniget.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2027-01-02"
   },
   "ghxi.com": {
     "source": "https://www.ghxi.com/favicon.ico",
@@ -4363,6 +4377,13 @@
     "format": "png",
     "size": 32,
     "date": "2026-12-20"
+  },
+  "voicetestlab.com": {
+    "source": "https://voicetestlab.com/apple-touch-icon.png",
+    "kind": "touch-icon",
+    "format": "png",
+    "size": 180,
+    "date": "2027-01-02"
   },
   "w3school.com.cn": {
     "source": "https://www.w3school.com.cn/i/logo/apple-touch-icon.png",
